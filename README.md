@@ -8,7 +8,7 @@ Cycling '74 Max/MSP patches
 A machine-readable Markdown conversion of the official Max/MSP docs lives in
 **`cycling74-docs/markdown/`** — handy for both people and LLMs.
 
-**Entry point:** [`markdown/README.md`](cycling74-max-docs-markdown/markdown/README.md)
+**Entry point:** [`markdown/README.md`](/markdown/README.md)
 
 ### How the docs were generated
 
