@@ -1,0 +1,175 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.modalresonator~" module="" category="">
+    <digest>Modal resonator</digest>
+    <description>A physically model resonator using a modal filter bank.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">effect</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Input
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                decay
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="decay" optional="1" type="number">
+            <digest>Decay</digest>
+            <description>Decay</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="damping" get="1" set="1" type="float" size="1">
+            <digest>
+                Damping
+            </digest>
+            <description>Sets the membrane resonator damping amount. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Damping"/>
+            </attributelist>
+        </attribute>
+        <attribute name="decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Decay
+            </digest>
+            <description>Sets the resonator decay amount. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Frequency
+            </digest>
+            <description>Sets the resonator frequency. [20., 20480.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ratio" get="1" set="1" type="float" size="1">
+            <digest>
+                Ratio
+            </digest>
+            <description>Sets the plate resonator ratio amount. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ratio"/>
+            </attributelist>
+        </attribute>
+        <attribute name="resonator_type" get="1" set="1" type="int" size="1">
+            <digest>
+                Resonator Type
+            </digest>
+            <description>Sets the resonator type.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Plate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Membrane">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Resonator Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.meldfilter~"/>
+    </seealsolist>
+</c74object>

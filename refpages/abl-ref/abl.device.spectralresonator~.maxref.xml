@@ -1,0 +1,301 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.spectralresonator~" module="" category="">
+    <digest>
+        Spectral resonator
+    </digest>
+    <description>
+        A spectral processor which uses spectral resonances and pitched overtones to add tonal character to any
+        audio source.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            spectral
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Decay Time
+            </digest>
+            <description>
+                Sets the decay length in seconds. [0.001, 20.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Sets the fundamental frequency of the resonator. [20., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Post Gain
+            </digest>
+            <description>
+                Sets the amount of gain applied to the processed signal in dB. [-24., 24.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Post Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="harmonics" get="1" set="1" type="int" size="1">
+            <digest>
+                Harmonics
+            </digest>
+            <description>
+                Sets the number of harmonics in the spectrum. A higher number results in more CPU use. [1, 256]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Harmonics"/>
+            </attributelist>
+        </attribute>
+        <attribute name="hf_damp" get="1" set="1" type="float" size="1">
+            <digest>
+                High Frequency Damping
+            </digest>
+            <description>
+                Sets the amount of damping of high frequencies. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Frequency Damping"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lf_damp" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Frequency Damping
+            </digest>
+            <description>
+                Sets the amount of damping of low frequencies. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Frequency Damping"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_rate" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Rate
+            </digest>
+            <description>
+                Sets the modulation rate. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_type" get="1" set="1" type="int" size="1">
+            <digest>
+                Modulation Type
+            </digest>
+            <description>
+                Sets the mode that determines how harmonics are modulated.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                None
+                            </digest>
+                            <description>
+                                Applies no modulation
+                            </description>
+                        </enum>
+                        <enum name="Chorus">
+                            <digest>
+                                Chorus
+                            </digest>
+                            <description>
+                                Applies triangle wave modulation at different frequencies for every partial.
+                            </description>
+                        </enum>
+                        <enum name="Wandering">
+                            <digest>
+                                Wandering
+                            </digest>
+                            <description>
+                                Ramps to random levels at random intervals.
+                            </description>
+                        </enum>
+                        <enum name="Granular">
+                            <digest>
+                                Granular
+                            </digest>
+                            <description>
+                                Randomly triggers exponential envelopes.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pitch_mod" get="1" set="1" type="float" size="1">
+            <digest>
+                Pitch Modulation
+            </digest>
+            <description>
+                Sets the pitch modulation amount in semitones. [0., 4.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Modulation"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shift" get="1" set="1" type="float" size="1">
+            <digest>
+                Pitch Shift
+            </digest>
+            <description>
+                Shift the input spectrum up or down in semitones. [-48., 48.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Shift"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stretch" get="1" set="1" type="float" size="1">
+            <digest>
+                Partial Stretch
+            </digest>
+            <description>
+                Stretch (positive values) or compress (negative values) the spacing of the harmonics. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Partial Stretch"/>
+            </attributelist>
+        </attribute>
+        <attribute name="unison" get="1" set="1" type="float" size="1">
+            <digest>
+                Unison
+            </digest>
+            <description>
+                Sets the intensity of the unison effect. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Unison"/>
+            </attributelist>
+        </attribute>
+        <attribute name="voices" get="1" set="1" type="int" size="1">
+            <digest>
+                Voices
+            </digest>
+            <description>
+                Sets the intensity of the unison effect. [1, 8]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Voices"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.spectraltime~"/>
+    </seealsolist>
+</c74object>

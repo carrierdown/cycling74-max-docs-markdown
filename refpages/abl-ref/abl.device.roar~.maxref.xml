@@ -1,0 +1,1771 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.roar~" module="" category="">
+    <digest>Three-stage saturator</digest>
+    <description>A three-stage saturation effect with flexible modulation.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="2" type="dict">
+            <digest>
+                Mod Matrix State
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="getmod">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Gets the modulation matrix state
+            </digest>
+            <description>
+                The modulation matrix state will be output as a dictionary from the third outlet of the object.
+            </description>
+        </method>
+        <method name="mod">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Modulation
+            </digest>
+            <description>
+                Sets a modulation source, target, and amount.
+                <br/>
+                Available sources are: 'lfo1', 'lfo2', 'env', and 'noise'. Modulation targets are 'input',
+                'tone_amount', 'tone_frequency', 'blend', 'stage1_amount', 'stage1_bias', 'stage1_level',
+                'stage1_frequency', 'stage1_resonance', 'stage1_morph', 'stage1_peak', 'stage2_amount', 'stage2_bias',
+                'stage2_level', 'stage2_frequency', 'stage2_resonance', 'stage2_morph',
+                'stage2_peak', 'stage3_amount', 'stage3_bias', 'stage3_level', 'stage3_frequency', 'stage3_resonance',
+                'stage3_morph', 'stage3_peak', 'lfo1_rate', 'lfo1_morph', 'lfo2_rate', 'lfo2_morph', 'noise_rate',
+                'feedback_amount', 'feedback_time','feedback_frequency', 'feedback_bandwidth', 'output', and 'drywet'.
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="blend" get="1" set="1" type="float" size="1">
+            <digest>
+                Blend
+            </digest>
+            <description>
+                Creates a blend between the first and second stages when in serial, parallel, or mid/side
+                routing mode. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Blend"/>
+            </attributelist>
+        </attribute>
+        <attribute name="compressor_amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Compressor Amount
+            </digest>
+            <description>
+                Sets the amount of main bus compression. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Output"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Compressor Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="compressor_highpass" get="1" set="1" type="int" size="1">
+            <digest>
+                Compressor Sidechain HP Filter
+            </digest>
+            <description>
+                Activates a highpass filter for the analysis signal used in the compressor's sidechain. This is
+                useful to reduce the amount of gain reduction for low frequency signals.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Output"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Compressor Sidechain HP Filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="crossover_high" get="1" set="1" type="float" size="1">
+            <digest>
+                High Crossover Frequency
+            </digest>
+            <description>
+                Sets the frequency of the higher crossover band. [200., 18000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Multiband"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Crossover Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="crossover_low" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Crossover Frequency
+            </digest>
+            <description>
+                Sets the frequency of the lower crossover band. [20., 5000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Multiband"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Crossover Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_filter_1" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 1
+            </digest>
+            <description>
+                Enables/disables filter 1.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_filter_2" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 2
+            </digest>
+            <description>
+                Enables/disables filter 2.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_filter_3" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 3
+            </digest>
+            <description>
+                Enables/disables filter 3.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_shaper_1" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 1
+            </digest>
+            <description>
+                Enables/disables shaper 1.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_shaper_2" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 2
+            </digest>
+            <description>
+                Enables/disables shaper 2.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_shaper_3" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 3
+            </digest>
+            <description>
+                Enables/disables shaper 3.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 3"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_stage_1" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 1
+            </digest>
+            <description>
+                Enables/disables stage 1.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_stage_2" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 2
+            </digest>
+            <description>
+                Enables/disables stage 2.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enable_stage_3" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 3
+            </digest>
+            <description>
+                Enables/disables stage 3.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Attack Time
+            </digest>
+            <description>
+                Sets the envelope attack time in seconds. [0., 0.1]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_filter_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Filter Frequency
+            </digest>
+            <description>
+                Sets the envelope filter frequency in Hz. [50., 18000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Filter Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_filter_width" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Filter Width
+            </digest>
+            <description>
+                Sets the envelope filter bandwidth. [0.5, 9.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Filter Width"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Gain
+            </digest>
+            <description>
+                Sets the amplitude of the envelope follower modulator in dB. [-70.6, 36.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_release" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Release Time
+            </digest>
+            <description>
+                Sets the envelope release time in seconds. [0.01, 3.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Release Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope_threshold" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Threshold
+            </digest>
+            <description>
+                Sets the envelope threshold in dB. [-70.6, 0.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Threshold"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback Amount
+            </digest>
+            <description>
+                Sets the amount of feedback. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_delay" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback Delay
+            </digest>
+            <description>
+                Sets the delay time of the feedback stage in seconds. [0.001, 0.5]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Delay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback Frequency
+            </digest>
+            <description>
+                Sets the frequency in Hz of the feedback filter. [50., 18000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_gate" get="1" set="1" type="int" size="1">
+            <digest>
+                Feedback Gate
+            </digest>
+            <description>
+                Enables/disables the feedback gate. The feedback gate ensures that feedback is silenced once no
+                signal is detected at the input of the object.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Gate"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_invert" get="1" set="1" type="int" size="1">
+            <digest>
+                Invert Feedback
+            </digest>
+            <description>
+                Enables/disables inverting the phase of the feedback signal.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Invert Feedback"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback_width" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback Filter Width
+            </digest>
+            <description>
+                Sets the width of the bandpass filter in the feedback path. [0.5, 9.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Filter Width"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_frequency_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 1 Frequency
+            </digest>
+            <description>
+                Filter 1 cutoff frequency (Hz). [20., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_frequency_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 2 Frequency
+            </digest>
+            <description>
+                Filter 2 cutoff frequency (Hz). [20., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_frequency_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 3 Frequency
+            </digest>
+            <description>
+                Filter 3 cutoff frequency (Hz). [20., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_morph_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 1 Morph
+            </digest>
+            <description>
+                Sets the filter's position in its morph cycle. The morph filter can be continuously morphed
+                between low-pass, high-pass, band-pass, and notch filtering. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1 Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_morph_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 2 Morph
+            </digest>
+            <description>
+                Sets the filter's position in its morph cycle. The morph filter can be continuously morphed
+                between low-pass, high-pass, band-pass, and notch filtering. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2 Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_morph_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 3 Morph
+            </digest>
+            <description>
+                Sets the filter's position in its morph cycle. The morph filter can be continuously morphed
+                between low-pass, high-pass, band-pass, and notch filtering. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3 Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_peak_gain_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 1 Peak Gain
+            </digest>
+            <description>
+                Boost or attenuate a specific frequency range for the stage 1 peak filter. [-12., 12.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1 Peak Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_peak_gain_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 2 Peak Gain
+            </digest>
+            <description>
+                Boost or attenuate a specific frequency range for the stage 2 peak filter. [-12., 12.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2 Peak Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_peak_gain_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 3 Peak Gain
+            </digest>
+            <description>
+                Boost or attenuate a specific frequency range for the stage 3 peak filter. [-12., 12.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3 Peak Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_resonance_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 1 Resonance
+            </digest>
+            <description>
+                Filter 1 resonance. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1 Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_resonance_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 2 Resonance
+            </digest>
+            <description>
+                Filter 2 resonance. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2 Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_resonance_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter 3 Resonance
+            </digest>
+            <description>
+                Filter 3 resonance. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3 Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_type_1" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 1 Type
+            </digest>
+            <description>
+                Filter 1 Type
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Lowpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bandpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Highpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Notch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Peak">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Morph">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Comb">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Resampling">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 1 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_type_2" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 2 Type
+            </digest>
+            <description>
+                Filter 2 Type
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Lowpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bandpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Highpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Notch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Peak">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Morph">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Comb">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Resampling">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 2 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_type_3" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter 3 Type
+            </digest>
+            <description>
+                Filter 3 Type
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Lowpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bandpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Highpass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Notch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Peak">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Morph">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Comb">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Resampling">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter 3 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filterpre1" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 1 Filter Pre
+            </digest>
+            <description>
+                Sets whether the filter processes the input before (1) or after (0) the shaper.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 1 Filter Pre"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filterpre2" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 2 Filter Pre
+            </digest>
+            <description>
+                Sets whether the filter processes the input before (1) or after (0) the shaper.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 2 Filter Pre"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filterpre3" get="1" set="1" type="int" size="1">
+            <digest>
+                Stage 3 Filter Pre
+            </digest>
+            <description>
+                Sets whether the filter processes the input before (1) or after (0) the shaper.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stage 3 Filter Pre"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="input_gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Input Gain
+            </digest>
+            <description>
+                Sets the input gain in dB. [-24., 24.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo1waveform" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO 1 Waveform
+            </digest>
+            <description>
+                Sets the waveform for the LFO 1 modulator.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 1"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="5">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 1 Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo2waveform" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO 2 Waveform
+            </digest>
+            <description>
+                Sets the waveform for the LFO 2 modulator.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 2"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="5">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 2 Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_frequency_1" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 1 Frequency
+            </digest>
+            <description>
+                Sets the LFO 1 frequency in Hz. [0.01, 10.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 1 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_frequency_2" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 2 Frequency
+            </digest>
+            <description>
+                Sets the LFO 2 frequency in Hz. [0.01, 10.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 2 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_morph_1" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 1 Morph
+            </digest>
+            <description>
+                Sets the amount of morph of the LFO 1 shape. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 1 Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_morph_2" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 2 Morph
+            </digest>
+            <description>
+                Sets the amount of morph of the LFO 2 shape. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 2 Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_smooth_1" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 1 Smooth
+            </digest>
+            <description>
+                Sets the amount of smoothing of the LFO 1 shape. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 1 Smooth"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_smooth_2" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 2 Smooth
+            </digest>
+            <description>
+                Sets the amount of smoothing of the LFO 2 shape. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 2 Smooth"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Output"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modmatrixname" get="1" set="1" type="symbol" size="1">
+            <digest>
+                Mod Matrix Dictionary Name
+            </digest>
+            <description>
+                Sets the name of the dictionary that contains the modulation matrix state.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Matrix Dictionary Name"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Frequency
+            </digest>
+            <description>
+                Sets the noise frequency in Hz. [0.01, 10.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Noise"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise_smoothing" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Smoothing
+            </digest>
+            <description>
+                Sets the noise smoothing. Only affects noise when in sample and hold mode. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Noise"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Smoothing"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise_type" get="1" set="1" type="int" size="1">
+            <digest>
+                Noise Type
+            </digest>
+            <description>
+                Sets the type of noise used in the noise modulator.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Noise"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Simplex">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Wander">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sample and hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Brown">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="output_gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Output Gain
+            </digest>
+            <description>
+                Sets the gain of the output signal in dB. [-48., 12.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Output"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="routing" get="1" set="1" type="int" size="1">
+            <digest>
+                Routing
+            </digest>
+            <description>
+                Sets the stage routing.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="7">
+                    <enumlist>
+                        <enum name="Single">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Serial">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Parallel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Multiband">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Mid-Side">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Feedback">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Delay">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Routing"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_amount_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 1 Amount
+            </digest>
+            <description>
+                Shaper 1 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 1 Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_amount_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 2 Amount
+            </digest>
+            <description>
+                Shaper 2 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 2 Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_amount_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 3 Amount
+            </digest>
+            <description>
+                Shaper 3 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 3 Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_bias_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 1 Bias
+            </digest>
+            <description>
+                Shaper 1 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 1 Bias"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_bias_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 2 Bias
+            </digest>
+            <description>
+                Shaper 2 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 2 Bias"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_bias_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 3 Bias
+            </digest>
+            <description>
+                Shaper 3 amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 3 Bias"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_level_1" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 1 Level
+            </digest>
+            <description>
+                Shaper 1 level in dB. [-24., 24.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 1 Level"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_level_2" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 2 Level
+            </digest>
+            <description>
+                Shaper 2 level in dB. [-24., 24.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 2 Level"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_level_3" get="1" set="1" type="float" size="1">
+            <digest>
+                Shaper 3 Level
+            </digest>
+            <description>
+                Shaper 3 level in dB. [-24., 24.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 3 Level"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_type_1" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 1 Type
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 1"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="12">
+                    <enumlist>
+                        <enum name="Soft sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hard clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bit crusher">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Diode clipper">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Tube preamp">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Half wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Full wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Polynomial">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fractal">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fold tri">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise inject">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Shards">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 1 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_type_2" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 2 Type
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 2"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="12">
+                    <enumlist>
+                        <enum name="Soft sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hard clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bit crusher">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Diode clipper">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Tube preamp">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Half wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Full wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Polynomial">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fractal">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fold tri">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise inject">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Shards">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 2 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shaper_type_3" get="1" set="1" type="int" size="1">
+            <digest>
+                Shaper 3 Type
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Stage 3"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="12">
+                    <enumlist>
+                        <enum name="Soft sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hard clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bit crusher">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Diode clipper">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Tube preamp">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Half wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Full wave rectifier">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Polynomial">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fractal">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Fold tri">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise inject">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Shards">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shaper 3 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="tone_amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Tone Amount
+            </digest>
+            <description>
+                A positive tone amount boosts high frequencies and attenuates low frequencies when the amount.
+                For negative tone amounts, high frequencies are attenuated and low frequencies are boosted. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Tone Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="tone_color_compensation" get="1" set="1" type="int" size="1">
+            <digest>
+                Tone Color Compensation
+            </digest>
+            <description>
+                Compensate the effect of the Tone attribute by applying an inverted version of the same filter
+                to the output. When <at>tone_color_compensation</at> 1, positive Tone values are attenuated before the
+                Shaper and then boosted again at the output to prevent high frequencies from distorting. When <at>
+                tone_color_compensation
+            </at> 0, negative Tone values boost low frequencies before the Shaper, while
+                positive values boost high frequencies.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Tone Color Compensation"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="tone_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Tone Frequency
+            </digest>
+            <description>
+                Sets the tone frequency for the low shelving filter used in tone control. [80., 2000.]
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Input"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Tone Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.redux~"/>
+        <seealso name="abl.dsp.saturator~"/>
+        <seealso name="abl.dsp.waveshaper~"/>
+    </seealsolist>
+</c74object>

@@ -1,0 +1,41 @@
+# Max for Live Object Reference
+
+37 objects.
+
+- [chucker~](chucker~.md) — Segment audio and reorder it on looped playback
+- [cverb~](cverb~.md) — A simple monaural reverberator
+- [ddg.mono](ddg.mono.md) — Monophonic Synth Controller for Virtual Synths
+- [live.arrows](live.arrows.md) — Vectorized arrow(s) user interface object
+- [live.banks](live.banks.md) — Manage Max for Live Device banks for Push controllers.
+- [live.button](live.button.md) — Flash on any message, send a `bang`
+- [live.colors](live.colors.md) — Get the colors of the active Ableton Live Theme via a Max for Live device.
+- [live.comment](live.comment.md) — Explanatory note or label (Max for Live)
+- [live.dial](live.dial.md) — Output numbers by moving a dial onscreen
+- [live.drop](live.drop.md) — Define a region for dragging and dropping a file
+- [live.gain~](live.gain~.md) — Decibel volume slider and monitor
+- [live.grid](live.grid.md) — A UI grid of steps, with constraints and directions
+- [live.line](live.line.md) — Straight line
+- [live.map](live.map.md) — Simplify the process of selecting Live interface elements for use with the Live API.
+- [live.menu](live.menu.md) — Dropdown menu
+- [live.meter~](live.meter~.md) — Live-style visual peak level indicator
+- [live.miditool.in](live.miditool.in.md) — Retrieve notes and contextual data of MIDI clips in Live. Designed for use in a MIDI Tool Generator or MIDI Tool Transformation.
+- [live.miditool.out](live.miditool.out.md) — Set or replace notes of MIDI clips in Live. Designed for use in a MIDI Tool Generator or MIDI Tool Transformation.
+- [live.modulate~](live.modulate~.md) — Modulate Ableton Live and Max for Live Parameters
+- [live.numbox](live.numbox.md) — Display and output a number
+- [live.object](live.object.md) — Perform operations on Live objects
+- [live.observer](live.observer.md) — Monitor changes in Live objects
+- [live.param~](live.param~.md) — Generate an MSP signal from a parameter value.
+- [live.path](live.path.md) — Navigate to objects in the Live application
+- [live.push](live.push.md) — Configuration of Push 2 and 3
+- [live.remote~](live.remote~.md) — Realtime control of parameters in Ableton Live and Max for Live.
+- [live.routing](live.routing.md) — Route MIDI and Audio Inputs and Outputs in Ableton Live
+- [live.slider](live.slider.md) — Output numbers by moving a slider onscreen
+- [live.step](live.step.md) — Step Sequencer UI object
+- [live.tab](live.tab.md) — A user interface tab/multiple button object in the style of Ableton Live.
+- [live.text](live.text.md) — A user interface button/toggle
+- [live.thisdevice](live.thisdevice.md) — Send a bang automatically when a Max Device is loaded, report device state
+- [live.toggle](live.toggle.md) — Switch between off and on (0/1)
+- [mc.live.gain~](mc.live.gain~.md) — Decibel volume slider and monitor
+- [midiselect](midiselect.md) — Select and interpret raw MIDI data
+- [Parameter Properties](parameters.md) — Properties common to parameter-aware objects.
+- [paraminspector](paraminspector.md) — TEXT_HERE

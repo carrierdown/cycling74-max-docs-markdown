@@ -1,0 +1,225 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.channeleq~" module="" category="filter">
+    <digest>Semi-parametric 3-band channel EQ</digest>
+    <description>Semi-parametric 3-band channel EQ</description>
+
+    <metadatalist>
+        <metadata name="author">Cycling '74</metadata>
+        <metadata name="tag">filter</metadata>
+        <metadata name="tag">utility</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                lowgain
+            </digest>
+            <description>
+                Low Gain
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                midgain
+            </digest>
+            <description>
+                Mig Gain
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                midfreq
+            </digest>
+            <description>
+                Mid Frequency
+            </description>
+        </inlet>
+        <inlet id="5" type="signal">
+            <digest>
+                highgain
+            </digest>
+            <description>
+                High Gain
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="lowgain" optional="1" type="number">
+            <digest>Low gain</digest>
+            <description>Low gain</description>
+        </objarg>
+
+        <objarg name="midgain" optional="1" type="number">
+            <digest>Mid gain</digest>
+            <description>Mid gain</description>
+        </objarg>
+
+        <objarg name="midfreq" optional="1" type="number">
+            <digest>Mid frequency</digest>
+            <description>Mid frequency</description>
+        </objarg>
+
+        <objarg name="highgain" optional="1" type="number">
+            <digest>High gain</digest>
+            <description>High gain</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <objarglist>
+    </objarglist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Gain
+            </digest>
+            <description>
+                Sets the overall gain of the EQ in dB. [-12., 12]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highgain" get="1" set="1" type="float" size="1">
+            <digest>
+                High Gain
+            </digest>
+            <description>
+                Sets the gain amplitude of the high-shelf filter in dB. [-15., 15.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highpass" get="1" set="1" type="int" size="1">
+            <digest>
+                Optional Highpass
+            </digest>
+            <description>
+                Enables the optional highpass filter at 80 Hz.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Optional Highpass"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowgain" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Gain
+            </digest>
+            <description>
+                Sets the gain amplitude of the low-shelf filter in dB. [-15., 15.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="midfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Mid Frequency
+            </digest>
+            <description>
+                Sets the frequency of the mid-peak filter in Hz. [120., 75,000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mid Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="midgain" get="1" set="1" type="float" size="1">
+            <digest>
+                Mid Gain
+            </digest>
+            <description>
+                Sets the gain amplitude of mid-peak filter in dB. [-12., 12.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mid Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.autofilter~"/>
+        <seealso name="abl.dsp.meldfilter~"/>
+    </seealsolist>
+</c74object>

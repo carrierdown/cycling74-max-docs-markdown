@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.dsp.meldfilter~" module="" category="">
+    <digest>
+        Meta-filter
+    </digest>
+    <description>
+        The <o>abl.dsp.meldfilter~</o> object wraps filters used in the Meld synthesizer.
+    </description>
+
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            filter
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Signal in
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                macro1
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                macro2
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Signal out
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="frequency" type="number" optional="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Sets the filter cutoff frequency. Range: [0.0, 22050.0]
+            </description>
+        </objarg>
+
+        <objarg id="1" name="macro1" type="number" optional="1">
+            <digest>
+                Macro 1
+            </digest>
+            <description>
+                Sets the value of Macro 1. Range: [0.0, 1.0]
+            </description>
+        </objarg>
+
+        <objarg id="2" name="macro2" type="number" optional="1">
+            <digest>
+                Macro 2
+            </digest>
+            <description>
+                Sets the value of Macro 2. Range: [0.0, 1.0]
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                Second inlet: sets frequency.
+                <br/>
+                Third inlet: sets macro 1.
+                <br/>
+                Fourth inlet: sets macro 2.
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets the filter processor
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                First inlet: signal to be filtered.
+                <br/>
+                Second inlet: sets frequency.
+                <br/>
+                Third inlet: sets macro 1.
+                <br/>
+                Fourth inlet: sets macro 2.
+            </description>
+        </method>
+    </methodlist>
+
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter frequency
+            </digest>
+            <description>
+                Sets the filter cutoff frequency in Hz. Range: [0.0, 20500.0]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="macro1" get="1" set="1" type="float" size="1">
+            <digest>
+                Macro 1
+            </digest>
+            <description>
+                Sets Macro 1. Function depends on <at>filter</at>. Range: [0.0, 1.0]
+                <br/>
+                DFM, SVF, switched resistor, filther, vowel, plate resonator, and membrane resonator <at>filter</at>:
+                filter Q.
+                <br/>
+                Phaser and comb filters: feedback amount.
+                <br/>
+                Parametric EQ peak: boost.
+                <br/>
+                Parametric EQ notch: cut.
+                <br/>
+                Redux: amount of bitcrushing.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Macro 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="macro2" get="1" set="1" type="float" size="1">
+            <digest>
+                Macro 2
+            </digest>
+            <description>
+                Sets Macro 2. Function depends on <at>filter</at>. Range: [0.0, 1.0]
+                <br/>
+                DFM and filther: amount of drive.
+                <br/>
+                SVF filters: morph between low-pass, band-pass, high-pass, and notch.
+                <br/>
+                Switched resistor filter and redux: "lofi" amount.
+                <br/>
+                Parametric EQ peak and notch filters: filter Q.
+                <br/>
+                Phaser: spread amount.
+                <br/>
+                Vowel: morph between AEIOU vowel sounds.
+                <br/>
+                Comb filters and membrane resonator: damping amount.
+                <br/>
+                Plate resonator: ratio the modeled plate's dimensions, ranging from a square to a thin bar.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Macro 2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="type" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter type
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="14">
+                    <enumlist>
+                        <enum name="Comb+">
+                            <digest>
+                                Comb+
+                            </digest>
+                            <description>
+                                Comb filter
+                            </description>
+                        </enum>
+                        <enum name="Comb-">
+                            <digest>
+                                Comb-
+                            </digest>
+                            <description>
+                                Inverted comb filter
+                            </description>
+                        </enum>
+                        <enum name="LP Crunch 12dB">
+                            <digest>
+                                Low-pass crunch (12dB)
+                            </digest>
+                            <description>
+                                The DFM low-pass filter which feeds back
+                                more of its distortion internally.
+                            </description>
+                        </enum>
+                        <enum name="Filther">
+                            <digest>
+                                Filther
+                            </digest>
+                            <description>
+                                A filter that has both pre and post distortion
+                                stages: a hard diode clipper on the input and
+                                a soft saturation on the output.
+                            </description>
+                        </enum>
+                        <enum name="Membrane Resonator">
+                            <digest>
+                                Membrane Resonator
+                            </digest>
+                            <description>
+                                A modal resonator tuned to the first 32
+                                modes of a circular membrane. The size,
+                                resonance, and high frequency damping of
+                                the membrane can be altered.
+                            </description>
+                        </enum>
+                        <enum name="EQ Peak">
+                            <digest>
+                                Parametric EQ Peak
+                            </digest>
+                            <description>
+                                A peak filter with gain and width.
+                            </description>
+                        </enum>
+                        <enum name="EQ Notch">
+                            <digest>
+                                Parametric EQ Notch
+                            </digest>
+                            <description>
+                                A notch filter with gain and width.
+                            </description>
+                        </enum>
+                        <enum name="Phaser">
+                            <digest>
+                                Phaser
+                            </digest>
+                            <description>
+                                A six stage delayless inverted-feedback phaser with
+                                variable feedback and notch spacing.
+                            </description>
+                        </enum>
+                        <enum name="Plate Resonator">
+                            <digest>
+                                Plate Resonator
+                            </digest>
+                            <description>
+                                A modal resonator tuned to the first 32
+                                modes of a rectangular plate. The size,
+                                resonance, and dimension-ratio of the plate
+                                can be altered.
+                            </description>
+                        </enum>
+                        <enum name="Redux">
+                            <digest>
+                                Redux
+                            </digest>
+                            <description>
+                                A resampler and bitcrusher with variable samplerate,
+                                quantization, and control over the amount of
+                                resampling artifacts.
+                            </description>
+                        </enum>
+                        <enum name="SVF 12dB">
+                            <digest>
+                                SVF (12dB)
+                            </digest>
+                            <description>
+                                A 12dB per octave state variable filter which
+                                can morph through these configurations:
+                                low-pass, band-pass, high-pass, notch.
+                            </description>
+                        </enum>
+                        <enum name="SVF 24dB">
+                            <digest>
+                                SVF (24dB)
+                            </digest>
+                            <description>
+                                A 24dB per octave state variable filter which
+                                can morph through these configurations:
+                                low-pass, band-pass, high-pass, notch.
+                            </description>
+                        </enum>
+                        <enum name="LP Switched Res">
+                            <digest>
+                                Low-pass Switched Resistor
+                            </digest>
+                            <description>
+                                A low-pass filter where resistors are
+                                replaced with fast switches to create
+                                downsampling artifacts.
+                            </description>
+                        </enum>
+                        <enum name="Vowel">
+                            <digest>
+                                Vowel
+                            </digest>
+                            <description>
+                                A formant filter with vowel characteristics.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="abl.device.redux~"/>
+        <seealso name="abl.dsp.dfm~"/>
+        <seealso name="abl.dsp.filther~"/>
+        <seealso name="abl.dsp.modalresonator~"/>
+        <seealso name="abl.dsp.phaser~"/>
+    </seealsolist>
+</c74object>

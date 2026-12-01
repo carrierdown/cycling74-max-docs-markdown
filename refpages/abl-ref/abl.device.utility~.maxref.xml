@@ -1,0 +1,316 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.utility~" module="" category="">
+    <digest>Swiss army knife for audio</digest>
+    <description>This object can be used to change the gain, separate a single channel from a stereo signal, widen or
+        narrow the stereo image or suppress DC offsets.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            utility
+        </metadata>
+        <metadata name="tag">
+            dynamics
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                gain
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                balance
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="gain" optional="1" type="number">
+            <digest>Gain</digest>
+            <description>Gain</description>
+        </objarg>
+
+        <objarg name="balance" optional="1" type="number">
+            <digest>Balance</digest>
+            <description>Balance</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="audition_bass_mono" get="1" set="1" type="int" size="1">
+            <digest>
+                Audition Bass Mono
+            </digest>
+            <description>
+                Solos the mono bass frequencies. When enabled, only the low frequencies can be heard. This can
+                help to tune <at>bass_mono_frequency</at>.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Audition Bass Mono"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="balance" get="1" set="1" type="float" size="1">
+            <digest>
+                Balance
+            </digest>
+            <description>
+                Pans the input signal anywhere within the stereo field. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Balance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="bass_mono" get="1" set="1" type="int" size="1">
+            <digest>
+                Bass Mono
+            </digest>
+            <description>
+                Converts low frequencies of the input signal to mono. This is useful for avoiding coloration of
+                low frequencies when they are replayed in mono.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Bass Mono"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="bass_mono_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Bass Mono Frequency
+            </digest>
+            <description>
+                Sets the bass mono threshold frequency (in Hz). Signals below this frequency are converted to
+                mono when the bassmono attribute is on. [50., 500.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Bass Mono Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="channelmode" get="1" set="1" type="int" size="1">
+            <digest>
+                Channel Mode
+            </digest>
+            <description>
+                Sets the channel mode
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Left">
+                            <digest>
+                                Left
+                            </digest>
+                            <description>
+                                Only pass the left channel of the input
+                            </description>
+                        </enum>
+                        <enum name="Stereo">
+                            <digest>
+                                Stereo
+                            </digest>
+                            <description>
+                                Pass input to the output as normal
+                            </description>
+                        </enum>
+                        <enum name="Right">
+                            <digest>
+                                Right
+                            </digest>
+                            <description>
+                                Only pass the right channel of the input
+                            </description>
+                        </enum>
+                        <enum name="Swap">
+                            <digest>
+                                Swap
+                            </digest>
+                            <description>
+                                Swap the left and right channels of input
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Channel Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="dcblock" get="1" set="1" type="int" size="1">
+            <digest>
+                DC Block
+            </digest>
+            <description>
+                Enables/disables the DC blocking filter.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="DC Block"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Gain
+            </digest>
+            <description>
+                Boosts or attenuates signal gain in dB. If you want to mute the output signal entirely, see the
+                <at>mute</at>
+                attribute. [-70.6, 6.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="invert_phase_l" get="1" set="1" type="int" size="1">
+            <digest>
+                Invert Left Phase
+            </digest>
+            <description>
+                Inverts the phase of the left inlet signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Invert Left Phase"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="invert_phase_r" get="1" set="1" type="int" size="1">
+            <digest>
+                Invert Right Phase
+            </digest>
+            <description>
+                Inverts the phase of the right inlet signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Invert Right Phase"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="midside" get="1" set="1" type="float" size="2">
+            <digest>
+                Mid-side Gain
+            </digest>
+            <description>
+                Sets the gain of the mid and side stereo fields. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mid-side Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mono" get="1" set="1" type="int" size="1">
+            <digest>
+                Mono
+            </digest>
+            <description>
+                Converts stereo input to mono.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mono"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mute" get="1" set="1" type="int" size="1">
+            <digest>
+                Mute
+            </digest>
+            <description>
+                Mutes the input signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mute"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+    </seealsolist>
+</c74object>

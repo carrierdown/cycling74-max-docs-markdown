@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.saturator~" module="" category="">
+    <digest>Saturator</digest>
+    <description>A waveshaping saturation effect.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">effect</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                drive
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                gain
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="drive" optional="1" type="number">
+            <digest>Input drive</digest>
+            <description>Input drive</description>
+        </objarg>
+
+        <objarg name="gain" optional="1" type="number">
+            <digest>Output gain</digest>
+            <description>Output gain</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="curve" get="1" set="1" type="int" size="1">
+            <digest>
+                Curve Type
+            </digest>
+            <description>Select the fixed curve mode. In the Analog Clip and Digital Clip modes, the signal is clipped
+                completely and immediately. Soft Sine, Medium Curve, and Hard Curve modes soften clipping to varying
+                degrees. Sinoid Fold mode can be good for special effects.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="6">
+                    <enumlist>
+                        <enum name="Analog Clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Soft Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Medium Curve">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hard Curve">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sinoid Fold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Digital Clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Curve Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="dcblock" get="1" set="1" type="int" size="1">
+            <digest>
+                DC Blocking
+            </digest>
+            <description>Enable or disable DC blocking.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="DC Blocking"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="drive" get="1" set="1" type="float" size="1">
+            <digest>
+                Input Drive
+            </digest>
+            <description>Sets the gain in dB of the input signal before saturation. [-36., 36.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Drive"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Output Gain
+            </digest>
+            <description>Sets the output gain in dB after waveshaping. [-70.6, 0.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>Sets the dry/wet mix of the output signal</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oversample" get="1" set="1" type="int" size="1">
+            <digest>
+                Oversample
+            </digest>
+            <description>Enable or disable oversampling.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oversample"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="post_clip" get="1" set="1" type="int" size="1">
+            <digest>
+                Post-clipping
+            </digest>
+            <description>Sets the post-waveshaping clipping mode.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="No Clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Soft Clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hard Clip">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Post-clipping"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.waveshaper~"/>
+    </seealsolist>
+</c74object>

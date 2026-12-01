@@ -1,0 +1,342 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.stereolfo~" module="" category="">
+    <digest>
+        Stereo low-frequency oscillator
+    </digest>
+    <description>
+        An LFO with two output channels.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            modulation
+        </metadata>
+        <metadata name="tag">
+            utility
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                phase
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+        <objarg id="0" name="frequency" type="number" optional="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Oscillator frequency
+            </description>
+        </objarg>
+        <objarg id="1" name="phase" type="number" optional="1">
+            <digest>
+                Phase
+            </digest>
+            <description>
+                Normalized phase offset
+            </description>
+        </objarg>
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="frequency" type="number" optional="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Oscillator frequency
+            </description>
+        </objarg>
+        <objarg id="1" name="phase" type="number" optional="1">
+            <digest>
+                Phase
+            </digest>
+            <description>
+                Normalized phase offset
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                Left inlet: sets frequency
+                <br/>
+                Inlet 2: sets phase.
+            </description>
+        </method>
+
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets the phase to zero.
+            </description>
+        </method>
+
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="duty" get="1" set="1" type="float" size="1">
+            <digest>
+                Duty Cycle
+            </digest>
+            <description>
+                Sets the warping of the LFO waveform. Values between -1 and 0 stretch the start of the waveform
+                and compress the end. Values between 0 and 1 compress the start and compress the end.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Duty Cycle"/>
+            </attributelist>
+        </attribute>
+        <attribute name="enablespin" get="1" set="1" type="int" size="1">
+            <digest>
+                Spin
+            </digest>
+            <description>
+                When spin is on, stereo phase offset is disabled. Spin allows changing the relative frequencies
+                of the left and right channels by a given spin factor.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spin"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="phase" get="1" set="1" type="float" size="1">
+            <digest>
+                Phase
+            </digest>
+            <description>
+                Sets the normalized phase. This sets the global phase offset for both output channels.
+                See
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Phase"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spin" get="1" set="1" type="float" size="1">
+            <digest>
+                Spin
+            </digest>
+            <description>
+                Sets the factor by which the right channel LFO will be faster than the left. For example, if spin is
+                0.5, the right frequency is 1.5 * left frequency.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spin"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stereophase" get="1" set="1" type="float" size="1">
+            <digest>
+                Stereo Phase Offset
+            </digest>
+            <description>
+                Sets the phase offset for the right channel LFO (in degrees).
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Phase Offset"/>
+            </attributelist>
+        </attribute>
+        <attribute name="waveform" get="1" set="1" type="int" size="1">
+            <digest>
+                Waveform
+            </digest>
+            <description>
+                Sets the waveform shape.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="13">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Analog Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 8-Step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 16-Step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random Sample and Hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Wander">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp Up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp Down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+    </seealsolist>
+</c74object>

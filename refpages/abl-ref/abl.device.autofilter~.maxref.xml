@@ -1,0 +1,1016 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<c74object name="abl.device.autofilter~" module="" category="">
+    <digest>
+        Classic analog filter emulation.
+    </digest>
+    <description>
+        TEXT_HERE
+    </description>
+
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+        <metadata name="tag">
+            filter
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left signal in
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right signal in
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                Left/mono sidechain in
+            </digest>
+            <description>
+                When <at>sceq</at> is enabled, receives the sidechain input signal. This is treated as the mono channel
+                when <at>scmono</at> is on and as the left channel when <at>scmono</at> is off.
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                Right sidechain in
+            </digest>
+            <description>
+                When <at>sceq</at> is enabled and <at>scmono</at> is disabled, receives the right channel of the
+                sidechain input signal.
+            </description>
+        </inlet>
+        <inlet id="4" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                Filter cutoff frequency
+            </description>
+        </inlet>
+        <inlet id="5" type="INLET_TYPE">
+            <digest>
+                resonance
+            </digest>
+            <description>
+                Filter resonance
+            </description>
+        </inlet>
+        <inlet id="6" type="INLET_TYPE">
+            <digest>
+                drive
+            </digest>
+            <description>
+                Filter drive
+            </description>
+        </inlet>
+    </inletlist>
+
+
+    <objarglist>
+        <objarg id="0" name="frequency" type="float" optional="1">
+            <digest>
+                Filter frequency
+            </digest>
+            <description>
+                Filter frequency
+            </description>
+        </objarg>
+        <objarg id="1" name="resonance" type="float" optional="1">
+            <digest>
+                Filter resonance
+            </digest>
+            <description>
+                Filter resonance
+            </description>
+        </objarg>
+        <objarg id="2" name="drive" type="float" optional="1">
+            <digest>
+                Filter drive
+            </digest>
+            <description>
+                Filter drive
+            </description>
+        </objarg>
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="OUTLET_TYPE">
+            <digest>
+                Signal out (L)
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="OUTLET_TYPE">
+            <digest>
+                Signal out (R)
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="frequency" type="float" optional="1">
+            <digest>
+                Filter frequency
+            </digest>
+            <description>
+                Filter frequency
+            </description>
+        </objarg>
+        <objarg id="1" name="resonance" type="float" optional="1">
+            <digest>
+                Filter resonance
+            </digest>
+            <description>
+                Filter resonance
+            </description>
+        </objarg>
+        <objarg id="2" name="drive" type="float" optional="1">
+            <digest>
+                Filter drive
+            </digest>
+            <description>
+                Filter drive
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                TEXT_HERE
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="circuit" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Circuit
+            </digest>
+            <description>
+                Select the filter circuit used for the Low-pass, High-pass, Band-pass, Notch, and Morph filters.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="SVF">
+                            <digest>
+                                State variable filter
+                            </digest>
+                            <description>
+                                A clean-sounding filter
+                            </description>
+                        </enum>
+                        <enum name="DFM">
+                            <digest>
+                                DFM filter
+                            </digest>
+                            <description>
+                                The DFM filter internally feeds back more of its distortion for a broad range of
+                                tones from subtle filter sweeps to warm drive.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Circuit"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="djcontrol" get="1" set="1" type="float" size="1">
+            <digest>
+                DJ Control
+            </digest>
+            <description>
+                Controls the transition between low-pass and high-pass filtering.
+                Values above 0.0 filter out low frequencies, while values below 0.0 filter out high
+                frequencies. The filter resonance also shifts as the filtering changes: values near 0.0%
+                result in only a slight boost of the emphasized frequencies; this boost grows
+                progressively as values near -1.0 or 1.0.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="DJ Control"/>
+            </attributelist>
+        </attribute>
+        <attribute name="drive" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Drive
+            </digest>
+            <description>
+                Applies additional input drive to the signal before it reaches the filter to add distortion.
+                At 0.0, the signal remains clean and unaltered. As the <at>drive</at> value is increased,
+                most filter types will progressively blend in the distortion for a more saturated sound.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Drive"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envamount" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Amount
+            </digest>
+            <description>
+                Determines the extent to which the envelope modulation affects the filter
+                frequency.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envattack" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Attack
+            </digest>
+            <description>
+                Sets how quickly the envelope responds to rising input levels.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Attack"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envhold" get="1" set="1" type="int" size="1">
+            <digest>
+                Envelope Hold
+            </digest>
+            <description>
+                When on, the envelope completes the entire attack phase before the release phase is started.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Hold"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envrelease" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Release
+            </digest>
+            <description>
+                Sets how quickly the envelope responds to falling input levels.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Release"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filterslope" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Slope
+            </digest>
+            <description>
+                Sets the filter slope for low-pass, high-pass, band-pass, notch, and notch + LP filters.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="12dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="24dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Slope"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtertype" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Type
+            </digest>
+            <description>
+                Sets the filter type
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="10">
+                    <enumlist>
+                        <enum name="Low-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="High-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Band-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Notch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Morph">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="DJ">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Comb">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Resampling">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Notch+LP">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Vowel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Frequency
+            </digest>
+            <description>
+                Sets the filter cutoff frequency
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfoamount" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Amount
+            </digest>
+            <description>
+                Sets the amount of LFO modulation.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfomorph" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Morph
+            </digest>
+            <description>
+                Morphs the LFO waveform.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfophase" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Phase
+            </digest>
+            <description>
+                Adjusts the offset between the left and right LFO channels. At 180 degrees, the LFO
+                channels will be perfectly out of phase.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Phase"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfophaseoffset" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Phase Offset
+            </digest>
+            <description>
+                Shifts the starting point of both LFO channels along their waveforms.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Phase Offset"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfoquantize" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Quantization
+            </digest>
+            <description>
+                Sets the quantization mode for the LFO.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                None
+                            </digest>
+                            <description>
+                                No quantization
+                            </description>
+                        </enum>
+                        <enum name="Steps">
+                            <digest>
+                                Steps
+                            </digest>
+                            <description>
+                                Divides the LFO cycle into a number of discrete intervals.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Quantization"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lforate" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Rate
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfosmoothing" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Smoothing
+            </digest>
+            <description>
+                Applies smoothing to the LFO Sample and Hold waveform.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Smoothing"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfospin" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Spin
+            </digest>
+            <description>
+                Detunes the left and right LFOs relative to each other.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Spin"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfosteps" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Steps
+            </digest>
+            <description>
+                Defines how many discrete steps are used to divide the LFO cycle.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Steps"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfostereo" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Stereo Mode
+            </digest>
+            <description>
+                Sets the LFO stereo offset mode.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Phase">
+                            <digest>
+                                Phase
+                            </digest>
+                            <description>
+                                Offsets the left and right modulation channels using degrees.
+                            </description>
+                        </enum>
+                        <enum name="Spin">
+                            <digest>
+                                Spin
+                            </digest>
+                            <description>
+                                Progressively diverges the left and right channels of the LFO.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfowaveform" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Waveform
+            </digest>
+            <description>
+                Sets the waveform used by the LFO.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp Up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ramp Down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Wander">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sample and Hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="morph" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Morph
+            </digest>
+            <description>
+                Sets the filter position in its morph cycle.
+                <br/>
+                For the Morph filter, you can smoothly transition between low-pass, band-pass, and high-pass filtering.
+                <br/>
+                For the Comb filter, you can shift the filter between either the peaks or notches that appear
+                at multiples of the set filter <at>frequency</at>.
+                <br/>
+                For the Notch+LP filter, you can shift the position of the notch relative to
+                the low-pass cutoff. For the Vowel filter, you can increasingly normalize the gain of the
+                formants.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="morphslope" get="1" set="1" type="int" size="1">
+            <digest>
+                Morph Filter Slope
+            </digest>
+            <description>
+                Sets the filter slope for the Morph filter.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="6dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="12dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="24dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="48dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Morph Filter Slope"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="output" get="1" set="1" type="float" size="1">
+            <digest>
+                Output Gain
+            </digest>
+            <description>
+                Defines the wet signal level at the output of the device in dB.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oversample" get="1" set="1" type="int" size="1">
+            <digest>
+                Oversample
+            </digest>
+            <description>
+                Activates oversampling hi-quality mode, which helps reduce unwanted artifacts.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oversample"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="resonance" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Resonance
+            </digest>
+            <description>
+                Defines the amount of emphasis at the cutoff frequency specified by <at>frequency</at>.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="sceq" get="1" set="1" type="int" size="1">
+            <digest>
+                Sidechain EQ
+            </digest>
+            <description>
+                When enabled, the internal envelope will only react to the range of frequencies
+                specified by the set filter type and Sidechain EQ controls. By default, a high-pass
+                filter is selected, so the envelope primarily responds to transients, while slower
+                components such as synth envelopes or kick drum tails are ignored.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="sceqtype" get="1" set="1" type="int" size="1">
+            <digest>
+                Sidechain EQ Type
+            </digest>
+            <description>
+                Select the filter type used for the sidechain EQ.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="6">
+                    <enumlist>
+                        <enum name="Low Shelf">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Bell">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="High Shelf">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Low-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Band-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="High-pass">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="scfrequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Sidechain EQ Frequency
+            </digest>
+            <description>
+                Sets the frequency of sidechain input EQ filtering.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="scgain" get="1" set="1" type="float" size="1">
+            <digest>
+                Sidechain Gain
+            </digest>
+            <description>
+                Adjusts the level of the external sidechain signal.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="sclisten" get="1" set="1" type="int" size="1">
+            <digest>
+                Sidechain Listen
+            </digest>
+            <description>
+                Enable this switch to bypass the device's output so that only the sidechain input is
+                audible. This is useful for fine-tuning the sidechain settings.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain Listen"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="scmono" get="1" set="1" type="int" size="1">
+            <digest>
+                Sidechain Mono
+            </digest>
+            <description>
+                Converts the sidechain signal to mono so that the envelope follower modulation is
+                identical across the left and right channels. When enabled, only the third inlet of the
+                object is used as a sidechain signal. When disabled, both the third and fourth inlets
+                will be used.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain Mono"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="scresonance" get="1" set="1" type="float" size="1">
+            <digest>
+                Sidechain EQ Q
+            </digest>
+            <description>
+                Sets the resonance of the sidechain EQ filter.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ Q"/>
+            </attributelist>
+        </attribute>
+        <attribute name="softclip" get="1" set="1" type="int" size="1">
+            <digest>
+                Soft Clip
+            </digest>
+            <description>
+                Enable to apply soft clipping to the device output. This is useful for limiting
+                any peaks caused by high resonance values.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Soft Clip"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="vowelformant" get="1" set="1" type="float" size="1">
+            <digest>
+                Vowel Formant
+            </digest>
+            <description>
+                Morphs through the following vowels: a, e, i, o, and u.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Vowel Formant"/>
+            </attributelist>
+        </attribute>
+        <attribute name="vowelpitch" get="1" set="1" type="float" size="1">
+            <digest>
+                Vowel Pitch
+            </digest>
+            <description>
+                Shifts the formants up or down by the set number of semitones.
+            </description>
+            <attributelist>
+                <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Vowel Pitch"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="abl.device.channeleq~"/>
+        <seealso name="abl.dsp.dfm~"/>
+        <seealso name="abl.dsp.filther~"/>
+        <seealso name="abl.dsp.vowel~"/>
+    </seealsolist>
+</c74object>

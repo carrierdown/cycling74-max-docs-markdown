@@ -1,0 +1,248 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.fuzz~" module="" category="">
+    <digest>Fuzz guitar pedal</digest>
+    <description>Heavy and broken guitar pedal distortion.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">effect</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                gain
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                bass
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                mid
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="5" type="signal">
+            <digest>
+                treble
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="gain" optional="1" type="number">
+            <digest>Gain</digest>
+            <description>Gain</description>
+        </objarg>
+
+        <objarg name="bass" optional="1" type="number">
+            <digest>Bass amount</digest>
+            <description>Bass amount</description>
+        </objarg>
+
+        <objarg name="mid" optional="1" type="number">
+            <digest>Mid amount</digest>
+            <description>Mid amount</description>
+        </objarg>
+
+        <objarg name="treble" optional="1" type="number">
+            <digest>Treble amount</digest>
+            <description>Treble amount</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="bass" get="1" set="1" type="float" size="1">
+            <digest>
+                Bass Amount
+            </digest>
+            <description>Boost or attenuate bass frequencies. [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Bass Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Gain
+            </digest>
+            <description>Boosts or attenuates the gain. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mid" get="1" set="1" type="float" size="1">
+            <digest>
+                Mid Amount
+            </digest>
+            <description>Boost or attenuate middle frequencies. [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mid Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="midfreq" get="1" set="1" type="int" size="1">
+            <digest>
+                Mid Frequency
+            </digest>
+            <description>Sets the frequency of the mid control.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Low">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Mid">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="High">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mid Frequency"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>Sets the dry/wet mix of the output signal</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="sub" get="1" set="1" type="int" size="1">
+            <digest>
+                Sub Boost
+            </digest>
+            <description>Enable or disable an additional low-frequency boost.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sub Boost"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="treble" get="1" set="1" type="float" size="1">
+            <digest>
+                Treble Amount
+            </digest>
+            <description>Boost or attenuate treble frequencies. [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Treble Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.distortion~"/>
+        <seealso name="abl.dsp.overdrive~"/>
+        <seealso name="abl.dsp.saturator~"/>
+        <seealso name="abl.dsp.waveshaper~"/>
+    </seealsolist>
+</c74object>

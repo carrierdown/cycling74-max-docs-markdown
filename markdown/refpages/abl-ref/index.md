@@ -1,0 +1,78 @@
+# Ableton DSP Object Reference
+
+74 objects.
+
+- [abl.device.autofilter~](abl.device.autofilter~.md) — Classic analog filter emulation.
+- [abl.device.channeleq~](abl.device.channeleq~.md) — Semi-parametric 3-band channel EQ
+- [abl.device.compressor~](abl.device.compressor~.md) — Compressor
+- [abl.device.delay~](abl.device.delay~.md) — Stereo delay
+- [abl.device.drift~](abl.device.drift~.md) — Drift synthesizer
+- [abl.device.drumbuss~](abl.device.drumbuss~.md) — Analog-style drum processor
+- [abl.device.drumsampler~](abl.device.drumsampler~.md) — Drum sampler
+- [abl.device.echo~](abl.device.echo~.md) — Modulation delay
+- [abl.device.limiter~](abl.device.limiter~.md) — Limiter
+- [abl.device.redux~](abl.device.redux~.md) — Downsampling and bit-reduction effect
+- [abl.device.reverb~](abl.device.reverb~.md) — Plate reverb
+- [abl.device.roar~](abl.device.roar~.md) — Three-stage saturator
+- [abl.device.spectralresonator~](abl.device.spectralresonator~.md) — Spectral resonator
+- [abl.device.spectraltime~](abl.device.spectraltime~.md) — Spectral delay
+- [abl.device.utility~](abl.device.utility~.md) — Swiss army knife for audio
+- [abl.dsp.alternate~](abl.dsp.alternate~.md) — Alternating modulator
+- [abl.dsp.basicshapes~](abl.dsp.basicshapes~.md) — Basic shape oscillator
+- [abl.dsp.bitgrunge~](abl.dsp.bitgrunge~.md) — Bit-grunge oscillator
+- [abl.dsp.bubble~](abl.dsp.bubble~.md) — Bubble generator
+- [abl.dsp.chip~](abl.dsp.chip~.md) — Square wave chiptune oscillator
+- [abl.dsp.chorus~](abl.dsp.chorus~.md) — Chorus
+- [abl.dsp.compander~](abl.dsp.compander~.md) — Compressor/expander
+- [abl.dsp.crackle~](abl.dsp.crackle~.md) — Crackle sound generator
+- [abl.dsp.darkhall~](abl.dsp.darkhall~.md) — Dark hall reverb
+- [abl.dsp.dfm~](abl.dsp.dfm~.md) — Digitally modeled analog lowpass filter
+- [abl.dsp.distortion~](abl.dsp.distortion~.md) — Guitar pedal distortion
+- [abl.dsp.doubler~](abl.dsp.doubler~.md) — Doubler
+- [abl.dsp.dualbasicshapes~](abl.dsp.dualbasicshapes~.md) — Dual basic shape oscillator
+- [abl.dsp.ensemble~](abl.dsp.ensemble~.md) — Ensemble
+- [abl.dsp.envfollower~](abl.dsp.envfollower~.md) — Envelope follower
+- [abl.dsp.euclid~](abl.dsp.euclid~.md) — Euclidean rhythm ramp generator
+- [abl.dsp.expshaper~](abl.dsp.expshaper~.md) — Exponential shaper
+- [abl.dsp.extratone~](abl.dsp.extratone~.md) — Granular-esque kick drum tone oscillator
+- [abl.dsp.filterednoise~](abl.dsp.filterednoise~.md) — Filtered noise generator
+- [abl.dsp.filther~](abl.dsp.filther~.md) — Distorted lowpass filter
+- [abl.dsp.flanger~](abl.dsp.flanger~.md) — Flanger
+- [abl.dsp.fmbass~](abl.dsp.fmbass~.md) — Three operator FM oscillator
+- [abl.dsp.foldfm~](abl.dsp.foldfm~.md) — Wavefolding FM oscillator
+- [abl.dsp.fuzz~](abl.dsp.fuzz~.md) — Fuzz guitar pedal
+- [abl.dsp.harmonicfm~](abl.dsp.harmonicfm~.md) — Harmonic FM oscillator
+- [abl.dsp.meldfilter~](abl.dsp.meldfilter~.md) — Meta-filter
+- [abl.dsp.meldosc~](abl.dsp.meldosc~.md) — Meta-oscillator
+- [abl.dsp.modalresonator~](abl.dsp.modalresonator~.md) — Modal resonator
+- [abl.dsp.modulator~](abl.dsp.modulator~.md) — Modulation signal generator
+- [abl.dsp.noiseloop~](abl.dsp.noiseloop~.md) — Noise buffer looper
+- [abl.dsp.noisyshapes~](abl.dsp.noisyshapes~.md) — Noisy dual basic shape oscillator
+- [abl.dsp.overdrive~](abl.dsp.overdrive~.md) — Overdriven guitar pedal
+- [abl.dsp.phaser~](abl.dsp.phaser~.md) — Phaser
+- [abl.dsp.pitchestimator~](abl.dsp.pitchestimator~.md) — Frequency detector
+- [abl.dsp.pitchshifter~](abl.dsp.pitchshifter~.md) — Pitch shifter
+- [abl.dsp.prism~](abl.dsp.prism~.md) — Prism reverb
+- [abl.dsp.pulsate~](abl.dsp.pulsate~.md) — Random pulse emitter
+- [abl.dsp.quartz~](abl.dsp.quartz~.md) — Quartz reverb
+- [abl.dsp.rain~](abl.dsp.rain~.md) — Rain sound generator
+- [abl.dsp.ramp~](abl.dsp.ramp~.md) — Ramp generator
+- [abl.dsp.ringmod~](abl.dsp.ringmod~.md) — Ring modulator
+- [abl.dsp.saturator~](abl.dsp.saturator~.md) — Saturator
+- [abl.dsp.shepard~](abl.dsp.shepard~.md) — Shepard tone oscillator
+- [abl.dsp.shimmer~](abl.dsp.shimmer~.md) — Shimmer reverb
+- [abl.dsp.simplefm~](abl.dsp.simplefm~.md) — Two-operator FM oscillator
+- [abl.dsp.squarefifth~](abl.dsp.squarefifth~.md) — Morphing square wave oscillator
+- [abl.dsp.squaresync~](abl.dsp.squaresync~.md) — Dual square wave oscillator
+- [abl.dsp.stereolfo~](abl.dsp.stereolfo~.md) — Stereo low-frequency oscillator
+- [abl.dsp.subosc~](abl.dsp.subosc~.md) — Oscillator with sub bass
+- [abl.dsp.swarm~](abl.dsp.swarm~.md) — Multi-oscillator swarm
+- [abl.dsp.tarp~](abl.dsp.tarp~.md) — Kick/bass oscillator
+- [abl.dsp.tides~](abl.dsp.tides~.md) — Modulating algorithmic reverb
+- [abl.dsp.transform~](abl.dsp.transform~.md) — Signal transformer
+- [abl.dsp.transientdesign~](abl.dsp.transientdesign~.md) — Transient designer
+- [abl.dsp.velvetnoise~](abl.dsp.velvetnoise~.md) — A velvet noise generator
+- [abl.dsp.vibrato~](abl.dsp.vibrato~.md) — Stereo vibrato effect
+- [abl.dsp.vowel~](abl.dsp.vowel~.md) — Vowel bandpass filter
+- [abl.dsp.wander~](abl.dsp.wander~.md) — Wandering modulator
+- [abl.dsp.waveshaper~](abl.dsp.waveshaper~.md) — Waveshaper

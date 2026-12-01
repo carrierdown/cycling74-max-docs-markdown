@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.envfollower~" module="" category="">
+    <digest>Envelope follower</digest>
+    <description>An envelope follower with attack and release control</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">utility</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Input
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                attack
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                release
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="attack" optional="1" type="number">
+            <digest>(optional) Attack time in seconds</digest>
+            <description>(optional) Attack time in seconds.</description>
+        </objarg>
+
+        <objarg name="release" optional="1" type="number">
+            <digest>(optional) Release time in seconds</digest>
+            <description>(optional) Release time in seconds.</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                envelope
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Attack Time
+            </digest>
+            <description>Sets how long (in seconds) it takes the envelope to reach the maximum value.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="release" get="1" set="1" type="float" size="1">
+            <digest>
+                Release Time
+            </digest>
+            <description>Sets how long (in seconds) it takes the envelope to fall from the maximum value.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Release Time"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.compressor~"/>
+    </seealsolist>
+</c74object>

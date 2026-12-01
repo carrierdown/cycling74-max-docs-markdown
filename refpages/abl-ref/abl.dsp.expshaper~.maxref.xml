@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.expshaper~" module="" category="">
+    <digest>Exponential shaper</digest>
+    <description>Shapes a normalized value to give a variable exponential/logarithmic bend. The
+        amount parameter scales the bending from exponential to linear to logarithmic.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">utility</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Input
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                amount
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="amount" optional="1" type="number">
+            <digest>(optional) Amount</digest>
+            <description>(optional) Amount</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                shaped output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg name='amount' optional='1' type='number'>
+            <digest>(optional) Amount</digest>
+            <description>(optional) Amount</description>
+        </objarg>
+    </objarglist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Amount
+            </digest>
+            <description/>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Amount"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+    </seealsolist>
+</c74object>

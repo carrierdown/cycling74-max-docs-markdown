@@ -1,0 +1,470 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.spectraltime~" module="" category="">
+    <digest>Spectral delay</digest>
+    <description>Spectral freeze and delay effect</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            spectral
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="crossfade_pct" get="1" set="1" type="float" size="1" alias="crossfade">
+            <digest>
+                Crossfade Percent
+            </digest>
+            <description>
+                When <at>freeze_mode</at> is 'retrigger', <at>retrigger_mode</at> is 'sync', and <at>fade</at> is
+                'crossfade', controls the crossfade time as a percentage of <at>interval.</at> [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Crossfade Percent"/>
+            </attributelist>
+        </attribute>
+        <attribute name="delay_mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Delay Mix
+            </digest>
+            <description>
+                Sets the delay dry/wet amount. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Mix"/>
+            </attributelist>
+        </attribute>
+        <attribute name="delay_time" get="1" set="1" type="float" size="1">
+            <digest>
+                Delay Time
+            </digest>
+            <description>
+                Sets the delay time in seconds. [0.01, 3.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fade" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze Fade Type
+            </digest>
+            <description>
+                Sets the freeze fade type.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Crossfade">
+                            <digest>
+                                Crossfade
+                            </digest>
+                            <description>
+                                Allows the new freeze to fade in and the old one (or the dry signal) fades out.
+                                Crossfade duration is controlled by <at>crossfade_pct</at>.
+                            </description>
+                        </enum>
+                        <enum name="Envelope">
+                            <digest>
+                                Envelope
+                            </digest>
+                            <description>
+                                Allows a new freeze to fade in and out based on <at>fade_in</at> and <at>fade_out</at>.
+                                Up to eight simultaneous freezes can be stacked.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze Fade Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fade_in" get="1" set="1" type="float" size="1">
+            <digest>
+                Fade In
+            </digest>
+            <description>
+                When <at>freeze_mode</at> is 'retrigger', <at>retrigger_mode</at> is onsets, and <at>fade</at> is
+                'crossfade', controls the crossfade time (in seconds). If <at>fade</at> is 'envelope' instead, controls
+                the fade in time. [0.002, 10.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Fade In"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fade_out" get="1" set="1" type="float" size="1">
+            <digest>
+                Fade Out
+            </digest>
+            <description>
+                Sets the time over which a freeze will fade out. [0.02, 10.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Fade Out"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback
+            </digest>
+            <description>
+                Sets the amount of output that is fed back to the delay input. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freeze" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze
+            </digest>
+            <description>
+                Enables/disables the freezer effect. Re-enabling when in manual freeze mode will re-freeze the
+                audio.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freeze_mode" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze Mode
+            </digest>
+            <description>
+                Sets the main freeze mode.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Manual">
+                            <digest>
+                                Manual
+                            </digest>
+                            <description>
+                                Audio is frozen when <at>freeze</at> is 1
+                            </description>
+                        </enum>
+                        <enum name="Retrigger">
+                            <digest>
+                                Retrigger
+                            </digest>
+                            <description>
+                                Audio can be frozen automatically on every onset or at regular intervals
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mask" get="1" set="1" type="float" size="1">
+            <digest>
+                Mask
+            </digest>
+            <description>
+                Limit the effect of <at>tilt</at> and <at>spray.</at> Negative values limit the effects on
+                lower frequencies, and positive values limit the effect on higher frequencies. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mask"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="order" get="1" set="1" type="int" size="1">
+            <digest>
+                Processing Order
+            </digest>
+            <description>
+                Sets the processing order of the freezer and delay stages.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Freeze -&gt; Delay">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Delay -&gt; Freeze">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Processing Order"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pregain" get="1" set="1" type="float" size="1">
+            <digest>
+                Pre-gain
+            </digest>
+            <description>
+                Sets the gain of the input signal in dB. [-70.6, 0.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pre-gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="resolution" get="1" set="1" type="int" size="1">
+            <digest>
+                Resolution
+            </digest>
+            <description>
+                Sets the resolution the device uses to process the incoming signal. Lower resolutions reduce
+                the overall latency at the cost of accuracy and fidelity.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Low">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Mid">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="High">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ultra">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Resolution"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="retrig_mode" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze Retrigger Mode
+            </digest>
+            <description>
+                Sets the freeze retrigger mode.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Onsets">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sync">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze Retrigger Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="sensitivity" get="1" set="1" type="float" size="1">
+            <digest>
+                Sensitivity
+            </digest>
+            <description>
+                When <at>freeze_mode</at> is 'retrigger' and <at>retrigger_mode</at> is 'onsets', controls
+                sensitivity of onset detection. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sensitivity"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shift" get="1" set="1" type="float" size="1">
+            <digest>
+                Shift
+            </digest>
+            <description>
+                Shift the frequency of the delayed signal. [-400., 400.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Shift"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spray" get="1" set="1" type="float" size="1">
+            <digest>
+                Spray
+            </digest>
+            <description>
+                Distribute the delay times for different frequencies within a given time range. [0., 0.4]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spray"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spread" get="1" set="1" type="float" size="1">
+            <digest>
+                Spread
+            </digest>
+            <description>
+                Sets the stereo width of <at>tilt</at> and <at>spray.</at> [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spread"/>
+            </attributelist>
+        </attribute>
+        <attribute name="tilt" get="1" set="1" type="float" size="1">
+            <digest>
+                Tilt
+            </digest>
+            <description>
+                Skew the delay times for different frequencies. At positive values, high frequencies are
+                delayed more than low frequencies. At negative values, low frequencies are delayed more than high
+                frequencies. [-2., 2.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Tilt"/>
+            </attributelist>
+        </attribute>
+        <attribute name="time_sync_interval" get="1" set="1" type="float" size="1">
+            <digest>
+                Freeze Time Sync Interval
+            </digest>
+            <description>
+                When <at>freeze_mode</at> is 'retrigger' and <at>retrigger_mode</at> is 'sync', controls the
+                retrigger time (in seconds). [0.02, 10.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze Time Sync Interval"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.spectralresonator~"/>
+    </seealsolist>
+</c74object>

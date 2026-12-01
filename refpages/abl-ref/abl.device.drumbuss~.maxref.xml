@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.drumbuss~" module="" category="">
+    <digest>Analog-style drum processor</digest>
+    <description>Drum-buss is designed to add body and character to a group of drums, while gluing them together in a
+        tight mix.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                Drive
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                Crunch
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                Boom
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="drive" optional="1" type="number">
+            <digest>Drive</digest>
+            <description>Drive</description>
+        </objarg>
+
+        <objarg name="crunch" optional="1" type="number">
+            <digest>Crunch</digest>
+            <description>Crunch</description>
+        </objarg>
+
+        <objarg name="boom" optional="1" type="number">
+            <digest>Boom</digest>
+            <description>Boom</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="boom" get="1" set="1" type="float" size="1">
+            <digest>
+                Boom
+            </digest>
+            <description>
+                Adjusts the amount of low-frequency enhancement. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Boom"/>
+            </attributelist>
+        </attribute>
+        <attribute name="boomfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Boom Frequency
+            </digest>
+            <description>
+                Adjusts the frequency of the low-frequency enhancer. [30., 90.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Boom Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="boomsolo" get="1" set="1" type="int" size="1">
+            <digest>
+                Solo Boom
+            </digest>
+            <description>
+                Auditions the result of the low-frequency enhancer.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Solo Boom"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="compressor" get="1" set="1" type="int" size="1">
+            <digest>
+                Compressor
+            </digest>
+            <description>
+                Enables the compressor.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Compressor"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="crunch" get="1" set="1" type="float" size="1">
+            <digest>
+                Crunch
+            </digest>
+            <description>
+                Adds extra distortion to the mid-high frequencies. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Crunch"/>
+            </attributelist>
+        </attribute>
+        <attribute name="damping" get="1" set="1" type="float" size="1">
+            <digest>
+                Damping Frequency
+            </digest>
+            <description>
+                Sets the damping frequency in Hz for the output signal. [500., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Damping Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Boom Decay
+            </digest>
+            <description>
+                Adjusts the decay rate of low frequencies. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Boom Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name='distortion' get='1' set='1' type='long' size='1'>
+            <digest>Distortion</digest>
+            <description>Sets the type of distortion applied to the input signal.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Soft">
+                            <digest>
+                                Soft
+                            </digest>
+                            <description>
+                                Waveshaping distortion
+                            </description>
+                        </enum>
+                        <enum name="Medium">
+                            <digest>
+                                Medium
+                            </digest>
+                            <description>
+                                Limiting distortion
+                            </description>
+                        </enum>
+                        <enum name="Hard">
+                            <digest>
+                                Hard
+                            </digest>
+                            <description>
+                                Clipping distortion with bass boost
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+            </attributelist>
+        </attribute>
+
+        <attribute name='drive' get='1' set='1' type='float64' size='1'>
+            <digest>Drive</digest>
+            <description>Sets the drive amount. [0., 1.]</description>
+        </attribute>
+
+        <attribute name='input' get='1' set='1' type='float64' size='1'>
+            <digest>Input gain</digest>
+            <description>Sets the gain of the input signal (in dB). [-70., 0.]</description>
+        </attribute>
+
+        <attribute name='mix' get='1' set='1' type='float64' size='1'>
+            <digest>Dry/wet</digest>
+            <description>Sets the dry/wet mix of the output signal. [0., 1.]</description>
+        </attribute>
+
+        <attribute name='output' get='1' set='1' type='float64' size='1'>
+            <digest>Output gain</digest>
+            <description>Sets the amount of gain applied to the processed signal (in dB). [-40., 3.]</description>
+        </attribute>
+
+        <attribute name='transients' get='1' set='1' type='float64' size='1'>
+            <digest>Transient shaping</digest>
+            <description>Emphasize or de-emphasize the transients of mid-high frequencies. [-1., 1.]</description>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+    <seealsolist>
+        <seealso name="abl.device.compressor~"/>
+        <seealso name="abl.device.roar~"/>
+        <seealso name="abl.device.limiter~"/>
+    </seealsolist>
+</c74object>

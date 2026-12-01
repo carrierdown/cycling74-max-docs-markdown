@@ -1,0 +1,200 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.prism~" module="" category="">
+    <digest>Prism reverb</digest>
+    <description>Algorithmic Prism reverb from Live's Hybrid Reverb device.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">effect</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                decay
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                size
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="decay" optional="1" type="number">
+            <digest>Decay</digest>
+            <description>Decay</description>
+        </objarg>
+
+        <objarg name="size" optional="1" type="number">
+            <digest>Size</digest>
+            <description>Size</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="crossover" get="1" set="1" type="float" size="1">
+            <digest>
+                Crossover Frequency
+            </digest>
+            <description>Controls the crossover frequency between the low-frequency and high-frequency portions of the
+                reverb tail which in turn adjusts the frequency content affected by the lowmult and highmult attributes.
+                [400., 5500.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Crossover Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Decay
+            </digest>
+            <description>Adjusts the approximate time in seconds required for the algorithm's reverb tail to drop to
+                1/1000th (-60dB) of its initial amplitude. [0.1, 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freeze" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze
+            </digest>
+            <description>Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highmult" get="1" set="1" type="float" size="1">
+            <digest>
+                High Decay Time Multiplier
+            </digest>
+            <description>Scales the decay time of the high-end of the reverb tail. [0.1, 5.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Decay Time Multiplier"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowmult" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Decay Time Multiplier
+            </digest>
+            <description>Scales the decay time of the low-end of the reverb tail. [0.1, 5.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Decay Time Multiplier"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>Sets the dry/wet mix of the output signal. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="size" get="1" set="1" type="float" size="1">
+            <digest>
+                Size
+            </digest>
+            <description>Controls the size of the virtual room. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Size"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.reverb~"/>
+        <seealso name="abl.dsp.darkhall~"/>
+        <seealso name="abl.dsp.quartz~"/>
+        <seealso name="abl.dsp.shimmer~"/>
+        <seealso name="abl.dsp.tides~"/>
+    </seealsolist>
+</c74object>

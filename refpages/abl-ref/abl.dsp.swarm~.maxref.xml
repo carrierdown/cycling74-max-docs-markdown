@@ -1,0 +1,181 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.swarm~" module="" category="">
+    <digest>Multi-oscillator swarm</digest>
+    <description>A swarm of oscillators with modulation and frequency spacing.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                motion
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                spacing
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="motion" optional="1" type="number">
+            <digest>Motion</digest>
+            <description>Motion</description>
+        </objarg>
+
+        <objarg name="spacing" optional="1" type="number">
+            <digest>Spacing</digest>
+            <description>Spacing</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the oscillator frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="motion" get="1" set="1" type="float" size="1">
+            <digest>
+                Motion
+            </digest>
+            <description>Sets the amount of random pitch modulation. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Motion"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shape" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator Shape
+            </digest>
+            <description>Sets the oscillator shape</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Saw">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Shape"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spacing" get="1" set="1" type="float" size="1">
+            <digest>
+                Spacing
+            </digest>
+            <description>Sets the spread and inharmonicity of the chord. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spacing"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.basicshapes~"/>
+        <seealso name="abl.dsp.dualbasicshapes~"/>
+    </seealsolist>
+</c74object>

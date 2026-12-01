@@ -1,0 +1,307 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.delay~" module="" category="effect">
+    <digest>Stereo delay</digest>
+    <description>Stereo delay</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                feedback
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="feedback" optional="1" type="number">
+            <digest>Feedback</digest>
+            <description>Feedback</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="clear">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Clear
+            </digest>
+            <description>
+                Clear delay lines
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                Function depends on inlet
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="delay" get="1" set="1" type="float" size="2">
+            <digest>
+                Delay Time
+            </digest>
+            <description>
+                Sets the left and right delay time in seconds. [0.001, 5.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="eco" get="1" set="1" type="int" size="1">
+            <digest>
+                Eco Processing
+            </digest>
+            <description>
+                Enables/disables eco mode for cheaper processing.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Eco Processing"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback
+            </digest>
+            <description>
+                Sets the gain of the feedback loops. [0., 0.95]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter
+            </digest>
+            <description>
+                Enables/disables the internal bandpass filter.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Frequency
+            </digest>
+            <description>
+                Sets the frequency of the internal bandpass filter. [50., 18000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter_width" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Width
+            </digest>
+            <description>
+                Sets the width of the internal bandpass filter. [0.5, 9.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Width"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freeze" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze Delay
+            </digest>
+            <description>
+                Enables/disables delay freeze.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze Delay"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modfilter" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Modulation
+            </digest>
+            <description>
+                Sets the amplitude of the internal filter modulation. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Modulation"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Frequency
+            </digest>
+            <description>
+                Sets the internal modulation oscillator frequency which can control the filter and delay times. [0.01,
+                40.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modtime" get="1" set="1" type="float" size="1">
+            <digest>
+                Time Modulation
+            </digest>
+            <description>
+                Sets the amplitude of the internal delay time modulation. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Time Modulation"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pingpong" get="1" set="1" type="int" size="1">
+            <digest>
+                Ping-pong Mode
+            </digest>
+            <description>
+                Enables/disables ping-pong delay mode.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ping-pong Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="smoothmode" get="1" set="1" type="int" size="1">
+            <digest>
+                Smoothing Mode
+            </digest>
+            <description>
+                Sets the behavior of the delay when delay time is changed.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Repitch">
+                            <digest>
+                                Repitch
+                            </digest>
+                            <description>
+                                Repitch causes a pitch variation, similar to the behavior of old tape delay units.
+                            </description>
+                        </enum>
+                        <enum name="Fade">
+                            <digest>
+                                Fade
+                            </digest>
+                            <description>
+                                Fade creates a crossfade between the old and new delay times. This sounds similar to
+                                time stretching if the delay time is changed gradually.
+                            </description>
+                        </enum>
+                        <enum name="Jump">
+                            <digest>
+                                Jump
+                            </digest>
+                            <description>
+                                Jump immediately changes to the new delay time (which can cause audible artifacts).
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Smoothing Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.echo~"/>
+    </seealsolist>
+</c74object>

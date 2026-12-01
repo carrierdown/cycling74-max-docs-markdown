@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.velvetnoise~" module="" category="">
+    <digest>A velvet noise generator</digest>
+    <description>A noise generator useful for noise convolution.
+        <br/>
+        Velvet noise is an impulse train where impulses are randomly positive and negative.
+        The spacing between the impulses is derived from the number of samples that defines a temporal slice in which
+        only one impulse exists. The impulse can be located anywhere within its slice. One characteristic of this
+        impulse train is that even with a relatively low density, it has a fairly even spectrum.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">utility</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="spacing" optional="1" type="number">
+            <digest>Impulse spacing</digest>
+            <description>Impulse spacing</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="spacing" get="1" set="1" type="float" size="1">
+            <digest>
+                Spacing
+            </digest>
+            <description>Sets the average spacing between impulses. [5, 100000]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spacing"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+    </seealsolist>
+</c74object>

@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.filterednoise~" module="" category="">
+    <digest>Filtered noise generator</digest>
+    <description>A noise generator with a resonant bandpass filter.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                offset
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                narrow
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="offset" optional="1" type="number">
+            <digest>Offset center frequency</digest>
+            <description>Offset center frequency</description>
+        </objarg>
+
+        <objarg name="narrow" optional="1" type="number">
+            <digest>Narrowness of the pass band</digest>
+            <description>Narrowness of the pass band</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the center frequency of the bandpass filter Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="narrow" get="1" set="1" type="float" size="1">
+            <digest>
+                Passband Narrowness
+            </digest>
+            <description>Sets the narrowness of the bandpass filter. As the value approaches 1.0, the bandwidth
+                decreases to zero and resonance is added to increase the peak. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Passband Narrowness"/>
+            </attributelist>
+        </attribute>
+        <attribute name="offset" get="1" set="1" type="float" size="1">
+            <digest>
+                Offset Center Frequency
+            </digest>
+            <description>Offset the center frequency of the band-limited noise. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Offset Center Frequency"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.noiseloop~"/>
+        <seealso name="abl.dsp.noisyshapes~"/>
+    </seealsolist>
+</c74object>

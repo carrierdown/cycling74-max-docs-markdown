@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.extratone~" module="" category="">
+    <digest>Granular-esque kick drum tone oscillator</digest>
+    <description>An oscillator created by retriggering a kick at the rate of the oscillator frequency. It produces
+        granular-esque kick drum tones found in Extratone music.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                pitch
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                envamount
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Trigger frequency</digest>
+            <description>Trigger frequency</description>
+        </objarg>
+
+        <objarg name="pitch" optional="1" type="number">
+            <digest>Base pitch</digest>
+            <description>Base pitch</description>
+        </objarg>
+
+        <objarg name="envamount" optional="1" type="number">
+            <digest>Envelope amount</digest>
+            <description>Envelope amount</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="envamount" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Amount
+            </digest>
+            <description>Sets the amount of envelope by adjusting resonance, frequency modulation depth, and the
+                modulation shape of the kick oscillator. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Trigger Frequency
+            </digest>
+            <description>Sets the retrigger frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Trigger Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pitch" get="1" set="1" type="float" size="1">
+            <digest>
+                Base Pitch
+            </digest>
+            <description>Sets the base pitch of the kick oscillator as a macro. Internally, this is mapped from 20 Hz to
+                100 Hz. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Base Pitch"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.shepard~"/>
+        <seealso name="abl.dsp.tarp~"/>
+    </seealsolist>
+</c74object>

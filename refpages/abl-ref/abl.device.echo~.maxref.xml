@@ -1,0 +1,628 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.echo~" module="" category="">
+    <digest>Modulation delay</digest>
+    <description>A modulation delay effect that allows setting the delay time on two independent delay lines, while also
+        giving control over envelope and filter modulation.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                rate
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                mod
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                feedback
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="clear">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Clear
+            </digest>
+            <description>
+                Clear delay line feedback
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="channel_mode" get="1" set="1" type="int" size="1">
+            <digest>
+                Channel Mode
+            </digest>
+            <description>
+                Sets the channel mode.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Stereo">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ping-pong">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Mid/Side">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Channel mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="clip" get="1" set="1" type="int" size="1">
+            <digest>
+                Clip Dry Signal
+            </digest>
+            <description>
+                Applies the input gain to the dry signal as well, allowing distortion for an authentic hardware feel.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Clip dry signal"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="delay" get="1" set="1" type="float" size="2">
+            <digest>
+                Delay Time
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="drywetmode" get="1" set="1" type="int" size="1">
+            <digest>
+                Dry/wet Mode
+            </digest>
+            <description>
+                Sets the way processed and dry signals are balanced.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Linear">
+                            <digest>
+                                Linear
+                            </digest>
+                            <description>
+                                Uses linear dry/wet mixing
+                            </description>
+                        </enum>
+                        <enum name="Equal-loudness">
+                            <digest>
+                                Equal-loudness
+                            </digest>
+                            <description>
+                                Makes a 50/50 mix to sound equally loud for most signals
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="duck" get="1" set="1" type="int" size="1">
+            <digest>
+                Ducking
+            </digest>
+            <description>
+                When enabled, the wet signal will be proportionally reduced as long as there is an input signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ducking"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="duck_release" get="1" set="1" type="float" size="1">
+            <digest>
+                Duck Release
+            </digest>
+            <description>
+                Sets the ducking release time in seconds. [0.02, 1.5]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Duck Release"/>
+            </attributelist>
+        </attribute>
+        <attribute name="duck_threshold" get="1" set="1" type="float" size="1">
+            <digest>
+                Duck Threshold
+            </digest>
+            <description>
+                Sets the ducking threshold in dB. [-60., 0.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Duck Threshold"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fbinvert" get="1" set="1" type="int" size="1">
+            <digest>
+                Invert Feedback
+            </digest>
+            <description>
+                Enables/disables inverting the feedback signal before adding it back to the input. This can
+                change the sound significantly for short delay times.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Invert Feedback"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback
+            </digest>
+            <description>
+                Sets the amount of each channel's output that is fed back into its input. [0., 1.5]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gate" get="1" set="1" type="int" size="1">
+            <digest>
+                Gate
+            </digest>
+            <description>
+                Enables/disables the output gate.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gate"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gate_release" get="1" set="1" type="float" size="1">
+            <digest>
+                Gate Release
+            </digest>
+            <description>
+                Sets the gate release time in seconds. [0.05, 3.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gate Release"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gate_threshold" get="1" set="1" type="float" size="1">
+            <digest>
+                Gate Threshold
+            </digest>
+            <description>
+                Sets the gate threshold in dB. [-60., 0.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gate Threshold"/>
+            </attributelist>
+        </attribute>
+        <attribute name="input" get="1" set="1" type="float" size="1">
+            <digest>
+                Input Gain
+            </digest>
+            <description>
+                Sets the input gain in dB. [-40., 40.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_delay" get="1" set="1" type="float" size="1">
+            <digest>
+                Delay Modulation
+            </digest>
+            <description>
+                Adjust the amount of modulation that is applied to the delay time. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Modulation"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_envelope" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope
+            </digest>
+            <description>
+                Blend between the modulation oscillator and an envelope follower. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_freq" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Frequency
+            </digest>
+            <description>
+                Sets the frequency of the modulation oscillator in Hz. [0.01, 40.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_mult" get="1" set="1" type="int" size="1">
+            <digest>
+                Modulation x4
+            </digest>
+            <description>
+                Enables/disables scaling the delay time modulation depth by a factor of four. With short delay
+                times, this produces deep flanging sounds.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation x4"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_phase" get="1" set="1" type="float" size="1">
+            <digest>
+                Phase
+            </digest>
+            <description>
+                Adjusts the amount of offset between the waveforms for the left and right channel. At 180
+                degrees, the channels will be perfectly out of phase. [0., 180.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Phase"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_waveform" get="1" set="1" type="int" size="1">
+            <digest>
+                Modulation waveform
+            </digest>
+            <description>
+                Sets the modulation waveform.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="6">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Amount
+            </digest>
+            <description>
+                Sets the amount of noise added to the signal. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise_morph" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Morph
+            </digest>
+            <description>
+                Morph between different types of noise. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="output" get="1" set="1" type="float" size="1">
+            <digest>
+                Output Gain
+            </digest>
+            <description>
+                Sets the output gain in dB. [-76., 12.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="repitch" get="1" set="1" type="int" size="1">
+            <digest>
+                Repitch
+            </digest>
+            <description>
+                This causes a pitch variation when changing the delay time, similar to the behavior of hardware
+                delay units. When disabled, changing the delay time creates a crossfade between the new and old delay
+                times.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Repitch"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="repitch_smoothing_time" get="1" set="1" type="float" size="1">
+            <digest>
+                Repitch Smoothing Time
+            </digest>
+            <description>
+                Adjust how quickly a new pitch variation is applied when changing the delay time. [0.01, 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Repitch Smoothing Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="reverb" get="1" set="1" type="float" size="1">
+            <digest>
+                Reverb Amount
+            </digest>
+            <description>
+                Sets the amount of reverb. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Reverb Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="reverb_decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Reverb Decay
+            </digest>
+            <description>
+                Sets the length of the reverb tail. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Reverb Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="reverb_location" get="1" set="1" type="int" size="1">
+            <digest>
+                Reverb location
+            </digest>
+            <description>
+                Sets the location in the processing chain where reverb is added.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Pre">
+                            <digest>
+                                Pre
+                            </digest>
+                            <description>
+                                Before the delay
+                            </description>
+                        </enum>
+                        <enum name="Post">
+                            <digest>
+                                Post
+                            </digest>
+                            <description>
+                                After the delay
+                            </description>
+                        </enum>
+                        <enum name="Feedback">
+                            <digest>
+                                Feedback
+                            </digest>
+                            <description>
+                                Within the delay feedback loop
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Reverb location"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="width" get="1" set="1" type="float" size="1">
+            <digest>
+                Stereo Width
+            </digest>
+            <description>
+                Sets the stereo width of the wet signal. 0 yields a mono signal whereas values from 1 to 2
+                create a widened stereo panorama. [0., 2.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Width"/>
+            </attributelist>
+        </attribute>
+        <attribute name="wobble" get="1" set="1" type="float" size="1">
+            <digest>
+                Wobble Amount
+            </digest>
+            <description>
+                Sets the amount of wobble added to the signal. This adds irregular modulation of the delay
+                time, simulating tape delays. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Wobble Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="wobble_morph" get="1" set="1" type="float" size="1">
+            <digest>
+                Wobble Morph
+            </digest>
+            <description>
+                Morph between different types of wobble modulation. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Wobble Morph"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.device.delay~"/>
+    </seealsolist>
+</c74object>

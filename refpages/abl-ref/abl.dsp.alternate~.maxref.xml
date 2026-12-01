@@ -1,0 +1,539 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.alternate~" module="" category="">
+    <digest>Alternating modulator</digest>
+    <description>Outputs a signal that alternates between two values.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">generator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                phase
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                l1
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="INLET_TYPE">
+            <digest>
+                l2
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="phase" optional="1" type="number">
+            <digest>Phase</digest>
+            <description>Phase</description>
+        </objarg>
+
+        <objarg name="l1" optional="1" type="number">
+            <digest>L1</digest>
+            <description>L1</description>
+        </objarg>
+
+        <objarg name="l2" optional="1" type="number">
+            <digest>L2</digest>
+            <description>L2</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                alternate
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                transformed alternate
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the frequency of the modulator in Hz. [0.01, 200.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fx1" get="1" set="1" type="float" size="1">
+            <digest>
+                FX 1
+            </digest>
+            <description>Applies a transformer to the modulator. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FX 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fx1_type" get="1" set="1" type="int" size="1">
+            <digest>
+                FX 1 Type
+            </digest>
+            <description>Sets the type of the first modulator transformation.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="18">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                None
+                            </digest>
+                            <description>
+                                No transformation
+                            </description>
+                        </enum>
+                        <enum name="Offset">
+                            <digest>
+                                Offset
+                            </digest>
+                            <description>
+                                Offsets the input
+                            </description>
+                        </enum>
+                        <enum name="Attenuverter">
+                            <digest>
+                                Attenuverter
+                            </digest>
+                            <description>
+                                Scales the input
+                            </description>
+                        </enum>
+                        <enum name="Gate">
+                            <digest>
+                                Gate
+                            </digest>
+                            <description>
+                                Passes the input through for certain amount of time
+                            </description>
+                        </enum>
+                        <enum name="Skew unipolar">
+                            <digest>
+                                Skew unipolar
+                            </digest>
+                            <description>
+                                Skews values towards -1 or 1
+                            </description>
+                        </enum>
+                        <enum name="Skew bipolar">
+                            <digest>
+                                Skew bipolar
+                            </digest>
+                            <description>
+                                Skews values towards 0 or -1 and 1.
+                            </description>
+                        </enum>
+                        <enum name="Unipolarizer">
+                            <digest>
+                                Unipolarizer
+                            </digest>
+                            <description>
+                                Restricts output to be unipolar. This transformer interpolates between three behaviors:
+                                scaling from [-1, 1] to [0, 1], half-wave rectifying, and fully rectifying.
+                            </description>
+                        </enum>
+                        <enum name="Quantizer">
+                            <digest>
+                                Quantizer
+                            </digest>
+                            <description>
+                                Quantizes steps to have equal height.
+                            </description>
+                        </enum>
+                        <enum name="Sample and hold">
+                            <digest>
+                                Sample and hold
+                            </digest>
+                            <description>
+                                Captures and holds a value for a certain length of time
+                            </description>
+                        </enum>
+                        <enum name="Independent sample and hold">
+                            <digest>
+                                Independent sample and hold
+                            </digest>
+                            <description>
+                                Captures and holds a value for a certain length of time, independent of the modulator's
+                                frequency
+                            </description>
+                        </enum>
+                        <enum name="Clipper">
+                            <digest>
+                                Clipper
+                            </digest>
+                            <description>
+                                Hard clips a signal in various ways. The transformer switches between three behaviors
+                                depending on the <at>macro</at> value:
+                                <br/>
+                                Less than 0.5: everything below threshold is zero, and the remainder is scaled
+                                <br/>
+                                Equal to 0.5: no clipping
+                                <br/>
+                                Greater than 0.5: boosts and clamps everything above abs(x) = 1
+                            </description>
+                        </enum>
+                        <enum name="Fade in">
+                            <digest>
+                                Fade in
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Fade out">
+                            <digest>
+                                Fade out
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Slew down">
+                            <digest>
+                                Slew down
+                            </digest>
+                            <description>
+                                Limits the speed at which values decrease
+                            </description>
+                        </enum>
+                        <enum name="Slew up">
+                            <digest>
+                                Slew up
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase
+                            </description>
+                        </enum>
+                        <enum name="Slew up and down">
+                            <digest>
+                                Slew up and down
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase or decrease
+                            </description>
+                        </enum>
+                        <enum name="Triggered envelope">
+                            <digest>
+                                Triggered envelope
+                            </digest>
+                            <description>
+                                Turns the input signal into an exponentially decaying envelope. The decay time is
+                                controlled by the associated FX macro value. The envelope is triggered when a zero
+                                crossing is detected in the input signal.
+                            </description>
+                        </enum>
+                        <enum name="Comparator">
+                            <digest>
+                                Comparator
+                            </digest>
+                            <description>
+                                Outputs -1 or 1 depending on whether the input threshold has been reached. The
+                                associated FX macro value sets the threshold.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FX 1 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fx2" get="1" set="1" type="float" size="1">
+            <digest>
+                FX 2
+            </digest>
+            <description>Apply a second transformer to the modulator. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FX 2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fx2_type" get="1" set="1" type="int" size="1">
+            <digest>
+                FX 2 Type
+            </digest>
+            <description>Sets the type of the second modulator transformation.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="18">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                None
+                            </digest>
+                            <description>
+                                No transformation
+                            </description>
+                        </enum>
+                        <enum name="Offset">
+                            <digest>
+                                Offset
+                            </digest>
+                            <description>
+                                Offsets the input
+                            </description>
+                        </enum>
+                        <enum name="Attenuverter">
+                            <digest>
+                                Attenuverter
+                            </digest>
+                            <description>
+                                Scales the input
+                            </description>
+                        </enum>
+                        <enum name="Gate">
+                            <digest>
+                                Gate
+                            </digest>
+                            <description>
+                                Passes the input through for certain amount of time
+                            </description>
+                        </enum>
+                        <enum name="Skew unipolar">
+                            <digest>
+                                Skew unipolar
+                            </digest>
+                            <description>
+                                Skews values towards -1 or 1
+                            </description>
+                        </enum>
+                        <enum name="Skew bipolar">
+                            <digest>
+                                Skew bipolar
+                            </digest>
+                            <description>
+                                Skews values towards 0 or -1 and 1.
+                            </description>
+                        </enum>
+                        <enum name="Unipolarizer">
+                            <digest>
+                                Unipolarizer
+                            </digest>
+                            <description>
+                                Restricts output to be unipolar. This transformer interpolates between three behaviors:
+                                scaling from [-1, 1] to [0, 1], half-wave rectifying, and fully rectifying.
+                            </description>
+                        </enum>
+                        <enum name="Quantizer">
+                            <digest>
+                                Quantizer
+                            </digest>
+                            <description>
+                                Quantizes steps to have equal height.
+                            </description>
+                        </enum>
+                        <enum name="Sample and hold">
+                            <digest>
+                                Sample and hold
+                            </digest>
+                            <description>
+                                Captures and holds a value for a certain length of time
+                            </description>
+                        </enum>
+                        <enum name="Independent sample and hold">
+                            <digest>
+                                Independent sample and hold
+                            </digest>
+                            <description>
+                                Captures and holds a value for a certain length of time, independent of the modulator's
+                                frequency
+                            </description>
+                        </enum>
+                        <enum name="Clipper">
+                            <digest>
+                                Clipper
+                            </digest>
+                            <description>
+                                Hard clips a signal in various ways. The transformer switches between three behaviors
+                                depending on the <at>macro</at> value:
+                                <br/>
+                                Less than 0.5: everything below threshold is zero, and the remainder is scaled
+                                <br/>
+                                Equal to 0.5: no clipping
+                                <br/>
+                                Greater than 0.5: boosts and clamps everything above abs(x) = 1
+                            </description>
+                        </enum>
+                        <enum name="Fade in">
+                            <digest>
+                                Fade in
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Fade out">
+                            <digest>
+                                Fade out
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Slew down">
+                            <digest>
+                                Slew down
+                            </digest>
+                            <description>
+                                Limits the speed at which values decrease
+                            </description>
+                        </enum>
+                        <enum name="Slew up">
+                            <digest>
+                                Slew up
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase
+                            </description>
+                        </enum>
+                        <enum name="Slew up and down">
+                            <digest>
+                                Slew up and down
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase or decrease
+                            </description>
+                        </enum>
+                        <enum name="Triggered envelope">
+                            <digest>
+                                Triggered envelope
+                            </digest>
+                            <description>
+                                Turns the input signal into an exponentially decaying envelope. The decay time is
+                                controlled by the associated FX macro value. The envelope is triggered when a zero
+                                crossing is detected in the input signal.
+                            </description>
+                        </enum>
+                        <enum name="Comparator">
+                            <digest>
+                                Comparator
+                            </digest>
+                            <description>
+                                Outputs -1 or 1 depending on whether the input threshold has been reached. The
+                                associated FX macro value sets the threshold.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FX 2 Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="l1" get="1" set="1" type="float" size="1">
+            <digest>
+                L1
+            </digest>
+            <description>Value 1 [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="L1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="l2" get="1" set="1" type="float" size="1">
+            <digest>
+                L2
+            </digest>
+            <description>Value 2 [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="L2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="phase" get="1" set="1" type="float" size="1">
+            <digest>
+                Phase
+            </digest>
+            <description>Sets the normalized phase. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Phase"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.euclid~"/>
+        <seealso name="abl.dsp.modulator~"/>
+        <seealso name="abl.dsp.pulsate~"/>
+        <seealso name="abl.dsp.ramp~"/>
+        <seealso name="abl.dsp.transform~"/>
+        <seealso name="abl.dsp.wander~"/>
+    </seealsolist>
+</c74object>

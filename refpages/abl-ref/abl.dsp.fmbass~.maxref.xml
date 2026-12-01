@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.fmbass~" module="" category="">
+    <digest>Three operator FM oscillator</digest>
+    <description>A simple 3-operator FM oscillator with two modulators and one carrier. Also known as the 'squelch'
+        oscillator in Live's Meld Instrument, it is ideal for making FM bass sounds.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                index
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                feedback
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="index" optional="1" type="number">
+            <digest>FM index</digest>
+            <description>FM index</description>
+        </objarg>
+
+        <objarg name="feedback" optional="1" type="number">
+            <digest>Feedback</digest>
+            <description>Feedback</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="feedback" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback
+            </digest>
+            <description>Sets the macro controlling both the feedback of modulator 1 and the modulator 1 to 2 amount.
+                [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the oscillator frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="index" get="1" set="1" type="float" size="1">
+            <digest>
+                FM Index
+            </digest>
+            <description>Sets the FM index as a macro. Internally, this is mapped (nonlinearly) from 0.01 to 4.0. [0.,
+                1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Index"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.foldfm~"/>
+        <seealso name="abl.dsp.harmonicfm~"/>
+        <seealso name="abl.dsp.simplefm~"/>
+        <seealso name="abl.dsp.subosc~"/>
+    </seealsolist>
+</c74object>

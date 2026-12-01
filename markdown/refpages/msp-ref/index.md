@@ -1,0 +1,458 @@
+# MSP (Audio) Object Reference
+
+454 objects.
+
+- [2d.wave~](2d.wave~.md) — Two-dimensional wavetable
+- [abs~](abs~.md) — Absolute value of a signal
+- [acosh~](acosh~.md) — Signal hyperbolic arc-cosine function
+- [acos~](acos~.md) — Signal arc-cosine function
+- [adc~](adc~.md) — Audio input and on/off
+- [adoutput~](adoutput~.md) — Access audio driver output channel
+- [adsr~](adsr~.md) — ADSR envelope generator
+- [adstatus](adstatus.md) — Report and control audio driver settings
+- [allpass~](allpass~.md) — Apply an allpass filter effect
+- [amxd~](amxd~.md) — Host Max for Live devices
+- [asinh~](asinh~.md) — Signal hyperbolic arc-sine function
+- [asin~](asin~.md) — Signal arc-sine function
+- [atan2~](atan2~.md) — Signal arc-tangent function (two variables)
+- [atanh~](atanh~.md) — Signal hyperbolic arc-tangent function
+- [atan~](atan~.md) — Signal arc-tangent function
+- [atodb~](atodb~.md) — Convert a linear value to a signal-rate deciBel value
+- [average~](average~.md) — Multi-mode signal average
+- [avg~](avg~.md) — Signal average
+- [begin~](begin~.md) — Define a switchable part of a signal network
+- [biquad~](biquad~.md) — Two-pole, two-zero filter
+- [bitand~](bitand~.md) — Bitwise and-operation of floating point signals
+- [bitnot~](bitnot~.md) — Bitwise inversion of a floating point signal
+- [bitor~](bitor~.md) — Bitwise or-operation of floating point signals
+- [bitsafe~](bitsafe~.md) — Replace NaN and infinite signal values with 0
+- [bitshift~](bitshift~.md) — Bit shifting for floating point signals
+- [bitxor~](bitxor~.md) — Bitwise exclusive-or-operation of floating point signals
+- [buffer~](buffer~.md) — Store audio samples
+- [buffir~](buffir~.md) — buffer-based FIR filter
+- [capture~](capture~.md) — Store a signal to view as text
+- [cartopol~](cartopol~.md) — Signal Cartesian to Polar coordinate conversion
+- [cascade~](cascade~.md) — Cascaded series of biquad filters
+- [change~](change~.md) — Report signal direction
+- [click~](click~.md) — Create an impulse
+- [clip~](clip~.md) — Limit signal amplitude
+- [comb~](comb~.md) — Apply a comb filter effect
+- [cosh~](cosh~.md) — Signal hyperbolic cosine function
+- [cosx~](cosx~.md) — Signal cosine function
+- [cos~](cos~.md) — Signal cosine function (0-1 range)
+- [count~](count~.md) — Count samples elapsed
+- [cross~](cross~.md) — Third-order crossover filter
+- [curve~](curve~.md) — Exponential ramp generator
+- [cycle~](cycle~.md) — Sinusoidal oscillator
+- [dac~](dac~.md) — Audio output and on/off
+- [dbtoa~](dbtoa~.md) — Convert a deciBel value to a linear value at signal rate
+- [degrade~](degrade~.md) — Signal quality reducer
+- [delay~](delay~.md) — Delay a signal
+- [deltaclip~](deltaclip~.md) — Limit changes in signal amplitude
+- [delta~](delta~.md) — Signal of sample differences
+- [/~](div~.md) — Divide one signal by another
+- [downsamp~](downsamp~.md) — Downsample a signal
+- [dspstate~](dspstate~.md) — Report current DSP settings
+- [dsptime~](dsptime~.md) — Report milliseconds of audio processed
+- [edge~](edge~.md) — Detect logical signal transitions
+- [==~](equals~.md) — Is equal to, comparison of two signals
+- [ezadc~](ezadc~.md) — Audio input and on/off button
+- [ezdac~](ezdac~.md) — Audio output and on/off button
+- [fbinshift~](fbinshift~.md) — Frequency domain frequency shifter for pfft~
+- [fffb~](fffb~.md) — Fast fixed filter bank
+- [fftinfo~](fftinfo~.md) — Report information about a patcher loaded by pfft~
+- [fftin~](fftin~.md) — Input for a patcher loaded by pfft~
+- [fftout~](fftout~.md) — Output for a patcher loaded by pfft~
+- [fft~](fft~.md) — Fast Fourier transform
+- [filtercoeff~](filtercoeff~.md) — Signal-rate filter coefficient generator
+- [filterdesign](filterdesign.md) — Create a filter specification
+- [filterdetail](filterdetail.md) — Detail the characteristics of a filter
+- [filtergraph~](filtergraph~.md) — Filter editor
+- [frameaccum~](frameaccum~.md) — Compute "running phase" of successive phase deviation frames
+- [frameaverage~](frameaverage~.md) — Perform a piece-wise running averaging of consecutive frames of audio.
+- [framedelta~](framedelta~.md) — Compute phase deviation between successive FFT frames
+- [framesmooth~](framesmooth~.md) — Perform averaging of consecutive samples, grouped into frames, without blurring across the frames.
+- [framesnap~](framesnap~.md) — Output an FFT frame or signal vector as a list
+- [frame~](frame~.md) — Output a list as an FFT frame or a signal vector
+- [freqshift~](freqshift~.md) — Time-domain frequency shifter
+- [ftom~](ftom~.md) — Convert frequency to MIDI note numbers at signal-rate
+- [fzero~](fzero~.md) — Fundamental frequency and pitch estimator
+- [gain~](gain~.md) — Gain control
+- [gate~](gate~.md) — Route a signal to one of several outlets
+- [gen.codebox](gen.codebox.md) — TEXT_HERE
+- [gen.codebox~](gen.codebox~.md) — Generate native audio signal processing routines
+- [gen](gen.md) — Generate native audio event processing routines
+- [gen~](gen~.md) — Generate native audio signal processing routines
+- [gizmo~](gizmo~.md) — Frequency-domain pitch shifter for pfft~
+- [>=~](greaterthaneq~.md) — Is greater than or equal to, comparison of two signals
+- [>~](greaterthan~.md) — Is greater than, comparison of two signals
+- [gridmeter~](gridmeter~.md) — Display signal levels as brightness
+- [groove~](groove~.md) — Variable-rate looping sample playback
+- [hilbert~](hilbert~.md) — Phase quadrature filter
+- [ifft~](ifft~.md) — Inverse fast Fourier transform
+- [in](in.md) — Message input for a patcher loaded by poly~ or pfft~
+- [index~](index~.md) — Read from a `buffer~` with no interpolation
+- [info~](info~.md) — Report information about a sample
+- [in~](in~.md) — Signal input for a patcher loaded by poly~
+- [ioscbank~](ioscbank~.md) — Interpolating oscillator bank
+- [kink~](kink~.md) — Distort a sawtooth waveform
+- [<=~](lessthaneq~.md) — Is less than or equal to, comparison of two signals
+- [<~](lessthan~.md) — Is less than, comparison of two signals
+- [levelmeter~](levelmeter~.md) — RMS level meter
+- [limi~](limi~.md) — Lookahead peak-limiter
+- [line~](line~.md) — Linear signal ramp generator
+- [log~](log~.md) — Logarithm of a signal
+- [lookup~](lookup~.md) — Transfer function lookup table
+- [lores~](lores~.md) — Resonant lowpass filter
+- [loudness~](loudness~.md) — Report loudness of a signal
+- [matrix~](matrix~.md) — Signal routing and mixing matrix
+- [maximum~](maximum~.md) — Compare two signals, output the maximum
+- [mc.2d.wave~](mc.2d.wave~.md) — Two-dimensional wavetable (multichannel)
+- [mc.abs~](mc.abs~.md) — Absolute value of a signal (multichannel)
+- [mc.acosh~](mc.acosh~.md) — Signal hyperbolic arc-cosine function (multichannel)
+- [mc.acos~](mc.acos~.md) — Signal arc-cosine function (multichannel)
+- [mc.adc~](mc.adc~.md) — Multichannel audio input and on/off
+- [mc.adsr~](mc.adsr~.md) — ADSR envelope generator (multichannel)
+- [mc.allpass~](mc.allpass~.md) — Apply an allpass filter effect (multichannel)
+- [mc.amxd~](mc.amxd~.md) — Host Max for Live devices (multichannel)
+- [mc.apply~](mc.apply~.md) — Apply a Function to a Multichannel Signal
+- [mc.asinh~](mc.asinh~.md) — Signal hyperbolic arc-sine function (multichannel)
+- [mc.asin~](mc.asin~.md) — Signal arc-sine function (multichannel)
+- [mc.assign](mc.assign.md) — Assign Messages to MC Objects
+- [mc.atan2~](mc.atan2~.md) — Signal arc-tangent function (two variables) (multichannel)
+- [mc.atanh~](mc.atanh~.md) — Signal hyperbolic arc-tangent function (multichannel)
+- [mc.atan~](mc.atan~.md) — Signal arc-tangent function (multichannel)
+- [mc.atodb~](mc.atodb~.md) — Convert a linear value to a signal-rate deciBel value (multichannel)
+- [mc.average~](mc.average~.md) — Multi-mode signal average (multichannel)
+- [mc.avg~](mc.avg~.md) — Signal average (multichannel)
+- [mc.bands~](mc.bands~.md) — Filter bank for MC
+- [mc.biquad~](mc.biquad~.md) — Two-pole, two-zero filter (multichannel)
+- [mc.bitand~](mc.bitand~.md) — Bitwise and-operation of floating point signals (multichannel)
+- [mc.bitnot~](mc.bitnot~.md) — Bitwise inversion of a floating point signal (multichannel)
+- [mc.bitor~](mc.bitor~.md) — Bitwise or-operation of floating point signals (multichannel)
+- [mc.bitsafe~](mc.bitsafe~.md) — Replace NaN and infinite signal values with 0 (multichannel)
+- [mc.bitxor~](mc.bitxor~.md) — Bitwise exclusive-or-operation of floating point signals (multichannel)
+- [mc.buffir~](mc.buffir~.md) — buffer-based FIR filter (multichannel)
+- [mc.cartopol~](mc.cartopol~.md) — Signal Cartesian to Polar coordinate conversion (multichannel)
+- [mc.cascade~](mc.cascade~.md) — Cascaded series of biquad filters (multichannel)
+- [mc.cell](mc.cell.md) — Format messages from a `jit.cellblock` for use with MC objects
+- [mc.change~](mc.change~.md) — Report signal direction (multichannel)
+- [mc.channelcount~](mc.channelcount~.md) — Report channel count
+- [mc.chord~](mc.chord~.md) — Store and Recall Signal Values Associated with an Index
+- [mc.click~](mc.click~.md) — Create an impulse (multichannel)
+- [mc.clip~](mc.clip~.md) — Limit signal amplitude (multichannel)
+- [mc.combine~](mc.combine~.md) — Combine inputs into a multichannel signal
+- [mc.comb~](mc.comb~.md) — Apply a comb filter effect (multichannel)
+- [mc.cosh~](mc.cosh~.md) — Signal hyperbolic cosine function (multichannel)
+- [mc.cosx~](mc.cosx~.md) — Signal cosine function (multichannel)
+- [mc.cos~](mc.cos~.md) — Signal cosine function (0-1 range) (multichannel)
+- [mc.count~](mc.count~.md) — Count samples elapsed (multichannel)
+- [mc.cross~](mc.cross~.md) — Third-order crossover filter (multichannel)
+- [mc.curve~](mc.curve~.md) — Exponential ramp generator (multichannel)
+- [mc.cycle~](mc.cycle~.md) — Sinusoidal oscillator (multichannel)
+- [mc.dac~](mc.dac~.md) — Multichannel audio output and on/off
+- [mc.dbtoa~](mc.dbtoa~.md) — Convert a deciBel value to a linear value at signal rate (multichannel)
+- [mc.degrade~](mc.degrade~.md) — Signal quality reducer (multichannel)
+- [mc.deinterleave~](mc.deinterleave~.md) — Deinterleave a multichannel audio signal
+- [mc.delay~](mc.delay~.md) — Delay a signal (multichannel)
+- [mc.deltaclip~](mc.deltaclip~.md) — Limit changes in signal amplitude (multichannel)
+- [mc.delta~](mc.delta~.md) — Signal of sample differences (multichannel)
+- [mc./~](mc.div~.md) — Divide one signal by another (multichannel)
+- [mc.downsamp~](mc.downsamp~.md) — Downsample a signal (multichannel)
+- [mc.dup~](mc.dup~.md) — Create a multichannel signal that duplicates a single-channel input
+- [mc.edge~](mc.edge~.md) — Detect logical signal transitions (multichannel)
+- [mc.==~](mc.equals~.md) — Is equal to, comparison of two signals (multichannel)
+- [mc.evolve~](mc.evolve~.md) — Generate a periodic multichannel function from breakpoint ranges
+- [mc.ezadc~](mc.ezadc~.md) — Audio input and on/off button
+- [mc.ezdac~](mc.ezdac~.md) — Audio output and on/off button
+- [mc.fffb~](mc.fffb~.md) — Fast fixed filter bank (multichannel)
+- [mc.fft~](mc.fft~.md) — Fast Fourier transform (multichannel)
+- [mc.filtercoeff~](mc.filtercoeff~.md) — Signal-rate filter coefficient generator (multichannel)
+- [mc.frameaccum~](mc.frameaccum~.md) — Compute "running phase" of successive phase deviation frames (multichannel)
+- [mc.frameaverage~](mc.frameaverage~.md) — Perform a piece-wise running averaging of consecutive frames of audio. (multichannel)
+- [mc.framedelta~](mc.framedelta~.md) — Compute phase deviation between successive FFT frames (multichannel)
+- [mc.framesmooth~](mc.framesmooth~.md) — Perform averaging of consecutive samples, grouped into frames, without blurring across the frames. (multichannel)
+- [mc.freqshift~](mc.freqshift~.md) — Time-domain frequency shifter (multichannel)
+- [mc.ftom~](mc.ftom~.md) — Convert frequency to MIDI note numbers at signal-rate (multichannel)
+- [mc.fzero~](mc.fzero~.md) — Fundamental frequency and pitch estimator (multichannel)
+- [mc.gain~](mc.gain~.md) — Multichannel gain control
+- [mc.gate~](mc.gate~.md) — Route a signal to one of several outlets (multichannel)
+- [mc.gen](mc.gen.md) — Generate native audio event processing routines (multichannel)
+- [mc.generate~](mc.generate~.md) — Generate Values for a Range of Channels
+- [mc.gen~](mc.gen~.md) — Generate native audio signal processing routines (multichannel)
+- [mc.gradient~](mc.gradient~.md) — Generate a time-varying function over the space of a multichannel signal
+- [mc.>=~](mc.greaterthaneq~.md) — Is greater than or equal to, comparison of two signals (multichannel)
+- [mc.>~](mc.greaterthan~.md) — Is greater than, comparison of two signals (multichannel)
+- [mc.groove~](mc.groove~.md) — Variable-rate looping sample playback (multichannel)
+- [mc.hilbert~](mc.hilbert~.md) — Phase quadrature filter (multichannel)
+- [mc.ifft~](mc.ifft~.md) — Inverse fast Fourier transform (multichannel)
+- [mc.index~](mc.index~.md) — Read from a (multichannel) `buffer~` with no interpolation
+- [mc.interleave~](mc.interleave~.md) — Interleave two or more multichannel signals
+- [mc.in~](mc.in~.md) — Signal inputs for a patcher loaded by poly~
+- [mc.kink~](mc.kink~.md) — Distort a sawtooth waveform (multichannel)
+- [mc.<=~](mc.lessthaneq~.md) — Is less than or equal to, comparison of two signals (multichannel)
+- [mc.<~](mc.lessthan~.md) — Is less than, comparison of two signals (multichannel)
+- [mc.limi~](mc.limi~.md) — Lookahead peak-limiter (multichannel)
+- [mc.line~](mc.line~.md) — Linear signal ramp generator (multichannel)
+- [mc.list~](mc.list~.md) — Create a multichannel signal from a list of values
+- [mc.log~](mc.log~.md) — Logarithm of a signal (multichannel)
+- [mc.lookup~](mc.lookup~.md) — Transfer function lookup table (multichannel)
+- [mc.lores~](mc.lores~.md) — Resonant lowpass filter (multichannel)
+- [mc.loudness~](mc.loudness~.md) — Report loudness of a signal (multichannel)
+- [mc.makelist](mc.makelist.md) — Create a list from non-signal output of MC objects
+- [mc.matrix~](mc.matrix~.md) — Signal routing and mixing matrix (multichannel)
+- [mc.maximum~](mc.maximum~.md) — Compare two signals, output the maximum (multichannel)
+- [mc.midiplayer~](mc.midiplayer~.md) — Generate MIDI Events from Audio Signals
+- [mc.miditarget](mc.miditarget.md) — Map MIDI / MPE Channels to MC Channels
+- [mc.minimum~](mc.minimum~.md) — Compare two signals, output the minimum (multichannel)
+- [mc.minmax~](mc.minmax~.md) — Compute minimum/maximum signal values (multichannel)
+- [mc.-~](mc.minus~.md) — Signal subtraction (multichannel)
+- [mc.mixdown~](mc.mixdown~.md) — Mix and pan a multichannel signal
+- [mc.%~](mc.modulo~.md) — Divide two signals, output the remainder (multichannel)
+- [mc.mstosamps~](mc.mstosamps~.md) — Convert milliseconds to samples (multichannel)
+- [mc.mtof~](mc.mtof~.md) — Convert a MIDI note number to frequency at signal rate (multichannel)
+- [mc.noise~](mc.noise~.md) — Generate white noise (multichannel)
+- [mc.normalize~](mc.normalize~.md) — Scale on the basis of maximum amplitude (multichannel)
+- [mc.noteallocator~](mc.noteallocator~.md) — Manage voice numbers for MIDI note events
+- [mc.!=~](mc.notequals~.md) — Not equal to, comparison of two signals (multichannel)
+- [mc.number~](mc.number~.md) — Multichannel signal monitor and constant generator
+- [mc.omx.4band~](mc.omx.4band~.md) — OctiMax 4-band Compressor (multichannel)
+- [mc.omx.5band~](mc.omx.5band~.md) — OctiMax 5-band Compressor (multichannel)
+- [mc.omx.comp~](mc.omx.comp~.md) — OctiMax Compressor (multichannel)
+- [mc.omx.peaklim~](mc.omx.peaklim~.md) — OctiMax Peak Limiter (multichannel)
+- [mc.onepole~](mc.onepole~.md) — Single-pole lowpass filter (multichannel)
+- [mc.op~](mc.op~.md) — Apply arithmetic operators to a multichannel signal
+- [mc.out~](mc.out~.md) — Signal outputs for a patcher loaded by `poly~`
+- [mc.overdrive~](mc.overdrive~.md) — Soft-clipping signal distortion (multichannel)
+- [mc.pack~](mc.pack~.md) — Combine single inputs into a multichannel signal
+- [mc.pattern~](mc.pattern~.md) — Signal Pattern Sequencer and Recorder
+- [mc.peakamp~](mc.peakamp~.md) — Report the maximum amplitude of a signal (multichannel)
+- [mc.peek~](mc.peek~.md) — Read and write sample values (multichannel)
+- [mc.pfft~](mc.pfft~.md) — Spectral processing manager for patchers (multichannel)
+- [mc.phasegroove~](mc.phasegroove~.md) — Control groove~ With phasor~ (multichannel)
+- [mc.phaseshift~](mc.phaseshift~.md) — Distort the phase of a signal (multichannel)
+- [mc.phasewrap~](mc.phasewrap~.md) — Wrap a signal between π and -π (multichannel)
+- [mc.phasor~](mc.phasor~.md) — Generate sawtooth signals (multichannel)
+- [mc.pink~](mc.pink~.md) — Pink noise generator (multichannel)
+- [mc.pitchshift~](mc.pitchshift~.md) — Ztx-based real-time pitchshifting (multichannel)
+- [mc.playlist~](mc.playlist~.md) — Play sound files with multichannel output
+- [mc.play~](mc.play~.md) — Position-based sample playback (multichannel)
+- [mc.+=~](mc.plusequals~.md) — Signal accumulator (multichannel)
+- [mc.+~](mc.plus~.md) — Add signals (multichannel)
+- [mc.poltocar~](mc.poltocar~.md) — Signal Polar to Cartesian coordinate conversion (multichannel)
+- [mc.poly~](mc.poly~.md) — Manage polyphony/DSP for patchers
+- [mc.pong~](mc.pong~.md) — Variable range signal folding (multichannel)
+- [mc.pow~](mc.pow~.md) — Signal power function (multichannel)
+- [mc.rampsmooth~](mc.rampsmooth~.md) — Smooth an incoming signal (multichannel)
+- [mc.ramp~](mc.ramp~.md) — Trigger a Single Ramp With an Audio Signal (multichannel)
+- [mc.rand~](mc.rand~.md) — Band-limited random signal (multichannel)
+- [mc.range~](mc.range~.md) — Generate a multichannel signal with a range of constant values
+- [mc.rate~](mc.rate~.md) — Time-scale the output of a phasor~ (multichannel)
+- [mc.!/~](mc.rdiv~.md) — Signal division (inlets reversed) (multichannel)
+- [mc.r~](mc.receive~.md) — TEXT_HERE
+- [mc.record~](mc.record~.md) — Record sound into a buffer (multichannel)
+- [mc.rect~](mc.rect~.md) — Antialiased rectangular (pulse) oscillator (multichannel)
+- [mc.resize~](mc.resize~.md) — Resize a multichannel signal using selected channels
+- [mc.reson~](mc.reson~.md) — Resonant bandpass filter (multichannel)
+- [mc.retune~](mc.retune~.md) — Ztx-based pitch detection and pitchshift (multichannel)
+- [mc.!-~](mc.rminus~.md) — Signal subtraction (inlets reversed) (multichannel)
+- [mc.round~](mc.round~.md) — Round an input signal value (multichannel)
+- [mc.route](mc.route.md) — Direct output of messages based on an index received
+- [mc.sah~](mc.sah~.md) — Sample and hold a signal (multichannel)
+- [mc.sampstoms~](mc.sampstoms~.md) — Convert time from samples to milliseconds (multichannel)
+- [mc.sash~](mc.sash~.md) — Sample and Hold with Memory (multichannel)
+- [mc.saw~](mc.saw~.md) — Antialiased sawtooth oscillator (multichannel)
+- [mc.scale~](mc.scale~.md) — Map an input range of signal values to an output range (multichannel)
+- [mc.selector~](mc.selector~.md) — Assign one of several inputs to an outlet (multichannel)
+- [mc.s~](mc.send~.md) — TEXT_HERE
+- [mc.separate~](mc.separate~.md) — Split a multichannel signal
+- [mc.seq~](mc.seq~.md) — Signal-driven event sequencer (multichannel)
+- [mc.sfizz~](mc.sfizz~.md) — Sfz format sample player (multichannel)
+- [mc.sfplay~](mc.sfplay~.md) — Play audio file from disk (multi-channel)
+- [mc.sfrecord~](mc.sfrecord~.md) — Record to audio file on disk (multi-channel)
+- [mc.shape~](mc.shape~.md) — Time-scaled Breakpoint Envelope Generator (multichannel)
+- [mc.sig~](mc.sig~.md) — Convert numbers into audio signals (multichannel)
+- [mc.sinh~](mc.sinh~.md) — Signal hyperbolic sine function (multichannel)
+- [mc.sinx~](mc.sinx~.md) — Signal sine function (multichannel)
+- [mc.slide~](mc.slide~.md) — Filter a signal logarithmically (multichannel)
+- [mc.snapshot~](mc.snapshot~.md) — Convert signal values to numbers (multichannel)
+- [mc.snowfall~](mc.snowfall~.md) — Phasor-Driven Particle (multichannel)
+- [mc.snowphasor~](mc.snowphasor~.md) — Control a Population of Phasors
+- [mc.spike~](mc.spike~.md) — Report intervals of zero to non-zero transitions (multichannel)
+- [mc.sqrt~](mc.sqrt~.md) — Square root of a signal (multichannel)
+- [mc.stash~](mc.stash~.md) — Store and Recall Audio Signal Values (multichannel)
+- [mc.stepdiv~](mc.stepdiv~.md) — Generate Phasors for Each Step of a Function (multichannel)
+- [mc.stepfun~](mc.stepfun~.md) — Generate a Function Sequenced by Input Phasors (multichannel)
+- [mc.stereo~](mc.stereo~.md) — TEXT_HERE
+- [mc.stutter~](mc.stutter~.md) — Signal capture buffer for granular playback (multichannel)
+- [mc.subdiv~](mc.subdiv~.md) — Integer Subdivision of a Phasor (multichannel)
+- [mc.svf~](mc.svf~.md) — State-variable filter with simultaneous outputs (multichannel)
+- [mc.swing~](mc.swing~.md) — Subdivide a phasor into two unequal phasors (multichannel)
+- [mc.sync~](mc.sync~.md) — Synchronize MSP with an external source (multichannel)
+- [mc.table~](mc.table~.md) — Signal Table Lookup (multichannel)
+- [mc.tanh~](mc.tanh~.md) — Signal hyperbolic tangent function (multichannel)
+- [mc.tanx~](mc.tanx~.md) — Signal tangent function (multichannel)
+- [mc.tapin~](mc.tapin~.md) — Input to a delay line
+- [mc.tapout~](mc.tapout~.md) — Output from a delay line
+- [mc.target](mc.target.md) — Format messages to control MC objects
+- [mc.targetlist](mc.targetlist.md) — Format messages based on inlet number for controlling MC objects
+- [mc.teeth~](mc.teeth~.md) — Comb filter with feedforward and feedback delay control (multichannel)
+- [mc.thresh~](mc.thresh~.md) — Detect signal above a set level (multichannel)
+- [mc.*~](mc.times~.md) — Multiply two signals (multichannel)
+- [mc.train~](mc.train~.md) — Pulse train generator (multichannel)
+- [mc.transpose~](mc.transpose~.md) — Reorganize multichannel signals
+- [mc.trapezoid~](mc.trapezoid~.md) — Trapezoidal wavetable (multichannel)
+- [mc.triangle~](mc.triangle~.md) — Triangle/ramp wavetable (multichannel)
+- [mc.tri~](mc.tri~.md) — Antialiased triangular oscillator (multichannel)
+- [mc.trunc~](mc.trunc~.md) — Truncate fractional signal values (multichannel)
+- [mc.twist~](mc.twist~.md) — Make Linear Ramps Curved (multichannel)
+- [mc.unpack~](mc.unpack~.md) — Split a multichannel signal into single-channel signals
+- [mc.updown~](mc.updown~.md) — Trapezoidal Function Generator With Constant Attack and Release (multichannel)
+- [mc.vectral~](mc.vectral~.md) — Vector-based envelope follower (multichannel)
+- [mc.voiceallocator~](mc.voiceallocator~.md) — Manage voice numbers for events
+- [mc.vst~](mc.vst~.md) — Host VST, VST3 and Audio Unit plug-ins (multichannel)
+- [mc.wave~](mc.wave~.md) — Variable size wavetable (multichannel)
+- [mc.what~](mc.what~.md) — Generate Impulses for a List of Audio Values (multichannel)
+- [mc.where~](mc.where~.md) — Report Elapsed and Remaining Time of a Phasor (multichannel)
+- [mc.zerox~](mc.zerox~.md) — Detect zero crossings (multichannel)
+- [mc.zigzag~](mc.zigzag~.md) — Linked list function editor (multichannel)
+- [mcs.2d.wave~](mcs.2d.wave~.md) — Two-dimensional wavetable (multichannel I/O)
+- [mcs.amxd~](mcs.amxd~.md) — Host Max for Live devices
+- [mcs.fffb~](mcs.fffb~.md) — Fast fixed filter bank (multichannel I/O)
+- [mcs.gate~](mcs.gate~.md) — Route a signal to a channel within a multi-channel output
+- [mcs.gen~](mcs.gen~.md) — Generate native audio signal processing routines
+- [mcs.groove~](mcs.groove~.md) — Variable-rate looping sample playback
+- [mcs.limi~](mcs.limi~.md) — Lookahead peak-limiter
+- [mcs.matrix~](mcs.matrix~.md) — Signal routing and mixing matrix (multichannel I/O)
+- [mcs.play~](mcs.play~.md) — Position-based sample playback (multichannel I/O)
+- [mcs.poly~](mcs.poly~.md) — Manage polyphony/DSP for patchers
+- [mcs.selector~](mcs.selector~.md) — Assign a channel of a multi-channel signal to an outlet
+- [mcs.sig~](mcs.sig~.md) — Convert numbers to audio signals (multichannel output)
+- [mcs.tapout~](mcs.tapout~.md) — Output from a delay line (multichannel I/O)
+- [mcs.vst~](mcs.vst~.md) — Host VST, VST3 and Audio Unit plug-ins (multichannel I/O)
+- [mcs.wave~](mcs.wave~.md) — Variable size wavetable (multichannel I/O)
+- [MC Wrapper Features](mcwrapper-group.md) — Messages and attributes common to MC wrapper objects
+- [meter~](meter~.md) — Visual peak level indicator
+- [minimum~](minimum~.md) — Compare two signals, output the minimum
+- [minmax~](minmax~.md) — Compute minimum/maximum signal values
+- [-~](minus~.md) — Signal subtraction
+- [%~](modulo~.md) — Divide two signals, output the remainder
+- [mstosamps~](mstosamps~.md) — Convert milliseconds to samples
+- [mtof~](mtof~.md) — Convert a MIDI note number to frequency at signal rate
+- [mute~](mute~.md) — Disable signal processing in a subpatch
+- [mxj~](mxj~.md) — Java in MSP
+- [noise~](noise~.md) — Generate white noise
+- [normalize~](normalize~.md) — Scale on the basis of maximum amplitude
+- [!=~](notequals~.md) — Not equal to, comparison of two signals
+- [number~](number~.md) — Signal monitor and constant generator
+- [omx.4band~](omx.4band~.md) — OctiMax 4-band Compressor
+- [omx.5band~](omx.5band~.md) — OctiMax 5-band Compressor
+- [omx.comp~](omx.comp~.md) — OctiMax Compressor
+- [omx.peaklim~](omx.peaklim~.md) — OctiMax Peak Limiter
+- [onepole~](onepole~.md) — Single-pole lowpass filter
+- [oscbank~](oscbank~.md) — Non-interpolating oscillator bank
+- [out](out.md) — Message output for a patcher loaded by poly~ or pfft~
+- [out~](out~.md) — Signal output for a patcher loaded by poly~
+- [overdrive~](overdrive~.md) — Soft-clipping signal distortion
+- [pass~](pass~.md) — Eliminate noise in a muted subpatcher
+- [peakamp~](peakamp~.md) — Report the maximum amplitude of a signal
+- [peek~](peek~.md) — Read and write sample values
+- [pfft~](pfft~.md) — Spectral processing manager for patchers
+- [phasegroove~](phasegroove~.md) — Control groove~ With phasor~
+- [phaseshift~](phaseshift~.md) — Distort the phase of a signal
+- [phasewrap~](phasewrap~.md) — Wrap a signal between π and -π
+- [phasor~](phasor~.md) — Generate sawtooth signals
+- [pink~](pink~.md) — Pink noise generator
+- [pitchshift~](pitchshift~.md) — Ztx-based real-time pitchshifting
+- [playlist~](playlist~.md) — Play sound files
+- [play~](play~.md) — Position-based sample playback
+- [plot~](plot~.md) — Visualize two-dimensional data
+- [plugin~](plugin~.md) — Define a Max for Live device's audio inputs
+- [plugout~](plugout~.md) — Define a Max for Live Device's audio outputs
+- [plugphasor~](plugphasor~.md) — Host-synchronized sawtooth wave
+- [plugreceive~](plugreceive~.md) — Receive audio from another plug-in
+- [plugsend~](plugsend~.md) — Send audio to another plug-in
+- [plugsync~](plugsync~.md) — Report host synchronization information
+- [+=~](plusequals~.md) — Signal accumulator
+- [+~](plus~.md) — Add signals
+- [poke~](poke~.md) — Write sample values to a buffer by index
+- [poltocar~](poltocar~.md) — Signal Polar to Cartesian coordinate conversion
+- [polybuffer~](polybuffer~.md) — Manage multiple `buffer~` objects
+- [poly~](poly~.md) — Manage polyphony/DSP for patchers
+- [pong~](pong~.md) — Variable range signal folding
+- [pow~](pow~.md) — Signal power function
+- [rampsmooth~](rampsmooth~.md) — Smooth an incoming signal
+- [ramp~](ramp~.md) — Trigger a Single Ramp With an Audio Signal
+- [rand~](rand~.md) — Band-limited random signal
+- [rate~](rate~.md) — Time-scale the output of a phasor~
+- [!/~](rdiv~.md) — Signal division (inlets reversed)
+- [receive~](receive~.md) — Signals can be received from any loaded patcher, without patch cords
+- [record~](record~.md) — Record sound into a buffer
+- [rect~](rect~.md) — Antialiased rectangular (pulse) oscillator
+- [reson~](reson~.md) — Resonant bandpass filter
+- [retune~](retune~.md) — Ztx-based pitch detection and pitchshift
+- [!-~](rminus~.md) — Signal subtraction (inlets reversed)
+- [round~](round~.md) — Round an input signal value
+- [sah~](sah~.md) — Sample and hold a signal
+- [sampstoms~](sampstoms~.md) — Convert time from samples to milliseconds
+- [sash~](sash~.md) — Sample and Hold with Memory
+- [saw~](saw~.md) — Antialiased sawtooth oscillator
+- [scale~](scale~.md) — Map an input range of signal values to an output range
+- [scope~](scope~.md) — Visualize an audio signal
+- [selector~](selector~.md) — Assign one of several inputs to an outlet
+- [send~](send~.md) — Send signals without patch cords
+- [seq~](seq~.md) — Signal-driven event sequencer
+- [sfinfo~](sfinfo~.md) — Report audio file information
+- [sfizz~](sfizz~.md) — Sfz format sample player
+- [sflist~](sflist~.md) — Store audio file cues
+- [sfplay~](sfplay~.md) — Play audio file from disk
+- [sfrecord~](sfrecord~.md) — Record to audio file on disk
+- [shape~](shape~.md) — Time-scaled Breakpoint Envelope Generator
+- [sig~](sig~.md) — Convert numbers into audio signals
+- [sinh~](sinh~.md) — Signal hyperbolic sine function
+- [sinx~](sinx~.md) — Signal sine function
+- [slide~](slide~.md) — Filter a signal logarithmically
+- [Snapshot Messages](snapshot-group.md) — Messages and attributes common to the Snapshot group
+- [snapshot~](snapshot~.md) — Convert signal values to numbers
+- [snowfall~](snowfall~.md) — Phasor-Driven Particle
+- [spectroscope~](spectroscope~.md) — Signal spectrogram or sonogram
+- [spike~](spike~.md) — Report intervals of zero to non-zero transitions
+- [sqrt~](sqrt~.md) — Square root of a signal
+- [stash~](stash~.md) — Store and Recall Audio Signal Values
+- [stepcounter~](stepcounter~.md) — Count signal jumps in a sequence
+- [stepdiv~](stepdiv~.md) — Generate Phasors for Each Step of a Function
+- [stepfun~](stepfun~.md) — Generate a Function Sequenced by Input Phasors
+- [stretch~](stretch~.md) — Ztx-based pitch/time modification of an audio buffer
+- [stutter~](stutter~.md) — Signal capture buffer for granular playback
+- [subdiv~](subdiv~.md) — Integer Subdivision of a Phasor
+- [svf~](svf~.md) — State-variable filter with simultaneous outputs
+- [swing~](swing~.md) — Subdivide a phasor into two unequal phasors
+- [sync~](sync~.md) — Synchronize MSP with an external source
+- [table~](table~.md) — Signal Table Lookup
+- [tanh~](tanh~.md) — Signal hyperbolic tangent function
+- [tanx~](tanx~.md) — Signal tangent function
+- [tapin~](tapin~.md) — Input to a delay line
+- [tapout~](tapout~.md) — Output from a delay line
+- [techno~](techno~.md) — Signal-driven step sequencer
+- [teeth~](teeth~.md) — Comb filter with feedforward and feedback delay control
+- [thispoly~](thispoly~.md) — Control `poly~` voice allocation and muting
+- [thresh~](thresh~.md) — Detect signal above a set level
+- [*~](times~.md) — Multiply two signals
+- [train~](train~.md) — Pulse train generator
+- [trapezoid~](trapezoid~.md) — Trapezoidal wavetable
+- [triangle~](triangle~.md) — Triangle/ramp wavetable
+- [tri~](tri~.md) — Antialiased triangular oscillator
+- [trunc~](trunc~.md) — Truncate fractional signal values
+- [twist~](twist~.md) — Make Linear Ramps Curved
+- [typeroute~](typeroute~.md) — Route input based on the type of data received
+- [updown~](updown~.md) — Trapezoidal Function Generator With Constant Attack and Release
+- [vectral~](vectral~.md) — Vector-based envelope follower
+- [vst~](vst~.md) — Host VST, VST3 and Audio Unit plug-ins
+- [waveform~](waveform~.md) — buffer~ viewer and editor
+- [wave~](wave~.md) — Variable size wavetable
+- [what~](what~.md) — Generate Impulses for a List of Audio Values
+- [where~](where~.md) — Report Elapsed and Remaining Time of a Phasor
+- [windowed-fft~](windowed-fft~.md) — Windowed/Overlapped Fast Fourier Transform
+- [zerox~](zerox~.md) — Detect zero crossings
+- [zigzag~](zigzag~.md) — Linked list function editor
+- [zplane~](zplane~.md) — Graph filter poles and zeros on the Z-plane

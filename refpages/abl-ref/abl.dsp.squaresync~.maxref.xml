@@ -1,0 +1,139 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.squaresync~" module="" category="">
+    <digest>Dual square wave oscillator</digest>
+    <description>A synced dual square wave oscillator</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                first
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                second
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="first" optional="1" type="number">
+            <digest>Frequency 1</digest>
+            <description>Frequency 1</description>
+        </objarg>
+
+        <objarg name="second" optional="1" type="number">
+            <digest>Frequency 2</digest>
+            <description>Frequency 2</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="first" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency 1
+            </digest>
+            <description>Sets the frequency of the first square wave oscillator in Hz. [0., 2000.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the fundamental oscillator frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="second" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency 2
+            </digest>
+            <description>Sets the frequency of the second square wave oscillator in Hz. [0., 2000.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency 2"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.squarefifth~"/>
+        <seealso name="abl.dsp.swarm~"/>
+    </seealsolist>
+</c74object>

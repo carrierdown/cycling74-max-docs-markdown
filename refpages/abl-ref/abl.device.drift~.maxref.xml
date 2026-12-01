@@ -1,0 +1,2121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.drift~" module="" category="instrument">
+    <digest>Drift synthesizer</digest>
+    <description>Drift synthesizer</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            instrument
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="int">
+            <digest>
+                MIDI in
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="int">
+            <arglist>
+                <arg name="ARG_NAME_0" type="int" optional="0"/>
+            </arglist>
+            <digest>
+                MIDI Input
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                MIDI Input
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="drift" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator Drift
+            </digest>
+            <description>
+                Sets the amount of variation per voice. The variation slightly affects different aspects of the
+                voice's sound, such as the pitch and filter cutoff. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Drift"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env1attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 1 Attack Time
+            </digest>
+            <description>
+                Time in seconds needed to travel from the initial value to the peak. [0., 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 1 Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env1decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 1 Decay Time
+            </digest>
+            <description>
+                Time in seconds needed to travel from the peak to the sustain level. [0., 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 1 Decay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env1release" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 1 Release Time
+            </digest>
+            <description>
+                Time in seconds needed to travel back to zero after a note ends. [0.01, 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 1 Release Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env1sustain" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 1 Sustain
+            </digest>
+            <description>
+                The level reached at the end of the decay stage until the note ends. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 1 Sustain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 2 Attack Time
+            </digest>
+            <description>
+                Time in seconds needed to travel from the initial value to the peak. [0., 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 2 Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 2 Decay Time
+            </digest>
+            <description>
+                Time in seconds needed to travel from the peak to the sustain level. [0., 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 2 Decay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2freq" get="1" set="1" type="float" size="1">
+            <digest>
+                Cycling Envelope Frequency
+            </digest>
+            <description>
+                Sets the frequency of the cycling envelope in Hz. [0.17, 1700.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Cycling Envelope Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2hold" get="1" set="1" type="float" size="1">
+            <digest>
+                Cycling Envelope Hold
+            </digest>
+            <description>
+                Sets how long the cycling envelope will stay at its maximum level. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Cycling Envelope Hold"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2mode" get="1" set="1" type="int" size="1">
+            <digest>
+                Envelope 2 Mode
+            </digest>
+            <description>
+                Enables/disables whether envelope 2 functions as a cycling envelope.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Envelope">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Cycling">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 2 Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2release" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 2 Release Time
+            </digest>
+            <description>
+                Time in seconds needed to travel back to zero after a note ends. [0.01, 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 2 Release Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2sustain" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope 2 Sustain
+            </digest>
+            <description>
+                The level reached at the end of the decay stage until the note ends. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope 2 Sustain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env2tilt" get="1" set="1" type="float" size="1">
+            <digest>
+                Cycling Envelope Tilt
+            </digest>
+            <description>
+                Sets the midpoint of the cycling envelope. At very low or high values, this also affects the
+                envelope's slopes. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Cycling Envelope Tilt"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtermod1amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Mod 1 Amount
+            </digest>
+            <description>
+                Modulates the low-pass filter frequency using the selected modulation source. If set to 1,
+                the modulation creates a frequency shift of approximately nine octaves. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Mod 1 Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtermod2amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Mod 2 Amount
+            </digest>
+            <description>
+                Modulates the low-pass filter frequency using the selected modulation source. If set to 1,
+                the modulation creates a frequency shift of approximately nine octaves. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Mod 2 Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtermodsrc1" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Mod Source 1
+            </digest>
+            <description>
+                Sets a modulation source to modulate the low-pass filter cutoff frequency.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Source 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtermodsrc2" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Mod Source 2
+            </digest>
+            <description>
+                Sets a modulation source to modulate the low-pass filter cutoff frequency.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Source 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtertracking" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Note Tracking Amount
+            </digest>
+            <description>
+                Sets the amount of filter modulation based on which note is played. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Note Tracking Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Overall Gain
+            </digest>
+            <description>
+                Sets the overall volume of the instrument in dB. [-70.6, 0.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Overall Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="glidetime" get="1" set="1" type="float" size="1">
+            <digest>
+                Glide Time
+            </digest>
+            <description>
+                Adjusts the time in seconds that overlapping notes take to slide their pitch to the next
+                incoming pitch. Glide is only available if the voice mode is set to mono and notes are played legato.
+                [0., 2.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Glide Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="hpfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                High-pass Cutoff Frequency
+            </digest>
+            <description>
+                Defines the high-pass filter's cutoff frequency center. [10., 20500.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High-pass Cutoff Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="legato" get="1" set="1" type="int" size="1">
+            <digest>
+                Legato
+            </digest>
+            <description>
+                Enables/disables whether triggering a new voice will change its pitch without retriggering the
+                envelopes. Legato is only available if the voice mode is set to mono.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Legato"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfoamount" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Amount
+            </digest>
+            <description>
+                Adjusts the amount of LFO modulation applied to incoming signals. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfofreq" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Frequency
+            </digest>
+            <description>
+                Sets the rate of the LFO in Hz. [0.17, 1700.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfomodamount" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Mod Amount
+            </digest>
+            <description>
+                Sets how much the LFO amount if modulated by the selected modulation source. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Mod Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfomodsrc" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Mod Source
+            </digest>
+            <description>
+                Sets a source to modulate the LFO amount.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Mod Source"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lforetrigger" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Retrigger
+            </digest>
+            <description>
+                Enables/disables LFO retrigger. When enabled, the LFO restarts at the same phase position each
+                time a note is triggered.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Retrigger"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfoshape" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Waveform
+            </digest>
+            <description>
+                Select from among several LFO waveforms. The one-shot waveforms turn the LFO into a one-shot
+                decay envelope.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="9">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sample &amp; hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Wander">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Linear env">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Exponential env">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lpfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Low-pass Cutoff Frequency
+            </digest>
+            <description>
+                Defines the low-pass filter's cutoff frequency center. [20., 20000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low-pass Cutoff Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lpres" get="1" set="1" type="float" size="1">
+            <digest>
+                Low-pass Resonance
+            </digest>
+            <description>
+                Sets the resonance of the low-pass filter. [0., 1.1]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low-pass Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modamt1" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Amount 1
+            </digest>
+            <description>
+                Sets the amount of modulation from modulator 1 [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modamt2" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Amount 2
+            </digest>
+            <description>
+                Sets the amount of modulation from modulator 2 [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount 2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modamt3" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Amount 3
+            </digest>
+            <description>
+                Sets the amount of modulation from modulator 3 [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount 3"/>
+            </attributelist>
+        </attribute>
+        <attribute name="moddst1" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Destination 1
+            </digest>
+            <description>
+                Sets the target of modulator 1
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="13">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Shape">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Detune">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Resonance">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="HP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Cyc Env Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Main Volume">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Destination 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="moddst2" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Destination 2
+            </digest>
+            <description>
+                Sets the target of modulator 2
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="13">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Shape">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Detune">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Resonance">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="HP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Cyc Env Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Main Volume">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Destination 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="moddst3" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Destination 3
+            </digest>
+            <description>
+                Sets the target of modulator 3
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="13">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 1 Shape">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Osc 2 Detune">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise Gain">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LP Resonance">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="HP Frequency">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Cyc Env Rate">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Main Volume">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Destination 3"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modsrc1" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Source 1
+            </digest>
+            <description>
+                Sets the source for modulator 1.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Source 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modsrc2" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Source 2
+            </digest>
+            <description>
+                Sets the source for modulator 2.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Source 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modsrc3" get="1" set="1" type="int" size="1">
+            <digest>
+                Mod Source 3
+            </digest>
+            <description>
+                Sets the source for modulator 3.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mod Source 3"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noiseenable" get="1" set="1" type="int" size="1">
+            <digest>
+                Noise
+            </digest>
+            <description>
+                Enables/disables the noise generator.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noisefilter" get="1" set="1" type="int" size="1">
+            <digest>
+                Noise Filter
+            </digest>
+            <description>
+                Enables/disables filter for the noise generator.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noisegain" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Gain
+            </digest>
+            <description>
+                Sets the gain of the noise generator in dB. [-70.6, 6.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="notepitchbend" get="1" set="1" type="int" size="1">
+            <digest>
+                Note Pitch Bend
+            </digest>
+            <description>
+                Enables/disables per-note pitch bend.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Note Pitch Bend"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1enable" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 1
+            </digest>
+            <description>
+                Enables/disables oscillator 1
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1filter" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 1 Filter
+            </digest>
+            <description>
+                Enables/disables filter for oscillator 1
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator 1 Gain
+            </digest>
+            <description>
+                Sets the Oscillator 1 gain in dB. If filter processing is on, high oscillator gain values can
+                cause the filters to recreate some of the behaviors found in analog circuits. [-70.6, 6.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1octave" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 1 Octave
+            </digest>
+            <description>
+                Transpose oscillator 1 in octave increments. [-2, 3]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Octave"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1shape" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator 1 Shape
+            </digest>
+            <description>
+                Morphs the shape of the Oscillator 1 waveform. The shaping effect changes depending on the
+                selected waveform. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Shape"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1shapemod" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator 1 Shape Mod Amount
+            </digest>
+            <description>
+                Sets the amount of modulation of osc1_shape by osc1shapemodsrc. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Shape Mod Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1shapemodsrc" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 1 Shape Mod Source
+            </digest>
+            <description>
+                Select the modulation source for osc1_shape.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Shape Mod Source"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc1type" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 1 Waveform
+            </digest>
+            <description>
+                Sets the oscillator 1 waveform shape.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="7">
+                    <enumlist>
+                        <enum name="Saw">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Shark tooth">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Rectangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pulse">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Quadratic sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saturated">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 1 Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2detune" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator 2 Detune
+            </digest>
+            <description>
+                Sets the pitch of Oscillator 2 in semitones in relation to the global transpose attribute.
+                [-7., 7.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2 Detune"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2enable" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 2
+            </digest>
+            <description>
+                Enables/disables oscillator 2
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2filter" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 2 Filter
+            </digest>
+            <description>
+                Enables/disables filter for oscillator 2
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2 Filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator 2 Gain
+            </digest>
+            <description>
+                Sets the Oscillator 2 gain in dB. If filter processing is on, high oscillator gain values can
+                cause the filters to recreate some of the behaviors found in analog circuits. [-70.6, 6.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2 Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2octave" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 2 Octave
+            </digest>
+            <description>
+                Transpose oscillator 2 in octave increments. [-2, 3]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2 Octave"/>
+            </attributelist>
+        </attribute>
+        <attribute name="osc2type" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator 2 Waveform
+            </digest>
+            <description>
+                Sets the oscillator 2 waveform shape.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="7">
+                    <enumlist>
+                        <enum name="Saw">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Shark tooth">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Rectangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pulse">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Quadratic sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saturated">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator 2 Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oscmod1amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator Pitch Mod Amount 1
+            </digest>
+            <description>
+                Sets the amount of modulation of both oscillators from oscmod1src. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Amount 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oscmod2amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator Pitch Mod Amount 2
+            </digest>
+            <description>
+                Sets the amount of modulation of both oscillators from oscmod2src. [-1., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Amount 2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oscmodsrc1" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator Pitch Mod Source 1
+            </digest>
+            <description>
+                Select a modulation source to modulate the pitch of both oscillators.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Source 1"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="oscmodsrc2" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator Pitch Mod Source 2
+            </digest>
+            <description>
+                Select a modulation source to modulate the pitch of both oscillators.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                    <enumlist>
+                        <enum name="Env 1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Env 2 / Cyc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="LFO">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Key">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Modwheel">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pressure">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Pitch Mod Source 2"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pitchbendrange" get="1" set="1" type="float" size="1">
+            <digest>
+                Global Pitch Bend Range
+            </digest>
+            <description>
+                Sets the global pitch bend range in semitones. [0, 12]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Global Pitch Bend Range"/>
+            </attributelist>
+        </attribute>
+        <attribute name="retrigger" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator Retrigger
+            </digest>
+            <description>
+                Enables/disables restarting both oscillators at the same phase position each time a note is
+                triggered.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator Retrigger"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stereospread" get="1" set="1" type="float" size="1">
+            <digest>
+                Stereo Spread
+            </digest>
+            <description>
+                Sets how much panning variation is applied across individual voices. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Spread"/>
+            </attributelist>
+        </attribute>
+        <attribute name="thickness" get="1" set="1" type="float" size="1">
+            <digest>
+                Unison Thickness
+            </digest>
+            <description>
+                Adjusts the relative volume of the 4 mono voices associated with each note. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Unison Thickness"/>
+            </attributelist>
+        </attribute>
+        <attribute name="transpose" get="1" set="1" type="float" size="1">
+            <digest>
+                Transpose
+            </digest>
+            <description>
+                Transpose the instrument's global pitch in semitones. [-48, 48]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Transpose"/>
+            </attributelist>
+        </attribute>
+        <attribute name="unison" get="1" set="1" type="float" size="1">
+            <digest>
+                Unison Amount
+            </digest>
+            <description>
+                Sets how much pitch variation is applied across individual voices. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Unison Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="velocityvolume" get="1" set="1" type="float" size="1">
+            <digest>
+                Velocity Volume Scaling
+            </digest>
+            <description>
+                Sets how much the volume is modulated by incoming MIDI note velocity. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Velocity Volume Scaling"/>
+            </attributelist>
+        </attribute>
+        <attribute name="voicemode" get="1" set="1" type="int" size="1">
+            <digest>
+                Voice Mode
+            </digest>
+            <description>
+                Sets the instrument's voice mode. Poly offers polyphonic voicing. Mono offers monophonic
+                voicing. Stereo spreads the voices across the stereo field. Unison slightly detunes each voice
+                independently from one another.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Poly">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Mono">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Stereo">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Unison">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Voice Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="voices" get="1" set="1" type="int" size="1">
+            <digest>
+                Voices
+            </digest>
+            <description>
+                Sets the maximum number of voices that can be played back at the same time. Note that certain
+                voice modes can utilize more voices than notes played.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="5">
+                    <enumlist>
+                        <enum name="4">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="8">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="16">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="24">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="32">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Voices"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+    </seealsolist>
+</c74object>

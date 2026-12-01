@@ -1,0 +1,356 @@
+{
+  "topics": {
+    "transport": {
+      "links": [
+        {
+          "pathname": "/userguide/transport?panchor=transport",
+          "title": "Transport"
+        }
+      ]
+    },
+    "snippets": {
+      "links": [
+        {
+          "pathname": "/userguide/snippets?panchor=snippets",
+          "title": "Snippets"
+        }
+      ]
+    },
+    "snapshots": {
+      "links": [
+        {
+          "pathname": "/userguide/snapshots?panchor=snapshots",
+          "title": "Snapshots"
+        }
+      ]
+    },
+    "sidebar-search": {
+      "links": [
+        {
+          "pathname": "/userguide/sidebar_search?panchor=search",
+          "title": "Search"
+        }
+      ]
+    },
+    "repl": {
+      "links": [
+        {
+          "pathname": "/userguide/repl?panchor=repl",
+          "title": "REPL"
+        }
+      ]
+    },
+    "global-record": {
+      "links": [
+        {
+          "pathname": "/userguide/recording?panchor=global-record",
+          "title": "Global Record"
+        }
+      ]
+    },
+    "quickrecord": {
+      "links": [
+        {
+          "pathname": "/userguide/recording?panchor=quickrecord",
+          "title": "Quickrecord"
+        }
+      ]
+    },
+    "projects": {
+      "links": [
+        {
+          "pathname": "/userguide/projects?panchor=projects",
+          "title": "Projects"
+        }
+      ]
+    },
+    "project-search-paths": {
+      "links": [
+        {
+          "pathname": "/userguide/projects?panchor=project-search-paths",
+          "title": "Project Search Paths"
+        }
+      ]
+    },
+    "project-open-actions": {
+      "links": [
+        {
+          "pathname": "/userguide/projects?panchor=open-actions",
+          "title": "Open Actions"
+        }
+      ]
+    },
+    "presets": {
+      "links": [
+        {
+          "pathname": "/userguide/presets_and_interpolation?panchor=presets-and-interpolation",
+          "title": "Presets and Interpolation"
+        }
+      ]
+    },
+    "lock": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=lockingunlocking",
+          "title": "Locking/Unlocking"
+        }
+      ]
+    },
+    "operate-while-unlocked": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=operate-while-unlocked",
+          "title": "Operate While Unlocked"
+        }
+      ]
+    },
+    "presentation-mode": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=presentation-mode",
+          "title": "Presentation Mode"
+        }
+      ]
+    },
+    "grid": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=the-grid",
+          "title": "The Grid"
+        }
+      ]
+    },
+    "zoom": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=zooming",
+          "title": "Zooming"
+        }
+      ]
+    },
+    "patching-margin": {
+      "links": [
+        {
+          "pathname": "/userguide/patching?panchor=patching-margin",
+          "title": "Patching Margin"
+        }
+      ]
+    },
+    "custom-toolbars": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=customizing-toolbars",
+          "title": "Customizing Toolbars"
+        }
+      ]
+    },
+    "toolbar-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=left-toolbar",
+          "title": "Toolbar Browser"
+        }
+      ]
+    },
+    "patcher-list-view": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=patcher-list-view",
+          "title": "Patcher List View"
+        }
+      ]
+    },
+    "drag-and-drop": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=dragging-and-dropping",
+          "title": "Dragging and Dropping"
+        }
+      ]
+    },
+    "object-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=object-browser",
+          "title": "Object Browser"
+        }
+      ]
+    },
+    "audio-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=audio-browser",
+          "title": "Audio Browser"
+        }
+      ]
+    },
+    "video-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=video-browser",
+          "title": "Video Browser"
+        }
+      ]
+    },
+    "image-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=image-browser",
+          "title": "Image Browser"
+        }
+      ]
+    },
+    "snippet-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=snippet-browser",
+          "title": "Snippet Browser"
+        }
+      ]
+    },
+    "plugin-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=plugins-browser",
+          "title": "Plug-ins Browser"
+        }
+      ]
+    },
+    "max-for-live-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=max-for-live-browser",
+          "title": "Max for Live Browser"
+        }
+      ]
+    },
+    "module-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=module-browser",
+          "title": "Module Browser"
+        }
+      ]
+    },
+    "collection-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/patcher_window?panchor=collection-browser",
+          "title": "Collection Browser"
+        }
+      ]
+    },
+    "reference": {
+      "links": [
+        {
+          "pathname": "/userguide/object_reference?panchor=object-reference",
+          "title": "Object Reference"
+        }
+      ]
+    },
+    "midi": {
+      "links": [
+        {
+          "pathname": "/userguide/midi?panchor=midi-setup",
+          "title": "MIDI Configuration"
+        }
+      ]
+    },
+    "console": {
+      "links": [
+        {
+          "pathname": "/userguide/max_console?panchor=max-console",
+          "title": "Max Console"
+        }
+      ]
+    },
+    "mapping": {
+      "links": [
+        {
+          "pathname": "/userguide/mapping?panchor=mapping",
+          "title": "Mapping"
+        }
+      ]
+    },
+    "midi-mapping": {
+      "links": [
+        {
+          "pathname": "/userguide/mapping?panchor=midi-mapping",
+          "title": "MIDI Mapping"
+        }
+      ]
+    },
+    "key-mapping": {
+      "links": [
+        {
+          "pathname": "/userguide/mapping?panchor=key-mapping",
+          "title": "Key Mapping"
+        }
+      ]
+    },
+    "inspector": {
+      "links": [
+        {
+          "pathname": "/userguide/inspector?panchor=inspector",
+          "title": "Inspector"
+        }
+      ]
+    },
+    "format-palette": {
+      "links": [
+        {
+          "pathname": "/userguide/format_palette?panchor=format-palette",
+          "title": "Format Palette"
+        }
+      ]
+    },
+    "file-browser": {
+      "links": [
+        {
+          "pathname": "/userguide/file_browser?panchor=file-browser",
+          "title": "File Browser"
+        }
+      ]
+    },
+    "collections": {
+      "links": [
+        {
+          "pathname": "/userguide/file_browser?panchor=collections",
+          "title": "Collections"
+        }
+      ]
+    },
+    "debugging": {
+      "links": [
+        {
+          "pathname": "/userguide/debugging_and_probing?panchor=debugging",
+          "title": "Debugging"
+        }
+      ]
+    },
+    "color-themes": {
+      "links": [
+        {
+          "pathname": "/userguide/color_themes?panchor=color-themes",
+          "title": "Color Themes"
+        }
+      ]
+    },
+    "color-palette": {
+      "links": [
+        {
+          "pathname": "/userguide/color_palette?panchor=color-palette",
+          "title": "Color Palette"
+        }
+      ]
+    },
+    "abstractions": {
+      "links": [
+        {
+          "pathname": "/userguide/abstractions?panchor=abstractions",
+          "title": "Abstractions"
+        }
+      ]
+    }
+  }
+}

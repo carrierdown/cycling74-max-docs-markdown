@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.device.drumsampler~" module="" category="">
+    <digest>
+        Drum sampler
+    </digest>
+    <description>
+        A monophonic sampler with various effect processors.
+    </description>
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            sampler
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="int">
+            <digest>
+                MIDI in
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <!--OUTLETS-->
+
+    <objarglist>
+        <objarg id="0" name="buffer-name" type="symbol" optional="1">
+            <digest>
+                Initial buffer~
+            </digest>
+            <description>
+                Initial buffer~ from which to read.
+            </description>
+        </objarg>
+    </objarglist>
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                Left audio channel out
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                Right audio channel out
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="buffer-name" type="symbol" optional="1">
+            <digest>
+                Initial buffer~
+            </digest>
+            <description>
+                Initial buffer~ from which to read.
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="int">
+            <arglist>
+                <arg name="ARG_NAME_0" type="int" optional="0"/>
+            </arglist>
+            <digest>
+                MIDI Input
+            </digest>
+            <description>
+                MIDI Input
+            </description>
+        </method>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="(mouse)">
+            <digest>
+                View buffer~
+            </digest>
+            <description>
+                Double click to view associated buffer~
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset the processor
+            </description>
+        </method>
+        <method name="set">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Sets the buffer~
+            </digest>
+            <description>
+                Sets a new associated buffer~
+            </description>
+        </method>
+    </methodlist>
+
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Attack Time
+            </digest>
+            <description>
+                Sets the time needed to travel from the initial level to the peak level in seconds.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="cutoff" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Cutoff
+            </digest>
+            <description>
+                Sets the filter cutoff frequency in Hz.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Cutoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="decay" get="1" set="1" type="float" size="1">
+            <digest>
+                Decay Time
+            </digest>
+            <description>
+                Sets the amount of time in seconds for the envelope to travel from the peak level to zero.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="detune" get="1" set="1" type="float" size="1">
+            <digest>
+                Detune
+            </digest>
+            <description>
+                Sets the global detune amount in cents.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Detune"/>
+            </attributelist>
+        </attribute>
+        <attribute name="eightbitdecay" get="1" set="1" type="float" size="1">
+            <digest>
+                8-Bit Decay
+            </digest>
+            <description>
+                Sets the decay time for the internal low-pass filter of the 8-bit effect.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="8-Bit Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="eightbitrate" get="1" set="1" type="float" size="1">
+            <digest>
+                8-Bit Rate
+            </digest>
+            <description>
+                Sets the sample rate to be used to play back the sample.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="8-Bit Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envtype" get="1" set="1" type="int" size="1">
+            <digest>
+                Envelope Type
+            </digest>
+            <description>
+                Sets the envelope mode
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="ASR">
+                            <digest>
+                                Attack-Sustain-Release
+                            </digest>
+                            <description>
+                                A gated envelope which releases after the note finishes
+                            </description>
+                        </enum>
+                        <enum name="AHD">
+                            <digest>
+                                Attack-Hold-Decay
+                            </digest>
+                            <description>
+                                A triggered envelope which decays after a set hold time
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filter" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter On/Off
+            </digest>
+            <description>
+                Enable or disable the filter section
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter On/Off"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="filtertype" get="1" set="1" type="int" size="1">
+            <digest>
+                Filter Type
+            </digest>
+            <description>
+                Sets the filter type
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Lowpass 12dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Lowpass 24dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Highpass 24dB">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Peak">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fm" get="1" set="1" type="float" size="1">
+            <digest>
+                FM Amount
+            </digest>
+            <description>
+                Sets the amount of frequency modulation applied to the sample.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fmfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                FM Frequency
+            </digest>
+            <description>
+                Sets the frequency used to modulate the sample's pitch. Note that the frequency will be adjusted based
+                on
+                the global pitch controls and the MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fx" get="1" set="1" type="int" size="1">
+            <digest>
+                Effect On/Off
+            </digest>
+            <description>
+                Enable or disable playback effects.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Effect On/Off"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="fxtype" get="1" set="1" type="int" size="1">
+            <digest>
+                Effect Type
+            </digest>
+            <description>
+                Sets the type of playback effect.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="9">
+                    <enumlist>
+                        <enum name="Stretch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Loop">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Pitch Envelope">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Punch">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="8-Bit">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="FM">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Ring Mod">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="SubOsc">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Noise">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Effect Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Sample Gain
+            </digest>
+            <description>
+                Sets the sample gain in dB.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="hold" get="1" set="1" type="float" size="1">
+            <digest>
+                Hold Time
+            </digest>
+            <description>
+                Sets the amount of time in seconds that the amplitude will be kept at the peak level after reaching the
+                attack time. This has no effect when the envelope mode is set to gate.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Hold Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="length" get="1" set="1" type="float" size="1">
+            <digest>
+                Sample Length
+            </digest>
+            <description>
+                Sets the length of the sample region that is played, calculated as a percentage of the sample's length.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Length"/>
+            </attributelist>
+        </attribute>
+        <attribute name="looplength" get="1" set="1" type="float" size="1">
+            <digest>
+                Loop Length
+            </digest>
+            <description>
+                Sets the length of the loop. Note that the loop length will be adjusted based on the global pitch
+                controls and the MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Loop Length"/>
+            </attributelist>
+        </attribute>
+        <attribute name="loopoffset" get="1" set="1" type="float" size="1">
+            <digest>
+                Loop Offset
+            </digest>
+            <description>
+                Sets the loop start point in relation to the sample start point. Note that the loop offset will be
+                adjusted based on the global pitch controls and MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Loop Offset"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Amount
+            </digest>
+            <description>
+                Sets the modulation amount.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="moddst" get="1" set="1" type="int" size="1">
+            <digest>
+                Modulation Target
+            </digest>
+            <description>
+                Sets the modulation target/destination.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="6">
+                    <enumlist>
+                        <enum name="Filter Cutoff">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Attack">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Decay">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="FX1">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="FX2">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Target"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="modsrc" get="1" set="1" type="int" size="1">
+            <digest>
+                Modulation Source
+            </digest>
+            <description>
+                Sets the modulation source.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Velocity">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Slide">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Source"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noise" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Amount
+            </digest>
+            <description>
+                Sets the level of the noise oscillator. Note that the oscillator's envelope uses the global attack and
+                decay settings.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="noisecolor" get="1" set="1" type="float" size="1">
+            <digest>
+                Noise Color
+            </digest>
+            <description>
+                Sets the frequency used to filter the noise oscillator. Note that the frequency will be adjusted based
+                on
+                the global pitch controls and the MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Color"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pan" get="1" set="1" type="float" size="1">
+            <digest>
+                Panning
+            </digest>
+            <description>
+                Sets the global panning.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Panning"/>
+            </attributelist>
+        </attribute>
+        <attribute name="peak" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Peak Gain
+            </digest>
+            <description>
+                Sets the peak gain in dB for the peak filter.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Peak Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pitchenv" get="1" set="1" type="float" size="1">
+            <digest>
+                Pitch Envelope Amount
+            </digest>
+            <description>
+                Sets the amount of pitch modulation applied to the sample. Positive or negative values can be used,
+                resulting in higher or lower pitch, respectively.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Envelope Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="pitchenvdecay" get="1" set="1" type="float" size="1">
+            <digest>
+                Pitch Envelope Decay
+            </digest>
+            <description>
+                Sets the time required for the pitch to go back to the base value as determined by the pitch controls.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Envelope Decay"/>
+            </attributelist>
+        </attribute>
+        <attribute name="punch" get="1" set="1" type="float" size="1">
+            <digest>
+                Punch Amount
+            </digest>
+            <description>
+                Sets the amount of ducking applied to the sample.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Punch Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="punchrelease" get="1" set="1" type="float" size="1">
+            <digest>
+                Punch Release
+            </digest>
+            <description>
+                Sets the time in seconds for the gain reduction to fall back to zero after the initial trigger.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Punch Release"/>
+            </attributelist>
+        </attribute>
+        <attribute name="res" get="1" set="1" type="float" size="1">
+            <digest>
+                Filter Resonance
+            </digest>
+            <description>
+                Sets the filter resonance for the lowpass or highpass filter.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Resonance"/>
+            </attributelist>
+        </attribute>
+        <attribute name="rm" get="1" set="1" type="float" size="1">
+            <digest>
+                Ring Mod Amount
+            </digest>
+            <description>
+                Sets the amount of ring modulation applied to the sample.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ring Mod Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="rmfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Ring Mod Frequency
+            </digest>
+            <description>
+                Sets the frequency used to modulate the sample's amplitude. Low values create a tremolo effect while
+                high
+                values add typical ring modulation artifacts. Note that the frequency will be adjusted based on the
+                global pitch controls and the MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ring Mod Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="start" get="1" set="1" type="float" size="1">
+            <digest>
+                Sample Start
+            </digest>
+            <description>
+                Sets the sample start point, calculated as a percentage of the sample length.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Start"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stretchfactor" get="1" set="1" type="float" size="1">
+            <digest>
+                Stretch Factor
+            </digest>
+            <description>
+                Sets the amount of time-stretching as a factor of the original playback speed.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stretch Factor"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stretchgrain" get="1" set="1" type="float" size="1">
+            <digest>
+                Stretch Grain
+            </digest>
+            <description>
+                Sets the the size of the grain (in seconds) used to time-stretch the sample.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stretch Grain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="subosc" get="1" set="1" type="float" size="1">
+            <digest>
+                Sub Oscillator Amount
+            </digest>
+            <description>
+                Sets the level of the sub oscillator. Note that the oscillator's envelope uses the global attack and
+                decay settings.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sub Oscillator Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="suboscfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Sub Oscillator Frequency
+            </digest>
+            <description>
+                Sets the sub oscillator frequency. Note that the frequency will be adjusted based on the global pitch
+                controls and the MIDI note played.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sub Oscillator Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="transpose" get="1" set="1" type="float" size="1">
+            <digest>
+                Transpose
+            </digest>
+            <description>
+                Sets the global transposition amount in semitones.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Transpose"/>
+            </attributelist>
+        </attribute>
+        <attribute name="vel" get="1" set="1" type="float" size="1">
+            <digest>
+                Velocity Volume Scaling
+            </digest>
+            <description>
+                Sets how much the volume will be modulated by incoming MIDI note velocity.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Velocity Volume Scaling"/>
+            </attributelist>
+        </attribute>
+        <attribute name="volume" get="1" set="1" type="float" size="1">
+            <digest>
+                Volume
+            </digest>
+            <description>
+                Sets the global volume in dB.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Volume"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="groove~"/>
+        <seealso name="play~"/>
+        <seealso name="wave~"/>
+    </seealsolist>
+</c74object>

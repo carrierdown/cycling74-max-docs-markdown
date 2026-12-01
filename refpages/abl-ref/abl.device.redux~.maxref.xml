@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.device.redux~" module="" category="">
+    <digest>Downsampling and bit-reduction effect</digest>
+    <description>An effect for creating a wide range of jagged and edgy sounds.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                rate
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                shape
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                jitter
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="rate" optional="1" type="number">
+            <digest>Resampling rate</digest>
+            <description>Resampling rate</description>
+        </objarg>
+
+        <objarg name="shape" optional="1" type="number">
+            <digest>Quantizer shape</digest>
+            <description>Quantizer shape</description>
+        </objarg>
+
+        <objarg name="jitter" optional="1" type="number">
+            <digest>Resampling jitter</digest>
+            <description>Resampling jitter</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="bitdepth" get="1" set="1" type="int" size="1">
+            <digest>
+                Bit Depth
+            </digest>
+            <description>
+                Sets the bit depth of the output. [1, 16]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Bit Depth"/>
+            </attributelist>
+        </attribute>
+        <attribute name="jitter" get="1" set="1" type="float" size="1">
+            <digest>
+                Resampling Jitter
+            </digest>
+            <description>
+                Sets the amount of resampling jitter. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Resampling Jitter"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>
+                Sets the dry/wet mix of the output signal
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="post_filter" get="1" set="1" type="int" size="1">
+            <digest>
+                Post-filter
+            </digest>
+            <description>
+                Enables or disables post-filtering to reduce aliasing.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Post-filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="post_filter_octave" get="1" set="1" type="float" size="1">
+            <digest>
+                Post-filter Tuning Octave
+            </digest>
+            <description>
+                Tunes the position of the post-filter with respect to the resampling frequency. When zero, the
+                filter is located at half the resampling rate. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Post-filter Tuning Octave"/>
+            </attributelist>
+        </attribute>
+        <attribute name="prefilter" get="1" set="1" type="int" size="1">
+            <digest>
+                Pre-filter
+            </digest>
+            <description>
+                Enables or disables pre-filtering a little below half the resampling frequency to
+                avoid imaging.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pre-filter"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="quantizer_dc_shift" get="1" set="1" type="int" size="1">
+            <digest>
+                Quantizer DC Shift
+            </digest>
+            <description>
+                Enables or disables DC shift during quantization in order to produce symmetrical output.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Quantizer DC Shift"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="rate" get="1" set="1" type="float" size="1">
+            <digest>
+                Resampling Rate
+            </digest>
+            <description>
+                Sets the resampling frequency in Hz. [40., 40000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Resampling Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="resamplingquality" get="1" set="1" type="int" size="1">
+            <digest>
+                Resampling Quality
+            </digest>
+            <description>
+                Sets the quality of resampling.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="eco">
+                            <digest>
+                                Eco
+                            </digest>
+                            <description>
+                                Lower quality resampling for cheaper processing
+                            </description>
+                        </enum>
+                        <enum name="high">
+                            <digest>
+                                High
+                            </digest>
+                            <description>
+                                Higher quality resampling
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Resampling Quality"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shape" get="1" set="1" type="float" size="1">
+            <digest>
+                Quantizer Shape
+            </digest>
+            <description>
+                Morphs between linear quantization and A-Law compressed quantization. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Quantizer Shape"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.distortion~"/>
+        <seealso name="abl.dsp.fuzz~"/>
+    </seealsolist>
+</c74object>

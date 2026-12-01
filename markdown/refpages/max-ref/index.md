@@ -1,0 +1,477 @@
+# Max Object Reference
+
+473 objects.
+
+- [abs](abs.md) — Calculate an absolute value
+- [absolutepath](absolutepath.md) — Convert a file name to an absolute path
+- [accum](accum.md) — Store, add to, and multiply a number
+- [acos](acos.md) — Arc-cosine function
+- [acosh](acosh.md) — Hyperbolic arc-cosine function
+- [active](active.md) — Send 1 when patcher window is active, 0 when inactive
+- [anal](anal.md) — Make a histogram of number pairs
+- [append](append.md) — Append arguments to the end of a message
+- [array.change](array.change.md) — Detect array changes
+- [array.compare](array.compare.md) — Compare two arrays for equality
+- [array.concat](array.concat.md) — Concatenate two array objects
+- [array.deserialize](array.deserialize.md) — Parse a string, symbol or list to an array.
+- [array.every](array.every.md) — Tests all elements in the array
+- [array.expr](array.expr.md) — Evaluate a math expression for an array
+- [array.fill](array.fill.md) — Generate an array of a specified length
+- [array.filter](array.filter.md) — Output elements of an array matching a condition
+- [array.flatten](array.flatten.md) — Flatten a multi-dimensional array object to a single dimension
+- [array.foreach](array.foreach.md) — Iterate the elements of an array
+- [array.frombuffer](array.frombuffer.md) — Read audio buffer values into an array object
+- [array.group](array.group.md) — Output an array when it reaches a certain size
+- [array.index](array.index.md) — Output the indexed element of an array object
+- [array.indexmap](array.indexmap.md) — Reorder the elements of an array object based on an indexed map
+- [array.indexof](array.indexof.md) — Search for the index of an array element
+- [array.insert](array.insert.md) — Insert elements into an array object
+- [array.iter](array.iter.md) — Iterate every element of an array object
+- [array.join](array.join.md) — Convert an array object to a string object with an optional separator string
+- [array.length](array.length.md) — Determine the length of an array object
+- [array.map](array.map.md) — Perform an operation on every element of an array object, replacing elements in-place
+- [array.max](array.max.md) — Calculate the maximum of the numerical elements of an array
+- [array](array.md) — Create or duplicate an array object
+- [array.mean](array.mean.md) — Calculate the mean of the numerical elements of an array
+- [array.median](array.median.md) — Calculate the median of the numerical elements of an array
+- [array.min](array.min.md) — Calculate the minimum of the numerical elements of an array
+- [array.mode](array.mode.md) — Calculate the mode of the numerical elements of an array
+- [array.pop](array.pop.md) — Remove an element from the end of an array
+- [array.push](array.push.md) — Add one or more elements to the end of an array
+- [array.random](array.random.md) — Generate a random array of a specified length
+- [array.reduce](array.reduce.md) — Combine array elements based on a custom function
+- [array.regexp](array.regexp.md) — Use regular expressions to process input
+- [array.remove](array.remove.md) — Remove a range of elements from an array object
+- [array.replace](array.replace.md) — Replace elements in an array
+- [array.reverse](array.reverse.md) — Reverse the order of elements in an array object
+- [array.rotate](array.rotate.md) — Rotate the elements in any array object
+- [array.routepass](array.routepass.md) — Route a complete input array object based on input matching
+- [array.scramble](array.scramble.md) — Randomize the order of elements in an array object
+- [array.sect](array.sect.md) — Return the elements of an array object which intersect with another array object
+- [array.shift](array.shift.md) — Remove an element from the beginning of an array
+- [array.slice](array.slice.md) — Output a range of elements of an array object as a new array object
+- [array.some](array.some.md) — Test the elements of an array object for a matching condition
+- [array.sort](array.sort.md) — Sort the elements of an array object according to a test
+- [array.split](array.split.md) — Split an array object into two new array objects at a specified index
+- [array.stddev](array.stddev.md) — Calculate the standard deviation of the numerical elements of an array
+- [array.stream](array.stream.md) — Make an array of a certain size
+- [array.subarray](array.subarray.md) — Output a range of elements of an array object as a new array object
+- [array.thin](array.thin.md) — Remove duplicated entries from an array object
+- [array.tobuffer](array.tobuffer.md) — Write array object values to an audio buffer
+- [array.tolist](array.tolist.md) — Convert an array object to a list
+- [array.tostring](array.tostring.md) — Convert an array object to a string object
+- [array.tosymbol](array.tosymbol.md) — Convert an array object to a symbol
+- [array.tuplewise](array.tuplewise.md) — Make an array of a certain size (counting iterations)
+- [array.union](array.union.md) — Combine two arrays into a new array object containing non-duplicate entries of both arrays
+- [array.unique](array.unique.md) — Filtering duplicates and subtract arrays
+- [array.unshift](array.unshift.md) — Add one or more elements to the beginning of an array
+- [array.wrap](array.wrap.md) — Wrap an array inside of an array
+- [asin](asin.md) — Arc-sine function
+- [asinh](asinh.md) — Hyperbolic arc-sine function
+- [atan](atan.md) — Arc-tangent function
+- [atan2](atan2.md) — Two-variable arc-tangent function
+- [atanh](atanh.md) — Hyperbolic arc-tangent function
+- [atodb](atodb.md) — Convert a linear value to decibels
+- [atoi](atoi.md) — Convert characters to integers
+- [attrui](attrui.md) — Inspect attributes
+- [autopattr](autopattr.md) — Expose multiple objects to the pattr system
+- [bag](bag.md) — Store a collection of numbers
+- [bangbang](bangbang.md) — Output a bang from many outlets
+- [bendin](bendin.md) — Output MIDI pitch bend values
+- [bendout](bendout.md) — Send MIDI pitch bend messages
+- [bgcolor](bgcolor.md) — Set background color
+- [&](bitand.md) — Bitwise intersection of two numbers
+- [|](bitor.md) — Bitwise union of two numbers
+- [bline](bline.md) — Generate ramps using `bang`
+- [bondo](bondo.md) — Synchronize a group of messages
+- [borax](borax.md) — Report note-on and note-off information
+- [bpatcher](bpatcher.md) — Embed a subpatch with a visible UI
+- [bucket](bucket.md) — Pass numbers from outlet to outlet
+- [buddy](buddy.md) — Synchronize arriving data
+- [button](button.md) — Blink and send a `bang`
+- [capture](capture.md) — Store values to view or edit
+- [cartopol](cartopol.md) — Convert cartesian to polar coordinates
+- [change](change.md) — Filter out repetitions of a number
+- [chooser](chooser.md) — Display a scrolling list of selectable items
+- [clip](clip.md) — Limit numbers to a range
+- [clocker](clocker.md) — Report elapsed time, at regular intervals
+- [closebang](closebang.md) — Send a `bang` on close
+- [coll.codebox](coll.codebox.md) — Store and edit a collection of data
+- [coll](coll.md) — Store and edit a collection of data
+- [colorpicker](colorpicker.md) — Select and output a color
+- [combine](combine.md) — Combine multiple items into a single symbol
+- [comment](comment.md) — Explanatory note or label
+- [conformpath](conformpath.md) — Convert file paths styles
+- [console](console.md) — Console Output in Patcher
+- [cos](cos.md) — Cosine function
+- [cosh](cosh.md) — Hyperbolic cosine function
+- [counter](counter.md) — Keep count based on bang messages
+- [cpuclock](cpuclock.md) — Retrieve the CPU time
+- [crosspatch](crosspatch.md) — Patching Editor for Matrix Objects
+- [ctlin](ctlin.md) — Output received MIDI control values
+- [ctlout](ctlout.md) — Transmit MIDI controller messages
+- [cycle](cycle.md) — Round-robin messages to outlets
+- [date](date.md) — Report current date and time
+- [dbtoa](dbtoa.md) — Convert decibels to a linear value
+- [decide](decide.md) — Choose randomly between 1 and 0
+- [decode](decode.md) — Send 1 or 0 out a specific outlet
+- [defer](defer.md) — Defer execution of a message
+- [deferlow](deferlow.md) — Defer the execution of a message (always)
+- [delay](delay.md) — Delay a bang
+- [detonate](detonate.md) — Play a score of note events
+- [dial](dial.md) — Output numbers using an onscreen dial
+- [dialog](dialog.md) — Open a dialog box
+- [dict.codebox](dict.codebox.md) — Create and access dictionaries
+- [dict.compare](dict.compare.md) — Compare two dictionaries for equivalence.
+- [dict.deserialize](dict.deserialize.md) — Create a dictionary from text
+- [dict.group](dict.group.md) — Build a dictionary iteratively
+- [dict.iter](dict.iter.md) — Stream the content of a dictionary
+- [dict.join](dict.join.md) — Merge the content of two dictionaries
+- [dict](dict.md) — Create and access dictionaries
+- [dict.pack](dict.pack.md) — Create a dictionary and set its values
+- [dict.print](dict.print.md) — Post a dictionary to the Max Console
+- [dict.route](dict.route.md) — Compare dictionaries
+- [dict.serialize](dict.serialize.md) — Convert a dictionary's content to text
+- [dict.slice](dict.slice.md) — Split a dictionary into two dictionaries
+- [dict.strip](dict.strip.md) — Remove keys from a dictionary
+- [dict.unpack](dict.unpack.md) — Extract values from a dictionary
+- [dict.view](dict.view.md) — View the contents of a dictionary
+- [/](div.md) — Divide two numbers
+- [dropfile](dropfile.md) — Drag and drop files
+- [drunk](drunk.md) — Output random numbers within a step range
+- [dsp](dsp.md) — DSP
+- [==](equals.md) — Compare numbers for equal-to condition
+- [error](error.md) — Report Max errors
+- [expr](expr.md) — Evaluate a mathematical expression
+- [filedate](filedate.md) — Report the modification date of a file
+- [filein](filein.md) — Read and access a file of binary data
+- [filepath](filepath.md) — Manage and report on the Max search path
+- [filewatch](filewatch.md) — Watch a file for changes
+- [float](float.md) — Store a decimal number
+- [flonum](flonum.md) — Display and output a number
+- [flush](flush.md) — Output MIDI note-offs for held notes
+- [folder](folder.md) — List the files in a folder
+- [follow](follow.md) — Compare a live performance to a recorded performance
+- [fontlist](fontlist.md) — List system fonts
+- [forward](forward.md) — Send messages to specified receive objects
+- [fpic](fpic.md) — Display an image
+- [freebang](freebang.md) — Send a bang when a patcher is freed
+- [fromsymbol](fromsymbol.md) — Convert a symbol into numbers/messages
+- [swap](fswap.md) — Swap position of two numbers
+- [ftom](ftom.md) — Convert frequency to a MIDI note number
+- [funbuff](funbuff.md) — Store pairs of numbers
+- [function](function.md) — Breakpoint function editor
+- [funnel](funnel.md) — Tag data with its inlet number
+- [gamepad](gamepad.md) — Report gamepad controller events
+- [gate](gate.md) — Pass input to an outlet
+- [gestalt](gestalt.md) — Retrieve system information
+- [getattr](getattr.md) — Query object attributes
+- [grab](grab.md) — Intercept the output of another object
+- [>](greaterthan.md) — Compare numbers for greater than condition
+- [>=](greaterthaneq.md) — Compare numbers for greater than or equal to condition
+- [gswitch](gswitch.md) — Select output from two inlets
+- [ggate](gswitch2.md) — Send input to one of two outlets
+- [hi](hi.md) — Human Interface device input (legacy)
+- [hid](hid.md) — Human Interface Device input (modern)
+- [hint](hint.md) — Display hint text
+- [histo](histo.md) — Create a histogram of numbers received
+- [hover](hover.md) — Report object scripting names
+- [if](if.md) — Conditional statement in if/then/else form
+- [imovie](imovie.md) — Play video
+- [incdec](incdec.md) — Increment and decrement a value
+- [inlet](inlet.md) — Receive messages from outside a patcher
+- [int](int.md) — Store an integer value
+- [itable](itable.md) — Data table editor
+- [iter](iter.md) — Break a list into individual messages
+- [itoa](itoa.md) — Convert character codes to symbol
+- [jbox](jbox.md) — Common Box Attributes
+- [jit.cellblock](jit.cellblock.md) — Edit rows and columns of data
+- [jit_kernel](jit_kernel.md) — Jitter
+- [join](join.md) — Combine items into a list
+- [js](js.md) — Execute Javascript (Legacy Engine)
+- [jstrigger](jstrigger.md) — Execute Javascript instructions sequentially
+- [jsui](jsui.md) — Javascript user interfaces and graphics (Legacy Engine)
+- [jweb](jweb.md) — Web browser
+- [jweb~](jweb~.md) — Web browser with audio output
+- [key](key.md) — Report keyboard presses
+- [keyup](keyup.md) — Report key information on release
+- [kslider](kslider.md) — Output numbers from an onscreen keyboard
+- [lcd](lcd.md) — Display graphics (deprecated)
+- [led](led.md) — Color on/off button
+- [<](lessthan.md) — Compare numbers for less than condition
+- [<=](lessthaneq.md) — Compare numbers as less than or equal to
+- [line](line.md) — Generate timed ramp
+- [linedrive](linedrive.md) — Scale numbers exponentially
+- [listbox](listbox.md) — Display and output numbers, lists, and messages
+- [listfunnel](listfunnel.md) — Index and output list elements
+- [loadbang](loadbang.md) — Send a bang when a patcher is loaded
+- [loadmess](loadmess.md) — Send a message when a patch is loaded
+- [&&](logand.md) — Perform a logical AND
+- [||](logor.md) — Perform a logical OR
+- [makenote](makenote.md) — Generate a note-on/note-off pair
+- [mappings](mappings.md) — Utility object for Mappings
+- [match](match.md) — Watch for a message match, then output the message
+- [matrix](matrix.md) — Event routing matrix
+- [matrixctrl](matrixctrl.md) — Matrix switch control
+- [max](max.md) — Max
+- [maximum](maximum.md) — Output the highest value
+- [maxurl](maxurl.md) — Make HTTP requests
+- [mc.function](mc.function.md) — Breakpoint function editor
+- [mc.getattr](mc.getattr.md) — Query object attributes (multichannel)
+- [mc.line](mc.line.md) — Generate timed ramp (multichannel)
+- [mean](mean.md) — Calculate a running average
+- [menubar](menubar.md) — Put up a custom menu bar
+- [message](message.md) — Send any message
+- [messageview](messageview.md) — View a stream of messages
+- [metro](metro.md) — Output a bang message at regular intervals
+- [midiflush](midiflush.md) — Send MIDI note-offs for hanging note-ons
+- [midiformat](midiformat.md) — Prepare data in the form of a MIDI message
+- [midiin](midiin.md) — Output raw MIDI data
+- [midiinfo](midiinfo.md) — Fill a pop-up menu with MIDI device names
+- [midiout](midiout.md) — Transmit raw MIDI data
+- [midiparse](midiparse.md) — Interpret raw MIDI data
+- [minimum](minimum.md) — Output the smallest value
+- [-](minus.md) — Subtract two numbers, output the result
+- [modifiers](modifiers.md) — Report modifier key presses
+- [%](modulo.md) — Divide two numbers, output the remainder
+- [mousefilter](mousefilter.md) — Gate messages with the mouse
+- [mousestate](mousestate.md) — Report the mouse information
+- [movie](movie.md) — Play a movie in a window
+- [mpeconfig](mpeconfig.md) — Configure a MIDI device that supports Multidimensional Polyphonic Expression (MPE) messages
+- [mpeformat](mpeformat.md) — Prepare data in the form of a Multidimensional Polyphonic Expression (MPE) MIDI message
+- [mpeparse](mpeparse.md) — Interpret raw MPE MIDI data
+- [mtof](mtof.md) — Convert a MIDI note number to frequency
+- [mtr](mtr.md) — Record and sequence messages
+- [multirange](multirange.md) — Graphical function breakpoint editor
+- [multislider](multislider.md) — Display data as sliders or a scrolling display
+- [mxj](mxj.md) — Execute Java in Max
+- [next](next.md) — Detect separation of messages
+- [nodes](nodes.md) — Interpolate data graphically
+- [notein](notein.md) — Receive MIDI note messages
+- [noteout](noteout.md) — Transmit MIDI note messages
+- [!=](notequals.md) — Compare numbers for not-equal-to condition
+- [nrpnin](nrpnin.md) — Output received NRPN values
+- [nrpnout](nrpnout.md) — Format 14-bit MIDI NRPN messages
+- [nslider](nslider.md) — Output numbers from a notation display
+- [number](number.md) — Display and output numbers, lists, and messages
+- [numkey](numkey.md) — Interpret numbers typed on the keyboard
+- [offer](offer.md) — Store one-time number pairs
+- [onebang](onebang.md) — Gate bangs using a bang
+- [onecopy](onecopy.md) — Prevent multiple copies of the same patcher from being opened
+- [opendialog](opendialog.md) — Open a dialog to ask for a file or folder
+- [osc.codebox](osc.codebox.md) — Display OSC packets as Dictionaries
+- [osc.packet](osc.packet.md) — Store and recall an OSC packet
+- [outlet](outlet.md) — Send messages out of a patcher
+- [pack](pack.md) — Create a list
+- [pak](pak.md) — Output a list when any element changes
+- [panel](panel.md) — Colored background area
+- [param](param.md) — Define a polyphonic-compatible parameter in `poly~`
+- [param.osc](param.osc.md) — Control and report info about parameters using OSC.
+- [past](past.md) — Notify when a threshold is passed
+- [patcher](patcher.md) — Create a subpatch within a patch
+- [patcherargs](patcherargs.md) — Retrieve patcher arguments
+- [pattr](pattr.md) — Provide an alias with a named data wrapper
+- [pattrforward](pattrforward.md) — Send any message to a named object
+- [pattrhub](pattrhub.md) — Access all pattr objects in a patcher
+- [pattrmarker](pattrmarker.md) — Provide pattr communication between patchers
+- [pattrstorage](pattrstorage.md) — Save and recall pattr presets
+- [pcontrol](pcontrol.md) — Open and close subwindows
+- [peak](peak.md) — Output larger numbers
+- [pgmin](pgmin.md) — Receive MIDI program changes
+- [pgmout](pgmout.md) — Send MIDI program changes
+- [pictctrl](pictctrl.md) — Picture-based control
+- [pictslider](pictslider.md) — Picture-based slider control
+- [pipe](pipe.md) — Delay numbers, lists or symbols
+- [playbar](playbar.md) — Control video or audio file playback
+- [+](plus.md) — Add two numbers, output the result
+- [poltocar](poltocar.md) — Convert polar to cartesian coordinates
+- [poly](poly.md) — Allocate notes to different voices
+- [polyin](polyin.md) — Received MIDI poly pressure
+- [polymidiin](polymidiin.md) — Output Multidimensional Polyphonic Expression (MPE) MIDI data
+- [polyout](polyout.md) — Send MIDI poly pressure
+- [pong](pong.md) — Range limiting
+- [pow](pow.md) — Computes input to the nth power
+- [prepend](prepend.md) — Add a message in front of input
+- [preset](preset.md) — Store and recall settings
+- [print](print.md) — Print any message in the Max Console
+- [prob](prob.md) — Create a weighted transition table
+- [project](project.md) — TEXT_HERE
+- [pv](pv.md) — Share data within a patch hierarchy
+- [pvar](pvar.md) — Connect to a named object in a patcher
+- [qlim](qlim.md) — Queue-based message limiter
+- [qlist](qlist.md) — Store a collection of messages
+- [qmetro](qmetro.md) — Queue-based metronome
+- [quickthresh](quickthresh.md) — Fast chord detection
+- [radiogroup](radiogroup.md) — Radio button or check box
+- [random](random.md) — Generate a random number
+- [!/](rdiv.md) — Divide input from a number
+- [receive](receive.md) — Receive messages without patch cords
+- [regexp](regexp.md) — Use regular expressions to process input
+- [relativepath](relativepath.md) — Convert an absolute to a relative path
+- [repl](repl.md) — Send, receive and output Max Console commands
+- [!-](rminus.md) — Subtraction object (inlets reversed)
+- [round](round.md) — Round to a value
+- [route](route.md) — Select outlet based on input matching
+- [routepass](routepass.md) — Route a complete incoming message based on input matching
+- [router](router.md) — Route messages to multiple locations
+- [rpnin](rpnin.md) — Output received RPN values
+- [rpnout](rpnout.md) — Format 14-bit MIDI RPN messages
+- [rslider](rslider.md) — Display or change a range of numbers
+- [rtin](rtin.md) — Receive MIDI real time messages
+- [savebang](savebang.md) — Send a `bang` on save
+- [savedialog](savedialog.md) — Open a dialog asking for a filename
+- [scale](scale.md) — Map values to an output range
+- [schedule](schedule.md) — Schedule messages on high priority scheduler thread
+- [screensize](screensize.md) — Output the monitor size
+- [select](select.md) — Output bangs based on input matching
+- [send](send.md) — Send messages without patch cords
+- [seq](seq.md) — Sequencer for recording and playing MIDI data
+- [serial](serial.md) — Send and receive from a serial port
+- [setclock](setclock.md) — Create and control an alternative clock
+- [<<](shiftleft.md) — Bit shift to the left
+- [>>](shiftright.md) — Bit shift to the right
+- [sin](sin.md) — Sine function
+- [sinh](sinh.md) — Hyperbolic sine function
+- [slide](slide.md) — Smooth values logarithmically
+- [slider](slider.md) — Move a slider to output values
+- [speedlim](speedlim.md) — Limit the speed of message throughput
+- [spell](spell.md) — Convert input to UTF-8 (Unicode) codes
+- [split](split.md) — Look for a range of numbers
+- [spray](spray.md) — Distribute a value to a numbered outlet
+- [sprintf](sprintf.md) — Format a message of words and numbers
+- [sqrt](sqrt.md) — Square root function
+- [standalone](standalone.md) — Configure parameters for standalone applications
+- [stepcounter](stepcounter.md) — Count messages in a sequence
+- [string.append](string.append.md) — Append a string to another string object, with an optional separator
+- [string.bytes](string.bytes.md) — Iterate the UTF-8 data in a string as bytes (ints)
+- [string.change](string.change.md) — Detect string changes
+- [string.compare](string.compare.md) — Compare two string objects for equality
+- [string.concat](string.concat.md) — Concatenate two string objects
+- [string.contains](string.contains.md) — Test whether a string object contains another string
+- [string.endswith](string.endswith.md) — Test whether a string object ends with a substring
+- [string.frombytes](string.frombytes.md) — Construct a new string object from bytes (ints)
+- [string.fromsymlist](string.fromsymlist.md) — Construct a new string from a list of symbols
+- [string.fromutf8](string.fromutf8.md) — Construct a new string object from UTF-8 characters, as integer values
+- [string.index](string.index.md) — Output the character at an index in a string object (0-based)
+- [string.indexof](string.indexof.md) — Search for the index of a string
+- [string.iter](string.iter.md) — Iterate the UTF-8 characters of a string object as individual symbols
+- [string.length](string.length.md) — Determine the length of a string object
+- [string](string.md) — Create or duplicate a string object
+- [string.passcmp](string.passcmp.md) — Route a string by its prefix
+- [string.prepend](string.prepend.md) — Prepend a string to another string object, with an optional separator
+- [string.regexp](string.regexp.md) — Use regular expressions to process input
+- [string.remove](string.remove.md) — Remove a range of characters from a string object
+- [string.replace](string.replace.md) — Replace the first instance of a substring with a substitution string
+- [string.replaceall](string.replaceall.md) — Replace all instances of a substring with a substitution string
+- [string.reverse](string.reverse.md) — Reverse a string
+- [string.rotate](string.rotate.md) — Rotate the characters within a string object
+- [string.slice](string.slice.md) — Generate a new string from a range of characters in an incoming string
+- [string.split](string.split.md) — Split a string object
+- [string.sprintf](string.sprintf.md) — Generate a string using C-style message formatting
+- [string.startswith](string.startswith.md) — Test whether a string object starts with a substring
+- [string.substring](string.substring.md) — Generate a new string from a range of characters in an incoming string
+- [string.toarray](string.toarray.md) — Construct a new array object from a string object
+- [string.tolist](string.tolist.md) — Construct a new list from a string object
+- [string.tolower](string.tolower.md) — Convert uppercase characters in a string object to lowercase
+- [string.tosymbol](string.tosymbol.md) — Convert a string to a symbol
+- [string.toupper](string.toupper.md) — Convert lowercase characters in a string object to uppercase
+- [string.trim](string.trim.md) — Trim whitespace from the beginning and end of a string object
+- [string.trimend](string.trimend.md) — Trim whitespace from the end of a string object
+- [string.trimstart](string.trimstart.md) — Remove whitespace from the beginning of a string object
+- [string.utf8](string.utf8.md) — Iterate the UTF-8 characters in a string as integers
+- [stripnote](stripnote.md) — Filter out note-off messages
+- [strippath](strippath.md) — Separate filename from a full pathname
+- [substitute](substitute.md) — Substitute symbols within a message
+- [suckah](suckah.md) — Get a pixel from the display
+- [suspend](suspend.md) — Reports when the application is in the background or foreground
+- [sustain](sustain.md) — Hold note-off messages for release
+- [swap](swap.md) — Swap position of two numbers
+- [swatch](swatch.md) — Choose a color
+- [switch](switch.md) — Accept messages from a specific inlet
+- [sxformat](sxformat.md) — Prepare MIDI system exclusive messages
+- [sysexin](sysexin.md) — Receive MIDI system exclusive messages
+- [tab](tab.md) — Tab control
+- [tabcontroller](tabcontroller.md) — Define and manage patcher tabs
+- [table](table.md) — Store and edit an array of numbers
+- [tan](tan.md) — Tangent function
+- [tanh](tanh.md) — Hyperbolic tangent function
+- [tempo](tempo.md) — Output numbers at a metronomic tempo
+- [text.codebox](text.codebox.md) — Display and edit text
+- [text](text.md) — Format messages as a text file
+- [textbox](textbox.md) — Display and output numbers, lists, and messages
+- [textbutton](textbutton.md) — Button with text
+- [textedit](textedit.md) — Enter text
+- [themecolor](themecolor.md) — Change and/or listen for changes in interface colors
+- [thisobject](thisobject.md) — Monitor and control named objects
+- [thispatcher](thispatcher.md) — Send messages to a patcher
+- [threadcheck](threadcheck.md) — Report the thread of execution for a message
+- [thresh](thresh.md) — Combine numbers, symbols and lists when received close together
+- [timepoint](timepoint.md) — Bang at a specific time
+- [timer](timer.md) — Report elapsed time between two events
+- [*](times.md) — Multiply two numbers
+- [togedge](togedge.md) — Report zero/non-zero transitions
+- [toggle](toggle.md) — Switch between off and on (0 and 1)
+- [tosymbol](tosymbol.md) — Convert messages, numbers, or lists to a single symbol
+- [touchin](touchin.md) — Receive MIDI aftertouch values
+- [touchout](touchout.md) — Transmit MIDI aftertouch messages
+- [translate](translate.md) — Convert between different time formats
+- [transport](transport.md) — Control a clock
+- [trigger](trigger.md) — Send input to many places
+- [trough](trough.md) — Output a number if it is less than previous numbers
+- [ubutton](ubutton.md) — Transparent button
+- [udpreceive](udpreceive.md) — Receive messages over a network
+- [udpsend](udpsend.md) — Send messages over a network
+- [umenu](umenu.md) — Pop-up menu
+- [universal](universal.md) — Send messages to all objects of the same type
+- [unjoin](unjoin.md) — Break a list into messages
+- [unpack](unpack.md) — Break a list into individual messages
+- [urn](urn.md) — Generate random numbers without duplicates
+- [uzi](uzi.md) — Send many bang messages
+- [v8.codebox](v8.codebox.md) — Execute Javascript (Modern Engine)
+- [v8](v8.md) — Execute Javascript (Modern Engine)
+- [v8ui](v8ui.md) — Javascript user interfaces and graphics (Modern Engine)
+- [value](value.md) — Share data between other value objects
+- [vdp](vdp.md) — Control a videodisk player through a serial port
+- [vexpr](vexpr.md) — Evaluate a math expression for a list
+- [vstscan](vstscan.md) — Audio Plugin Scanner
+- [when](when.md) — Report the current transport time
+- [xbendin](xbendin.md) — Interpret extra precision MIDI pitch bend values
+- [xbendout](xbendout.md) — Format extra precision MIDI pitch bend messages
+- [xctlin](xctlin.md) — Output received 14-bit MIDI control values
+- [xctlout](xctlout.md) — Format 14-bit MIDI controller messages
+- [xmidiin](xmidiin.md) — Output raw MIDI data
+- [xnotein](xnotein.md) — Interpret MIDI note messages with release velocity
+- [xnoteout](xnoteout.md) — Format MIDI note messages with release velocity
+- [zl.change](zl.change.md) — Filter out list repetitions
+- [zl.compare](zl.compare.md) — Compare two lists
+- [zl.delace](zl.delace.md) — De-interleave a list
+- [zl.ecils](zl.ecils.md) — Slice a list in reverse order
+- [zl.filter](zl.filter.md) — Remove items in a list
+- [zl.group](zl.group.md) — Store and output a list
+- [zl.indexmap](zl.indexmap.md) — Create new list from list of indexes
+- [zl.iter](zl.iter.md) — Successively output lists of specific size
+- [zl.join](zl.join.md) — Combine two lists
+- [zl.lace](zl.lace.md) — Interleave two lists
+- [zl.len](zl.len.md) — Get list length
+- [zl.lookup](zl.lookup.md) — Output elements of a list
+- [zl](zl.md) — Process lists in many ways
+- [zl.median](zl.median.md) — Get the median value of a list of numbers
+- [zl.mth](zl.mth.md) — Extract item from list
+- [zl.nth](zl.nth.md) — Extract item from list
+- [zl.queue](zl.queue.md) — Output elements of a list in the order they are received
+- [zl.reg](zl.reg.md) — Store and output a list
+- [zl.rev](zl.rev.md) — Reverse a list
+- [zl.rot](zl.rot.md) — Rotate a list
+- [zl.scramble](zl.scramble.md) — Scramble a list
+- [zl.sect](zl.sect.md) — Find common items between two lists
+- [zl.slice](zl.slice.md) — Slice a list in two
+- [zl.sort](zl.sort.md) — Arrange a list in alphanumeric order
+- [zl.stack](zl.stack.md) — Output elements of a list in reverse order
+- [zl.stream](zl.stream.md) — Make a list of a certain size
+- [zl.sub](zl.sub.md) — Output position for each occurance of right list in left
+- [zl.sum](zl.sum.md) — Sum a list of numbers
+- [zl.swap](zl.swap.md) — Swap two list indexes
+- [zl.thin](zl.thin.md) — Remove duplicates from list
+- [zl.union](zl.union.md) — Combine two lists without duplicating shared items
+- [zl.unique](zl.unique.md) — Remove items from a list
+- [zmap](zmap.md) — Maps input range of values to output range

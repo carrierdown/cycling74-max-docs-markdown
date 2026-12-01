@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.bitgrunge~" module="" category="">
+    <digest>Bit-grunge oscillator</digest>
+    <description>A gritty, lo-fi oscillator based on the parity of bits in an incrementing count.
+        <br/>
+        The number of set bits in an unsigned int switches from odd to even in a self-similar non-repeating pattern.
+        Subsequent powers of two mean each bit will be switching at half the rate. Generating a square wave oscillator
+        from all the bits XORed together produces many sub-oscillators of the phasor frequency.
+    </description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                depth
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                mult
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="depth" optional="1" type="number">
+            <digest>Depth</digest>
+            <description>Depth</description>
+        </objarg>
+
+        <objarg name="mult" optional="1" type="number">
+            <digest>Mult</digest>
+            <description>Mult</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="depth" get="1" set="1" type="float" size="1">
+            <digest>
+                Depth
+            </digest>
+            <description>Limits the maximum speed of bitflips that create the square oscillator shape. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Depth"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the oscillator frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mult" get="1" set="1" type="float" size="1">
+            <digest>
+                Mult
+            </digest>
+            <description>Determines how many nested sub-octave flips are generated. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Mult"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.chip~"/>
+        <seealso name="abl.dsp.noisyshapes~"/>
+    </seealsolist>
+</c74object>

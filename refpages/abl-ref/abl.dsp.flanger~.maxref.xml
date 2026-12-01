@@ -1,0 +1,427 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.flanger~" module="" category="">
+    <digest>Flanger</digest>
+    <description>Stereo flanger effect</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">effect</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                mod
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                feedback
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                time
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="mod" optional="1" type="number">
+            <digest>Modulation amount</digest>
+            <description>Modulation amount</description>
+        </objarg>
+
+        <objarg name="feedback" optional="1" type="number">
+            <digest>Feedback</digest>
+            <description>Feedback</description>
+        </objarg>
+
+        <objarg name="time" optional="1" type="number">
+            <digest>Delay time</digest>
+            <description>Delay time</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="bass_freq" get="1" set="1" type="float" size="1">
+            <digest>
+                Bass Frequency
+            </digest>
+            <description>Reduces the effect's strength on signal components below the specified frequency. [5., 3000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Bass Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="duty" get="1" set="1" type="float" size="1">
+            <digest>
+                Duty Cycle
+            </digest>
+            <description>Sets the duty cycle of the LFO waveform. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Duty Cycle"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env_amount" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Amount
+            </digest>
+            <description>Sets the intensity of the envelope follower. [-1., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env_attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Attack
+            </digest>
+            <description>Sets how quickly the envelope follower responds to rising input levels. [0.0001, 0.03]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Attack"/>
+            </attributelist>
+        </attribute>
+        <attribute name="env_release" get="1" set="1" type="float" size="1">
+            <digest>
+                Envelope Release
+            </digest>
+            <description>Sets how quickly the envelope follower responds to falling input levels. [0.001, 0.4]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Release"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envelope" get="1" set="1" type="int" size="1">
+            <digest>
+                Envelope
+            </digest>
+            <description>Enables/disables the envelope follower.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="feedback" get="1" set="1" type="float" size="1">
+            <digest>
+                Feedback Amount
+            </digest>
+            <description>Sets the amount of feedback from the output to the input. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Feedback Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="invert" get="1" set="1" type="int" size="1">
+            <digest>
+                Invert
+            </digest>
+            <description>Inverts the polarity of the feedback signal.</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Invert"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_2_freq" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO 2 Frequency
+            </digest>
+            <description>Sets the rate of the second LFO's modulation in Hz. [0.001, 5.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO 2 Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lfo_blend" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Blend
+            </digest>
+            <description>Sets the amount of the second LFO that is mixed with the first LFO. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Blend"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>Sets the dry/wet mix of the output signal</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Amount
+            </digest>
+            <description>Sets the amount of LFO modulation applied to incoming signals. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mod_freq" get="1" set="1" type="float" size="1">
+            <digest>
+                Modulation Frequency
+            </digest>
+            <description>Sets the rate of LFO modulation in Hz. [0.001, 5.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spin" get="1" set="1" type="float" size="1">
+            <digest>
+                LFO Spin
+            </digest>
+            <description>Spin detunes the two LFO speeds relative to each other. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Spin"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stereo" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Stereo Mode
+            </digest>
+            <description>Sets the type of stereo LFO offset.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Phase">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Spin">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Stereo Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stereo_phase" get="1" set="1" type="float" size="1">
+            <digest>
+                Stereo Phase
+            </digest>
+            <description>Sets the amount of offset between the waveforms for the left and right channel. At 180 degrees,
+                the LFOs will be perfectly out of phase. [0., 360.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Phase"/>
+            </attributelist>
+        </attribute>
+        <attribute name="time" get="1" set="1" type="float" size="1">
+            <digest>
+                Delay Time
+            </digest>
+            <description>Sets the delay line time (in milliseconds). [0.1, 20.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="warmth" get="1" set="1" type="float" size="1">
+            <digest>
+                Warmth
+            </digest>
+            <description>Add slight distortion and filtering for a warmer sound. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Warmth"/>
+            </attributelist>
+        </attribute>
+        <attribute name="waveform" get="1" set="1" type="int" size="1">
+            <digest>
+                LFO Waveform
+            </digest>
+            <description>Sets the waveform of the LFO modulation.</description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="10">
+                    <enumlist>
+                        <enum name="Sine">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Analog triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 8-step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 16-step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random sample-and-hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Waveform"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.doubler~"/>
+        <seealso name="abl.dsp.phaser~"/>
+    </seealsolist>
+</c74object>

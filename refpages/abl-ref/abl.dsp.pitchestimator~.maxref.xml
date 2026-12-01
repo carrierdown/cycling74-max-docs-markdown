@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.dsp.pitchestimator~" module="" category="">
+    <digest>
+        Frequency detector
+    </digest>
+    <description>
+        Estimates the pitch/frequency of a given input signal.
+    </description>
+
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            analysis
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Input
+            </digest>
+            <description>
+                Input signal for pitch estimation
+            </description>
+        </inlet>
+    </inletlist>
+
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="OUTLET_TYPE">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Frequency estimation
+            </description>
+        </outlet>
+        <outlet id="1" type="OUTLET_TYPE">
+            <digest>
+                Probability
+            </digest>
+            <description>
+                Probability of the estimate being correct
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets processing
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Input
+            </digest>
+            <description>
+                Signal for pitch estimation
+            </description>
+        </method>
+    </methodlist>
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="fzero~"/>
+        <seealso name="retune~"/>
+    </seealsolist>
+</c74object>

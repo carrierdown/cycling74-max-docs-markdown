@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='utf-8'?>
+<c74object name="abl.dsp.simplefm~" module="" category="">
+    <digest>Two-operator FM oscillator</digest>
+    <description>A simple two-operator FM oscillator with one carrier and one modulator.</description>
+
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">oscillator</metadata>
+    </metadatalist>
+
+    <inletlist>
+        <inlet id="0" type="INLET_TYPE">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="INLET_TYPE">
+            <digest>
+                amount
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="INLET_TYPE">
+            <digest>
+                ratio
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+
+    <objarglist>
+
+        <objarg name="frequency" optional="1" type="number">
+            <digest>Frequency</digest>
+            <description>Frequency</description>
+        </objarg>
+
+        <objarg name="amount" optional="1" type="number">
+            <digest>FM amount</digest>
+            <description>FM amount</description>
+        </objarg>
+
+        <objarg name="ratio" optional="1" type="number">
+            <digest>FM ratio</digest>
+            <description>FM ratio</description>
+        </objarg>
+
+    </objarglist>
+
+
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Output
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>Reset</digest>
+            <description>Reset</description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+
+    <attributelist>
+        <attribute name="amount" get="1" set="1" type="float" size="1">
+            <digest>
+                FM Amount
+            </digest>
+            <description>Sets the amount of modulation. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>Sets the oscillator frequency in Hz. [0., 20500.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ratio" get="1" set="1" type="float" size="1">
+            <digest>
+                FM Ratio
+            </digest>
+            <description>Fade through increasing modulator ratios. Internally, this fades nonlinearly from a ratio of
+                0.0 up to 8.0. [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Ratio"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.fmbass~"/>
+        <seealso name="abl.dsp.foldfm~"/>
+        <seealso name="abl.dsp.harmonicfm~"/>
+    </seealsolist>
+</c74object>

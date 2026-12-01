@@ -1,0 +1,214 @@
+# Jitter (Video/Matrix) Object Reference
+
+210 objects.
+
+- [jit.3m](jit.3m.md) — Report min/mean/max values
+- [jit.alphablend](jit.alphablend.md) — Blend two images with an alpha channel image
+- [jit.altern](jit.altern.md) — Color screen with threshold
+- [jit.ameba](jit.ameba.md) — Downsample/upsample with non-obvious results
+- [jit.anim.drive](jit.anim.drive.md) — Animate a 3D transform
+- [jit.anim.node](jit.anim.node.md) — Perform hierarchical transformation
+- [jit.anim.path](jit.anim.path.md) — Evaluate a path of 3D transform points
+- [jit.argb2ayuv](jit.argb2ayuv.md) — Convert ARGB to AYUV
+- [jit.argb2grgb](jit.argb2grgb.md) — Convert ARGB to GRGB
+- [jit.argb2uyvy](jit.argb2uyvy.md) — Convert ARGB to UYVY
+- [jit.avc](jit.avc.md) — Control a FireWire VTR
+- [jit.avg4](jit.avg4.md) — Average four points
+- [jit.axis2quat](jit.axis2quat.md) — Convert angle-axis to quaternion
+- [jit.ayuv2argb](jit.ayuv2argb.md) — Convert AYUV to ARGB
+- [jit.ayuv2luma](jit.ayuv2luma.md) — Convert AYUV to monochrome (luminance)
+- [jit.ayuv2uyvy](jit.ayuv2uyvy.md) — Convert AYUV to UYVY
+- [jit.bfg](jit.bfg.md) — Evaluate a procedural basis function graph
+- [jit.brass](jit.brass.md) — Emboss image
+- [jit.brcosa](jit.brcosa.md) — Adjust image brightness/contrast/saturation
+- [jit.bsort](jit.bsort.md) — Bubble sort
+- [jit.buffer~](jit.buffer~.md) — Access an MSP buffer~ in matrix form
+- [jit.catch~](jit.catch~.md) — Transform signal data into matrices
+- [jit.change](jit.change.md) — Only pass different frames
+- [jit.charmap](jit.charmap.md) — Map 256-point input to output
+- [jit.chromakey](jit.chromakey.md) — Key images based on chromatic distance
+- [jit.clip](jit.clip.md) — Limit data to a range
+- [jit.coerce](jit.coerce.md) — Coerce a matrix into different types/planecount
+- [jit.colorspace](jit.colorspace.md) — Convert between colorspaces
+- [jit.concat](jit.concat.md) — Concatenate two matrices
+- [jit.convolve](jit.convolve.md) — Convolve two matrices
+- [jit.conway](jit.conway.md) — Play Conway's game of life
+- [jit.cycle](jit.cycle.md) — Cycle messages through outputs
+- [jit.demultiplex](jit.demultiplex.md) — Demultiplex (deinterleave) one matrix into two
+- [jit.desktop](jit.desktop.md) — Copy the display into a matrix
+- [jit.dimmap](jit.dimmap.md) — Remap and/or invert matrix dimensions
+- [jit.dimop](jit.dimop.md) — Downsample using operators across dimensions
+- [jit.displays](jit.displays.md) — Set and query monitor attributes
+- [jit.dx.grab](jit.dx.grab.md) — Digitize video using DirectX (Windows)
+- [jit.dx.videoout](jit.dx.videoout.md) — Output video to DirectX (Windows)
+- [jit.eclipse](jit.eclipse.md) — Create images from images
+- [jit.euler2quat](jit.euler2quat.md) — Convert Euler angles to quaternion
+- [jit.expr](jit.expr.md) — Evaluate an expression to fill a matrix
+- [jit.fastblur](jit.fastblur.md) — Blur/sharpen using optimized algorithm
+- [jit.fft](jit.fft.md) — Perform a matrix-based FFT
+- [jit.fill](jit.fill.md) — Fill a matrix with a list
+- [jit.findbounds](jit.findbounds.md) — Locate bounding dimensions for a value range
+- [jit.fluoride](jit.fluoride.md) — Add a neon glow
+- [jit.fprint](jit.fprint.md) — Read/write a matrix as a text file
+- [jit.fpsgui](jit.fpsgui.md) — FPS meter
+- [jit.freeframe](jit.freeframe.md) — Utilize FreeFrame effects
+- [jit.gen.codebox](jit.gen.codebox.md) — Generate new Jitter MOP objects
+- [jit.gen](jit.gen.md) — Generate new Jitter MOP objects
+- [jit.gencoord](jit.gencoord.md) — Evaluate a procedural basis function graph
+- [jit.gl.asyncread](jit.gl.asyncread.md) — Read back from an OpenGL framebuffer
+- [jit.gl.bfg](jit.gl.bfg.md) — Procedural basis function texture generator
+- [jit.gl.camera](jit.gl.camera.md) — Set a rendering view
+- [jit.gl.cornerpin](jit.gl.cornerpin.md) — Map textures in a window
+- [jit.gl.cubemap](jit.gl.cubemap.md) — Manage a cubemap texture target
+- [jit.gl.graph](jit.gl.graph.md) — Graph floats into 3D space
+- [jit.gl.gridshape](jit.gl.gridshape.md) — Generate simple geometric shapes as a grid
+- [jit.gl.handle](jit.gl.handle.md) — Use mouse movement to control position/rotation
+- [jit.gl.isosurf](jit.gl.isosurf.md) — Generate a GL based surface extraction
+- [jit.gl.light](jit.gl.light.md) — Place a light source in a 3D scene
+- [jit.gl.lua](jit.gl.lua.md) — Script OpenGL and Jitter with Lua.
+- [jit.gl.material](jit.gl.material.md) — Generate materials for 3D objects
+- [jit.gl.mesh](jit.gl.mesh.md) — Generate GL geometry from matrices
+- [jit.gl.model](jit.gl.model.md) — Read and draw various 3D model formats
+- [jit.gl.multiple](jit.gl.multiple.md) — Create multiple object instances
+- [jit.gl.node](jit.gl.node.md) — Create hierarchical rendering groups
+- [jit.gl.nurbs](jit.gl.nurbs.md) — Generate NURBS surface
+- [jit.gl.pass](jit.gl.pass.md) — Render scene passes with shader processing
+- [jit.gl.path](jit.gl.path.md) — Generate and render a path in OpenGL
+- [jit.gl.physdraw](jit.gl.physdraw.md) — A physics opengl debug drawer
+- [jit.gl.picker](jit.gl.picker.md) — Mouse picking in an opengl context
+- [jit.gl.pix.codebox](jit.gl.pix.codebox.md) — Generates pixel processing shaders from GenExpr code
+- [jit.gl.pix](jit.gl.pix.md) — Generates pixel processing shaders from a gen patcher
+- [jit.gl.plato](jit.gl.plato.md) — Generate platonic solids
+- [jit.gl.render](jit.gl.render.md) — Render Jitter OpenGL objects
+- [jit.gl.shader](jit.gl.shader.md) — Manage a GL shader
+- [jit.gl.sketch](jit.gl.sketch.md) — Use drawing commands with OpenGL
+- [jit.gl.skybox](jit.gl.skybox.md) — Render a skybox in OpenGL
+- [jit.gl.slab](jit.gl.slab.md) — Process texture data
+- [jit.gl.text](jit.gl.text.md) — Render text in a GL context
+- [jit.gl.texture](jit.gl.texture.md) — Create OpenGL textures
+- [jit.gl.videoplane](jit.gl.videoplane.md) — Display video in OpenGL
+- [jit.gl.volume](jit.gl.volume.md) — Create a volume visualization
+- [jit.glop](jit.glop.md) — Produce feedback with gain staging
+- [jit.glue](jit.glue.md) — Glue many matrices into one
+- [jit.grab](jit.grab.md) — Digitize video from an external source
+- [jit.gradient](jit.gradient.md) — Generate Chebyshev gradients
+- [jit.graph](jit.graph.md) — Perform floating-point data visualization
+- [jit.grgb2argb](jit.grgb2argb.md) — Convert GRGB to ARGB
+- [Jitter GL Object (OB3D) Messages](jit.group-gl.md) — Messages and attributes common to the GL group
+- [Jitter Matrix Operators](jit.group-mop.md) — Messages and attributes common to Jitter matrix operators
+- [jit.hatch](jit.hatch.md) — Perform crosshatch filtering
+- [jit.hello](jit.hello.md) — Show an example of Jitter attributes
+- [jit.histogram](jit.histogram.md) — Calculate matrix histogram
+- [jit.hsl2rgb](jit.hsl2rgb.md) — Convert HSL to RGB
+- [jit.hue](jit.hue.md) — Rotate hue
+- [jit.iter](jit.iter.md) — Iterate a matrix as lists or values
+- [jit.keyscreen](jit.keyscreen.md) — Choke chromakey from 3 sources
+- [jit.la.determinant](jit.la.determinant.md) — Calculate the determinant of a matrix
+- [jit.la.diagproduct](jit.la.diagproduct.md) — Calculate the product across the main diagonal
+- [jit.la.inverse](jit.la.inverse.md) — Calculate the inverse of a matrix
+- [jit.la.mult](jit.la.mult.md) — True matrix multiplication
+- [jit.la.trace](jit.la.trace.md) — Calculate the sum across the main diagonal
+- [jit.la.uppertri](jit.la.uppertri.md) — Convert a matrix into an upper triangular matrix
+- [jit.lcd](jit.lcd.md) — QuickDraw wrapper (deprecated)
+- [jit.linden](jit.linden.md) — Lindenmayer string expansion (L-systems)
+- [jit.luma2ayuv](jit.luma2ayuv.md) — Converts monochrome (luminance) to AYUV
+- [jit.luma2uyvy](jit.luma2uyvy.md) — Converts monochrome (luminance) to UYVY
+- [jit.lumakey](jit.lumakey.md) — Key based on distance from a luminance value
+- [jit.map](jit.map.md) — Map input range to output range
+- [jit.matrix](jit.matrix.md) — The Jitter Matrix!
+- [jit.matrixinfo](jit.matrixinfo.md) — Report matrix planecount, type, dimensions
+- [jit.matrixset](jit.matrixset.md) — A set of matrices for storage/resequencing
+- [jit.mgraphics](jit.mgraphics.md) — 2D Vector Graphics
+- [jit.movie](jit.movie.md) — Play a movie file
+- [jit.multiplex](jit.multiplex.md) — Multiplex (interleave) two matrices into one matrix
+- [jit.mxform2d](jit.mxform2d.md) — Spatial transform using 3x3 matrix
+- [jit.net.recv](jit.net.recv.md) — Receive matrices from a `jit.net.send` object via TCP/IP
+- [jit.net.send](jit.net.send.md) — Send matrices to a `jit.net.recv` object via TCP/IP
+- [jit.noise](jit.noise.md) — Generate white noise
+- [jit.normalize](jit.normalize.md) — Normalizes a matrix.
+- [jit.obref](jit.obref.md) — Launch html object reference
+- [jit.op](jit.op.md) — Apply binary or unary operators
+- [jit.openexr](jit.openexr.md) — Read or write an OpenEXR image.
+- [jit.p.bounds](jit.p.bounds.md) — Limit particles to a region of space
+- [jit.p.shiva](jit.p.shiva.md) — Generate/eliminate particles
+- [jit.p.vishnu](jit.p.vishnu.md) — Apply single force to particles
+- [jit.pack](jit.pack.md) — Make a multiplane matrix out of single plane matrices
+- [jit.path](jit.path.md) — Evaluates a series of N-dim points as a path
+- [jit.peek~](jit.peek~.md) — Read matrix data as an audio signal
+- [jit.phys.6dof](jit.phys.6dof.md) — A six degrees of freedom constraint in a physics world
+- [jit.phys.barslide](jit.phys.barslide.md) — A bar constraint in a physics world
+- [jit.phys.body](jit.phys.body.md) — A rigid body and collision shape
+- [jit.phys.conetwist](jit.phys.conetwist.md) — A conetwist constraint in a physics world
+- [jit.phys.ghost](jit.phys.ghost.md) — A collision sensor and forcefield
+- [jit.phys.hinge](jit.phys.hinge.md) — A hinge constraint in a physics world
+- [jit.phys.multiple](jit.phys.multiple.md) — Uses matrices to simulate multiple rigid bodies
+- [jit.phys.picker](jit.phys.picker.md) — Constraint picking in a physics world
+- [jit.phys.point2point](jit.phys.point2point.md) — A point to point constraint in a physics world
+- [jit.phys.world](jit.phys.world.md) — Collision detection and rigid body dynamics
+- [jit.pix.codebox](jit.pix.codebox.md) — Generate Jitter MOP pixel processing objects
+- [jit.pix](jit.pix.md) — Generates Jitter mop pixel processing objects from a patcher.
+- [jit.planeop](jit.planeop.md) — Operator across planes
+- [jit.playlist](jit.playlist.md) — Play video files
+- [jit.plot](jit.plot.md) — (x,y) plotting of a two-plane matrix
+- [jit.plume](jit.plume.md) — Displace points based on luminance
+- [jit.plur](jit.plur.md) — Peace Love Unity Rave
+- [jit.poke~](jit.poke~.md) — Write an audio signal into a matrix
+- [jit.print](jit.print.md) — Print a matrix in the Max Console
+- [jit.proxy](jit.proxy.md) — Proxy a Jitter object.
+- [jit.pwindow](jit.pwindow.md) — Display Jitter data and images
+- [jit.pworld](jit.pworld.md) — Display a Jitter GL context
+- [jit.qball](jit.qball.md) — Convert messages at scheduler time to low priority
+- [jit.qfaker](jit.qfaker.md) — Fake queue status
+- [jit.qt.grab](jit.qt.grab.md) — Digitize video from an external source
+- [jit.qt.movie](jit.qt.movie.md) — Play or edit a movie
+- [jit.qt.record](jit.qt.record.md) — Record a movie
+- [jit.qt.videoout](jit.qt.videoout.md) — Output video to QuickTime video output component
+- [jit.quat](jit.quat.md) — Quaternion multiplication
+- [jit.quat2axis](jit.quat2axis.md) — Quaternion to angle-axis conversion
+- [jit.quat2euler](jit.quat2euler.md) — Quaternion to Euler conversion
+- [jit.record](jit.record.md) — Record a movie
+- [jit.release~](jit.release~.md) — Transforms matrix data into signals
+- [jit.repos](jit.repos.md) — Reposition spatially
+- [jit.resamp](jit.resamp.md) — Resample spatially
+- [jit.reverse](jit.reverse.md) — Reverse output with respect to input
+- [jit.rgb2hsl](jit.rgb2hsl.md) — Convert RGB to HSL
+- [jit.rgb2luma](jit.rgb2luma.md) — Converts RGB to monochrome (luminance)
+- [jit.robcross](jit.robcross.md) — Robert's Cross edge detection
+- [jit.rota](jit.rota.md) — Scale/rotate in 2D
+- [jit.roy](jit.roy.md) — Convert image to halftone image
+- [jit.rubix](jit.rubix.md) — Reorder grid of rectangles
+- [jit.scalebias](jit.scalebias.md) — Multiply and add
+- [jit.scanoffset](jit.scanoffset.md) — Uses a 1-dimensional matrix to offset scanlines
+- [jit.scanslide](jit.scanslide.md) — Cellwise spatial envelope follower
+- [jit.scanwrap](jit.scanwrap.md) — Resample by scanline wrapping
+- [jit.scissors](jit.scissors.md) — Cut up a matrix into evenly spaced sub matrices
+- [jit.scope](jit.scope.md) — Visual matrix analysis tools
+- [jit.shade](jit.shade.md) — Map-based crossfader
+- [jit.slide](jit.slide.md) — Cellwise temporal envelope follower
+- [jit.sobel](jit.sobel.md) — Sobel and Prewitt gradient edge detector
+- [jit.spill](jit.spill.md) — Unroll a matrix into a list
+- [jit.split](jit.split.md) — Split a matrix into two matrices
+- [jit.sprinkle](jit.sprinkle.md) — Introduce spatial noise
+- [jit.str.fromsymbol](jit.str.fromsymbol.md) — Convert Max symbol to Jitter string matrix
+- [jit.str.op](jit.str.op.md) — Apply common string operations
+- [jit.str.regexp](jit.str.regexp.md) — Use PERL-compatible regular expressions on Jitter matrices
+- [jit.str.tosymbol](jit.str.tosymbol.md) — Convert Jitter string matrix to Max symbol
+- [jit.streak](jit.streak.md) — Probability lines
+- [jit.submatrix](jit.submatrix.md) — Reference a sub-region of a matrix
+- [jit.textfile](jit.textfile.md) — Read and write a matrix as an ASCII text file
+- [jit.thin](jit.thin.md) — Remove redundant dimensions of size 1
+- [jit.tiffany](jit.tiffany.md) — Arbitrary rectangular resampling
+- [jit.traffic](jit.traffic.md) — Multiply the planar vector by a matrix
+- [jit.transpose](jit.transpose.md) — Calculate the transpose of a matrix
+- [jit.turtle](jit.turtle.md) — 2-d turtle graphics interpreter
+- [jit.uldl](jit.uldl.md) — Internet upload/download
+- [jit.unpack](jit.unpack.md) — Make multiple single plane matrices out of a multiplane matrix
+- [jit.uyvy2argb](jit.uyvy2argb.md) — Converts UYVY to ARGB
+- [jit.uyvy2ayuv](jit.uyvy2ayuv.md) — Converts UYVY to AYUV
+- [jit.uyvy2luma](jit.uyvy2luma.md) — Converts UYVY to monochrome (luminance)
+- [jit.vcr](jit.vcr.md) — Record a movie with MSP audio
+- [jit.wake](jit.wake.md) — Feedback with convolution stage
+- [jit.window](jit.window.md) — Display data in a window
+- [jit.world](jit.world.md) — The Jitter world context
+- [jit.xfade](jit.xfade.md) — Crossfade between 2 matrices
+- [mc.jit.peek~](mc.jit.peek~.md) — Read matrix data as an audio signal (multichannel)

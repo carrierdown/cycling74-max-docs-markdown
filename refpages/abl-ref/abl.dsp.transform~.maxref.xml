@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.dsp.transform~" module="" category="">
+    <digest>
+        Signal transformer
+    </digest>
+    <description>
+        A collection of common signal modifiers.
+    </description>
+
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            modulation
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                input
+            </digest>
+            <description>
+                Signal to transform
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                macro
+            </digest>
+            <description>
+                Macro control
+            </description>
+        </inlet>
+    </inletlist>
+
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                transformed
+            </digest>
+            <description>
+                Transformed signal
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="macro" type="number" optional="1">
+            <digest>
+                Macro
+            </digest>
+            <description>
+                Macro control. Function depends on <at>type</at>. Range: [0.0, 1.0]
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                In the second inlet, sets the macro value.
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets transformation phase
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                Inlet 1: Signal to transform
+                <br/>
+                Inlet 2: Macro value
+            </description>
+        </method>
+    </methodlist>
+
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="macro" get="1" set="1" type="float" size="1">
+            <digest>
+                Macro
+            </digest>
+            <description>
+                Macro control. Function depends on <at>type</at>. Range: [0.0, 1.0]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Macro"/>
+            </attributelist>
+        </attribute>
+        <attribute name="type" get="1" set="1" type="int" size="1">
+            <digest>
+                Transformer type
+            </digest>
+            <description>
+                Sets the type of signal transformation.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="16">
+                    <enumlist>
+                        <enum name="Offset">
+                            <digest>
+                                Offset
+                            </digest>
+                            <description>
+                                Offsets the input
+                            </description>
+                        </enum>
+                        <enum name="Attenuverter">
+                            <digest>
+                                Attenuverter
+                            </digest>
+                            <description>
+                                Scales the input
+                            </description>
+                        </enum>
+                        <enum name="Gate">
+                            <digest>
+                                Gate
+                            </digest>
+                            <description>
+                                Passes the input through for a certain amount of time
+                            </description>
+                        </enum>
+                        <enum name="Skew unipolar">
+                            <digest>
+                                Skew unipolar
+                            </digest>
+                            <description>
+                                Skews values towards -1 or 1
+                            </description>
+                        </enum>
+                        <enum name="Skew bipolar">
+                            <digest>
+                                Skew bipolar
+                            </digest>
+                            <description>
+                                Skews values towards 0 or -1 and 1.
+                            </description>
+                        </enum>
+                        <enum name="Unipolarizer">
+                            <digest>
+                                Unipolarizer
+                            </digest>
+                            <description>
+                                Restricts output to be unipolar. This transformer interpolates between three behaviors:
+                                scaling from [-1, 1] to [0, 1], half-wave rectifying, and fully rectifying.
+                            </description>
+                        </enum>
+                        <enum name="Quantizer">
+                            <digest>
+                                Quantizer
+                            </digest>
+                            <description>
+                                Quantizes steps to have equal height.
+                            </description>
+                        </enum>
+                        <enum name="Sample and hold">
+                            <digest>
+                                Sample and hold
+                            </digest>
+                            <description>
+                                Captures and holds a value for a certain length of time
+                            </description>
+                        </enum>
+                        <enum name="Clipper">
+                            <digest>
+                                Clipper
+                            </digest>
+                            <description>
+                                Hard clips a signal in various ways. The transformer switches between three behaviors
+                                depending on the <at>macro</at> value:
+                                <br/>
+                                Less than 0.5: everything below threshold is zero, and the remainder is scaled
+                                <br/>
+                                Equal to 0.5: no clipping
+                                <br/>
+                                Greater than 0.5: boosts and clamps everything above abs(x) = 1
+                            </description>
+                        </enum>
+                        <enum name="Fade in">
+                            <digest>
+                                Fade in
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Fade out">
+                            <digest>
+                                Fade out
+                            </digest>
+                            <description>
+                                Fades the signal out over the length of the ramp. To restart the ramp, use the reset
+                                message.
+                            </description>
+                        </enum>
+                        <enum name="Slew down">
+                            <digest>
+                                Slew down
+                            </digest>
+                            <description>
+                                Limits the speed at which values decrease
+                            </description>
+                        </enum>
+                        <enum name="Slew up">
+                            <digest>
+                                Slew up
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase
+                            </description>
+                        </enum>
+                        <enum name="Slew up and down">
+                            <digest>
+                                Slew up and down
+                            </digest>
+                            <description>
+                                Limits the speed at which values increase or decrease
+                            </description>
+                        </enum>
+                        <enum name="Triggered envelope">
+                            <digest>
+                                Triggered envelope
+                            </digest>
+                            <description>
+                                Turns the input signal into an exponentially decaying envelope. The decay time is
+                                controlled by the associated FX macro value. The envelope is triggered when a zero
+                                crossing is detected in the input signal.
+                            </description>
+                        </enum>
+                        <enum name="Comparator">
+                            <digest>
+                                Comparator
+                            </digest>
+                            <description>
+                                Outputs -1 or 1 depending on whether the input threshold has been reached. The
+                                associated FX macro value sets the threshold.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Transformer type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <seealsolist>
+        <seealso name="abl.dsp.alternate~"/>
+        <seealso name="abl.dsp.euclid~"/>
+        <seealso name="abl.dsp.modulator~"/>
+        <seealso name="abl.dsp.pulsate~"/>
+        <seealso name="abl.dsp.ramp~"/>
+        <seealso name="abl.dsp.wander~"/>
+    </seealsolist>
+</c74object>

@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.dsp.meldosc~" module="" category="">
+    <digest>
+        Meta-oscillator
+    </digest>
+    <description>
+        The <o>abl.dsp.meldosc~</o> object wraps oscillators used in Live's Meld synthesizer.
+    </description>
+
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            oscillator
+        </metadata>
+    </metadatalist>
+
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                frequency
+            </digest>
+            <description>
+                Oscillator frequency in Hz.
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                macro1
+            </digest>
+            <description>
+                Macro 1
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                macro2
+            </digest>
+            <description>
+                Macro 2
+            </description>
+        </inlet>
+    </inletlist>
+
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Signal out
+            </digest>
+            <description>
+                Oscillator signal
+            </description>
+        </outlet>
+    </outletlist>
+
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg id="0" name="frequency" type="number" optional="1">
+            <digest>
+                Frequency
+            </digest>
+            <description>
+                Sets the oscillator frequency. Range: [0.0, 22050.0]
+            </description>
+        </objarg>
+
+        <objarg id="1" name="macro1" type="number" optional="1">
+            <digest>
+                Macro 1
+            </digest>
+            <description>
+                Sets the value of Macro 1. Range: [0.0, 1.0]
+            </description>
+        </objarg>
+
+        <objarg id="2" name="macro2" type="number" optional="1">
+            <digest>
+                Macro 2
+            </digest>
+            <description>
+                Sets the value of Macro 2. Range: [0.0, 1.0]
+            </description>
+        </objarg>
+    </objarglist>
+
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                First inlet: sets frequency.
+                <br/>
+                Second inlet: sets macro 1.
+                <br/>
+                Third inlet: sets macro 2.
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets the oscillator.
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet.
+            </digest>
+            <description>
+                First inlet: sets frequency.
+                <br/>
+                Second inlet: sets macro 1.
+                <br/>
+                Third inlet: sets macro 2.
+            </description>
+        </method>
+    </methodlist>
+
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="frequency" get="1" set="1" type="float" size="1">
+            <digest>
+                Oscillator frequency
+            </digest>
+            <description>
+                Sets the oscillator frequency in Hz. Range: [0.0, 20500.0]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="macro1" get="1" set="1" type="float" size="1">
+            <digest>
+                Macro 1
+            </digest>
+            <description>
+                Sets Macro 1. Function depends on <at>type</at>. Range: [0.0, 1.0]
+                <br/>
+                Basic shapes: shape.
+                <br/>
+                Bitgrunge: frequency.
+                <br/>
+                Bubble: density.
+                <br/>
+                Chip: tone.
+                <br/>
+                Crackle: density.
+                <br/>
+                Dual basic shapes: shape.
+                <br/>
+                Extratone: pitch.
+                <br/>
+                Filtered noise: frequency.
+                <br/>
+                FM bass (squelch): FM amount.
+                <br/>
+                Fold FM: FM amount.
+                <br/>
+                Harmonic FM: FM amount.
+                <br/>
+                Noiseloop: rate.
+                <br/>
+                Noisy shapes: shape.
+                <br/>
+                Rain: tone.
+                <br/>
+                Shepard's Pi: rate.
+                <br/>
+                Simple FM: FM amount.
+                <br/>
+                Square 5th: 5th amount.
+                <br/>
+                Square sync: freq 1.
+                <br/>
+                Subosc: tone.
+                <br/>
+                Swarm oscillators: motion.
+                <br/>
+                Tarp: decay.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Macro 1"/>
+            </attributelist>
+        </attribute>
+        <attribute name="macro2" get="1" set="1" type="float" size="1">
+            <digest>
+                Macro 2
+            </digest>
+            <description>
+                Sets Macro 2. Function depends on <at>type</at>. Range: [0.0, 1.0]
+                <br/>
+                Basic shapes: tone.
+                <br/>
+                Bitgrunge: mult.
+                <br/>
+                Bubble: spread.
+                <br/>
+                Chip: rate.
+                <br/>
+                Crackle: intensity.
+                <br/>
+                Dual basic shapes: detune.
+                <br/>
+                Extratone: env amount.
+                <br/>
+                Filtered noise: narrowness.
+                <br/>
+                FM bass (squelch): feedback.
+                <br/>
+                Fold FM: shape.
+                <br/>
+                Harmonic FM: FM ratio.
+                <br/>
+                Noiseloop: fade.
+                <br/>
+                Noisy shapes: rough.
+                <br/>
+                Rain: rate.
+                <br/>
+                Shepard's Pi: width.
+                <br/>
+                Simple FM: FM ratio.
+                <br/>
+                Square 5th: pulse width.
+                <br/>
+                Square sync: freq 2.
+                <br/>
+                Sub: aux.
+                <br/>
+                Swarm oscillators: spacing.
+                <br/>
+                Tarp: tone.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Macro 2"/>
+            </attributelist>
+        </attribute>
+        <attribute name="type" get="1" set="1" type="int" size="1">
+            <digest>
+                Oscillator type
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="24">
+                    <enumlist>
+                        <enum name="Basic Shapes">
+                            <digest>
+                                Basic Shapes
+                            </digest>
+                            <description>
+                                Morphs through classic synth waveforms,
+                                adds overtones or changes the pulse width.
+                            </description>
+                        </enum>
+                        <enum name="Bitgrunge">
+                            <digest>
+                                Bitgrunge
+                            </digest>
+                            <description>
+                                A pseudo-random lo-fi square wave
+                                oscillator reminiscent of loading an old
+                                computer game from a tape.
+                            </description>
+                        </enum>
+                        <enum name="Bubble">
+                            <digest>
+                                Bubble
+                            </digest>
+                            <description>
+                                A synthesized bubble generator.
+                            </description>
+                        </enum>
+                        <enum name="Chip">
+                            <digest>
+                                Chip
+                            </digest>
+                            <description>
+                                A chiptune oscillator which provides pitch,
+                                pulse width and interval.
+                            </description>
+                        </enum>
+                        <enum name="Crackle">
+                            <digest>
+                                Crackle
+                            </digest>
+                            <description>
+                                A synthesized crackle generator.
+                            </description>
+                        </enum>
+                        <enum name="Dual Basic Shapes">
+                            <digest>
+                                Dual Basic Shapes
+                            </digest>
+                            <description>
+                                Morphs through classic synth waveforms,
+                                adds overtones or changes the pulse width.
+                            </description>
+                        </enum>
+                        <enum name="Extratone">
+                            <digest>
+                                Extratone
+                            </digest>
+                            <description>
+                                An oscillator that retriggers a kick drum
+                                oscillator at fast rates to produce
+                                granular-esque tonal sounds.
+                            </description>
+                        </enum>
+                        <enum name="Filtered Noise">
+                            <digest>
+                                Filtered Noise
+                            </digest>
+                            <description>
+                                A noise generator with a resonant band-pass
+                                filter.
+                            </description>
+                        </enum>
+                        <enum name="Fold Fm">
+                            <digest>
+                                Fold FM
+                            </digest>
+                            <description>
+                                A harmonic FM oscillator with modulation
+                                amounts and wave folding.
+                            </description>
+                        </enum>
+                        <enum name="Harmonic Fm">
+                            <digest>
+                                Harmonic FM
+                            </digest>
+                            <description>
+                                A harmonic FM oscillator with modulation
+                                ratio and amount.
+                            </description>
+                        </enum>
+                        <enum name="Noise Loop">
+                            <digest>
+                                Noise Loop
+                            </digest>
+                            <description>
+                                An oscillator that loops a noise buffer at fast
+                                rates to produce granular-esque tonal
+                                sounds.
+                            </description>
+                        </enum>
+                        <enum name="Noisy Shapes">
+                            <digest>
+                                Noisy Shapes
+                            </digest>
+                            <description>
+                                Morphs through classic synth waveforms
+                                and defines the amount of noise injection.
+                            </description>
+                        </enum>
+                        <enum name="Rain">
+                            <digest>
+                                Rain
+                            </digest>
+                            <description>
+                                A rain generator with synthesized drops and
+                                wind.
+                            </description>
+                        </enum>
+                        <enum name="Shepard's Pi">
+                            <digest>
+                                Shepard's Pi
+                            </digest>
+                            <description>
+                                A Shepard tone oscillator with depth and
+                                direction.
+                            </description>
+                        </enum>
+                        <enum name="Simple Fm">
+                            <digest>
+                                Simple FM
+                            </digest>
+                            <description>
+                                A simple FM oscillator with modulation index
+                                and amount.
+                            </description>
+                        </enum>
+                        <enum name="Square 5th">
+                            <digest>
+                                Square 5th
+                            </digest>
+                            <description>
+                                Morphs a square to a square pitched a fifth
+                                above with pulse width adjustment.
+                            </description>
+                        </enum>
+                        <enum name="Square Sync">
+                            <digest>
+                                Square Sync
+                            </digest>
+                            <description>
+                                Two synced square waves where the
+                                frequency of each can be defined.
+                            </description>
+                        </enum>
+                        <enum name="Squelch">
+                            <digest>
+                                FM Bass
+                            </digest>
+                            <description>
+                                A FM oscillator with modulation index
+                                amount and operator feedback.
+                            </description>
+                        </enum>
+                        <enum name="Sub">
+                            <digest>
+                                Sub
+                            </digest>
+                            <description>
+                                A sub oscillator with waveform morphing and
+                                an additional sub (aux).
+                            </description>
+                        </enum>
+                        <enum name="Swarm Saw">
+                            <digest>
+                                Swarm Saw
+                            </digest>
+                            <description>
+                                A swarm of saw waves with modulation and
+                                frequency spacing.
+                            </description>
+                        </enum>
+                        <enum name="Swarm Sine">
+                            <digest>
+                                Swarm Sine
+                            </digest>
+                            <description>
+                                A swarm of sine waves with modulation and
+                                frequency spacing.
+                            </description>
+                        </enum>
+                        <enum name="Swarm Square">
+                            <digest>
+                                Swarm Square
+                            </digest>
+                            <description>
+                                A swarm of square waves with modulation and
+                                frequency spacing.
+                            </description>
+                        </enum>
+                        <enum name="Swarm Triangle">
+                            <digest>
+                                Swarm Triangle
+                            </digest>
+                            <description>
+                                A swarm of triangle waves with modulation and
+                                frequency spacing.
+                            </description>
+                        </enum>
+                        <enum name="Tarp">
+                            <digest>
+                                Tarp
+                            </digest>
+                            <description>
+                                An impulse/drum oscillator with decay and
+                                tone controls.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Oscillator type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="abl.dsp.basicshapes~"/>
+        <seealso name="abl.dsp.bitgrunge~"/>
+        <seealso name="abl.dsp.bubble~"/>
+        <seealso name="abl.dsp.chip~"/>
+        <seealso name="abl.dsp.crackle~"/>
+        <seealso name="abl.dsp.dualbasicshapes~"/>
+        <seealso name="abl.dsp.filterednoise~"/>
+        <seealso name="abl.dsp.fmbass~"/>
+        <seealso name="abl.dsp.foldfm~"/>
+        <seealso name="abl.dsp.harmonicfm~"/>
+        <seealso name="abl.dsp.noiseloop~"/>
+        <seealso name="abl.dsp.noisyshapes~"/>
+        <seealso name="abl.dsp.rain~"/>
+        <seealso name="abl.dsp.shepard~"/>
+        <seealso name="abl.dsp.simplefm~"/>
+        <seealso name="abl.dsp.squarefifth~"/>
+        <seealso name="abl.dsp.squaresync~"/>
+        <seealso name="abl.dsp.subosc~"/>
+        <seealso name="abl.dsp.swarm~"/>
+        <seealso name="abl.dsp.tarp~"/>
+    </seealsolist>
+</c74object>
