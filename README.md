@@ -1,9 +1,4 @@
-# Max
-
-Cycling '74 Max/MSP patches
-
-
-## Max/MSP documentation reference
+## Max/MSP 9.1 documentation reference
 
 A machine-readable Markdown conversion of the official Max/MSP docs lives in
 **`markdown/`** — handy for both people and LLMs.
