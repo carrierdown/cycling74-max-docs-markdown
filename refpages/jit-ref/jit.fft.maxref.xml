@@ -8,7 +8,7 @@
 		Perform a matrix-based FFT
 	</digest>
 	<description>
-		Performs both the Fast Fourier Transform and Inverse Fast Fourier Transform on an input matrix. It requires that the input has two planes that represent complex numbers--plane 0 is the real component, and plane 1 is the imaginary component.
+		Performs both the Fast Fourier Transform and Inverse Fast Fourier Transform on an input matrix. It requires that the input has two planes that represent complex numbers--plane 0 is the real component, and plane 1 is the imaginary component. Matrices of any size are supported; dimensions are not required to be powers of two. (Earlier versions of Max silently truncated each dimension down to the nearest power of two and left the remaining rows and columns untransformed.)
 	</description>
 	<!--METADATA-->
 	<metadatalist>

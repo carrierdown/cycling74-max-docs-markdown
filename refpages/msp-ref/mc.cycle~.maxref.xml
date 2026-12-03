@@ -163,6 +163,18 @@
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="External buffer~" />
 			</attributelist>
 		</attribute>
+		<attribute name="buffer_autoupdate" get="1" set="1" type="int" size="1">
+			<digest>
+				Buffer auto-update flag
+			</digest>
+			<description>
+				If an external <m>buffer~</m> is in use (see <at>buffer</at>, the <o>cycle~</o> object will automatically update its internal waveform in response to changes to the contents of that <m>buffer~</m>, as if the <at>buffer</at> name were reset.
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Auto-update external buffer~" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
 		<attribute name="buffer_offset" get="1" set="1" type="atom_long" size="1">
 			<digest>
 				First sample of a buffer (if an external buffer is providing the waveform)

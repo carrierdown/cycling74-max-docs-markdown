@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<!--Data marked TEXT_HERE, INLET_TYPE, OUTLET_TYPE, ARG_NAME and ARG_TYPE need to be filled in-->
+<c74object name="abl.device.stereocompressor~" module="" category="">
+    <digest>
+        Stereo Compressor
+    </digest>
+    <description>
+        A stereo compressor with three compression modes.
+    </description>
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            utility
+        </metadata>
+        <metadata name="tag">
+            dynamics
+        </metadata>
+    </metadatalist>
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                attack
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                release
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="4" type="signal">
+            <digest>
+                threshold
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="5" type="signal">
+            <digest>
+                gain
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+    </inletlist>
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+        <outlet id="2" type="signal">
+            <digest>
+                Envelope in dB
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </outlet>
+    </outletlist>
+    <!--ARGUMENTS-->
+    <objarglist>
+        <objarg name="attack" optional="1" type="number">
+            <digest>Attack time</digest>
+            <description>Attack time</description>
+        </objarg>
+
+        <objarg name="release" optional="1" type="number">
+            <digest>Release time</digest>
+            <description>Release time</description>
+        </objarg>
+
+        <objarg name="threshold" optional="1" type="number">
+            <digest>Threshold</digest>
+            <description>Threshold</description>
+        </objarg>
+
+        <objarg name="gain" optional="1" type="number">
+            <digest>Make-up gain</digest>
+            <description>Make-up gain</description>
+        </objarg>
+    </objarglist>
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="float">
+            <arglist>
+                <arg name="ARG_NAME_0" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+                <arg name="ARG_NAME_0" type="list" optional="0"/>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Reset
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </method>
+    </methodlist>
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="attack" get="1" set="1" type="float" size="1">
+            <digest>
+                Attack Time
+            </digest>
+            <description>
+                Sets how long it takes (in milliseconds) to reach maximum compression once the input signal exceeds the
+                threshold. [0.01, 1000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Attack Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="autorelease" get="1" set="1" type="int" size="1">
+            <digest>
+                Auto Release
+            </digest>
+            <description>
+                Enables automatically adjusting the release time based on the incoming audio.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Auto Release"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="compression" get="1" set="1" type="float" size="1">
+            <digest>
+                Compression Ratio
+            </digest>
+            <description>
+                Sets the ratio of compression between the input and output level when the mode is Peak or RMS. For
+                example, a ratio of 3 means that for every 3 dB of input above the threshold level, the output level
+                will only increase by 1 dB. A ratio of 1 to 1 results in no compression. [1., 3.4e38]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Compression Ratio"/>
+            </attributelist>
+        </attribute>
+        <attribute name="envfollowermode" get="1" set="1" type="int" size="1">
+            <digest>
+                Envelope Follower Mode
+            </digest>
+            <description>
+                Sets the shape of compression release. In Logarithmic mode, sharply compressed peaks will have a faster
+                release time than less compressed material. This can result in smoother and less noticeable compression
+                than in Linear mode.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Linear">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Logarithmic">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Follower Mode"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="expansion" get="1" set="1" type="float" size="1">
+            <digest>
+                Expansion Ratio
+            </digest>
+            <description>
+                Sets the ratio of expansion between the input and output level when the mode is Expand. For example, a
+                ratio of 1 to 2 means that for every 1 dB of input above the threshold level, the output level will
+                increase by 2 dB. A ratio of 1 to 1 results in no expansion. [1., 2.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Expansion Ratio"/>
+            </attributelist>
+        </attribute>
+        <attribute name="gain" get="1" set="1" type="float" size="1">
+            <digest>
+                Output Gain
+            </digest>
+            <description>
+                Sets the amount of gain applied to the signal after compression in dB. [-36, 36.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="knee" get="1" set="1" type="float" size="1">
+            <digest>
+                Knee
+            </digest>
+            <description>
+                Adjusts how quickly the compressor responds as the input level approaches the threshold. At 0 dB, no
+                compression is applied to signals until they exceed the threshold. This is known as hard knee behavior.
+                Higher values cause compression to begin more gradually as the threshold is approached. [0., 18.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Knee"/>
+            </attributelist>
+        </attribute>
+        <attribute name="makeup" get="1" set="1" type="int" size="1">
+            <digest>
+                Makeup Gain
+            </digest>
+            <description>
+                Enables automatically compensating the output level as the threshold and ratio values change. Note that
+                this makeup occurs before the Output Gain control.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Makeup Gain"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/wet
+            </digest>
+            <description>Sets the dry/wet mix of the output signal. [0., 1.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="model" get="1" set="1" type="int" size="1">
+            <digest>
+                Compressor Model
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="Peak">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="RMS">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Expand">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Compressor Model"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="release" get="1" set="1" type="float" size="1">
+            <digest>
+                Release Time
+            </digest>
+            <description>
+                Sets how long in milliseconds it takes for compression to stop after the signal drops below the
+                threshold. Note that this is disabled when Auto Release is on. [1., 3000.]</description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Release Time"/>
+            </attributelist>
+        </attribute>
+        <attribute name="threshold" get="1" set="1" type="float" size="1">
+            <digest>
+                Threshold
+            </digest>
+            <description>
+                Sets the input level (in dB) at which compression will begin. [-70.6, 6.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Threshold"/>
+            </attributelist>
+        </attribute>
+        <attribute name="ins" get="1" set="1" type="symbol">
+            <digest>Control Inlets</digest>
+            <description>Declares additional inlets that can be used to control float-type attributes at either event or
+                signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only
+                be set when the object is instantiated.
+            </description>
+        </attribute>
+    </attributelist>
+    <!--EXAMPLE-->
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="abl.device.compressor~"/>
+    </seealsolist>
+</c74object>

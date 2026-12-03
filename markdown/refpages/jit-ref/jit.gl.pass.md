@@ -36,6 +36,10 @@ Drag and drop a.jxp file
 
 Open the JXP file
 
+### `open`
+
+Open the JXP file
+
 ### `param`
 
 Sets the given shader parameter with the given atom values as defined in a JXS (Jitter shader)

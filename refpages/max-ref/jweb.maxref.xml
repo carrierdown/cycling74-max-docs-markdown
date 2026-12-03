@@ -43,6 +43,48 @@
 	</objarglist>
 	<!--MESSAGES-->
 	<methodlist>
+		<method name="bang">
+			<arglist />
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
+		<method name="int">
+			<arglist>
+				<arg name="ARG_NAME_0" type="int" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
+		<method name="float">
+			<arglist>
+				<arg name="ARG_NAME_0" type="float" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
+		<method name="list">
+			<arglist>
+				<arg name="ARG_NAME_0" type="list" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 		<method name="anything">
 			<arglist />
 			<digest>
@@ -90,6 +132,17 @@
 			</digest>
 			<description>
 				If the <at>history</at> attribute has been set to a named dictionary, <m>gotohistory</m> followed by an index will navigate to the page with that index in the dictionary. The most recently visited page is stored at index 0.
+			</description>
+		</method>
+		<method name="jit_matrix">
+			<arglist>
+				<arg name="ARG_NAME_0" type="list" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
 			</description>
 		</method>
 		<method name="(mouse)">

@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+
+<?xml-stylesheet href="./_c74_ref.xsl" type="text/xsl"?>
+
+<c74object name="abl.device.reverb2~" module="" category="Effects">
+    <digest>
+        Feedback Delay Network Reverb
+    </digest>
+    <description>
+        A reverb audio effect with early reflections, a diffusion network, input filtering, and freeze capabilities. The
+        reverb's input signal passes through high- and low-cut filters before being processed through early reflections
+        and a diffusion network that creates the reverberant tail.
+    </description>
+    <!--METADATA-->
+    <metadatalist>
+        <metadata name="author">
+            Cycling '74
+        </metadata>
+        <metadata name="tag">
+            effect
+        </metadata>
+    </metadatalist>
+    <!--INLETS-->
+    <inletlist>
+        <inlet id="0" type="signal">
+            <digest>
+                Left Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="1" type="signal">
+            <digest>
+                Right Input Channel
+            </digest>
+            <description>
+                TEXT_HERE
+            </description>
+        </inlet>
+        <inlet id="2" type="signal">
+            <digest>
+                decaytime
+            </digest>
+            <description>
+            </description>
+        </inlet>
+        <inlet id="3" type="signal">
+            <digest>
+                size
+            </digest>
+            <description>
+            </description>
+        </inlet>
+    </inletlist>
+    <!--OUTLETS-->
+    <outletlist>
+        <outlet id="0" type="signal">
+            <digest>
+                Left Output Channel
+            </digest>
+            <description>
+            </description>
+        </outlet>
+        <outlet id="1" type="signal">
+            <digest>
+                Right Output Channel
+            </digest>
+            <description>
+            </description>
+        </outlet>
+    </outletlist>
+    <!--ARGUMENTS-->
+    <objarglist>
+    </objarglist>
+    <!--MESSAGES-->
+    <methodlist>
+        <method name="int">
+            <arglist>
+                <arg name="value" type="int" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+            </description>
+        </method>
+        <method name="float">
+            <arglist>
+                <arg name="value" type="float" optional="0"/>
+            </arglist>
+            <digest>
+                Function depends on inlet
+            </digest>
+            <description>
+            </description>
+        </method>
+        <method name="reset">
+            <arglist>
+            </arglist>
+            <digest>
+                Reset
+            </digest>
+            <description>
+                Resets the reverb to its default state.
+            </description>
+        </method>
+        <method name="signal">
+            <arglist/>
+            <digest>
+                Audio input
+            </digest>
+            <description>
+                Audio signals connected to the inlets are processed by the reverb.
+            </description>
+        </method>
+    </methodlist>
+    <!--ATTRIBUTES-->
+    <attributelist>
+        <attribute name="bandpassfreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Input Filter Freq
+            </digest>
+            <description>
+                Controls the center frequency of the input filter. [50., 18000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Filter Freq"/>
+            </attributelist>
+        </attribute>
+        <attribute name="bandwidth" get="1" set="1" type="float" size="1">
+            <digest>
+                Input Filter Width
+            </digest>
+            <description>
+                Controls the width of the input filter band. [0.5, 9.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Filter Width"/>
+            </attributelist>
+        </attribute>
+        <attribute name="chorus" get="1" set="1" type="int" size="1">
+            <digest>
+                Chorus
+            </digest>
+            <description>
+                Toggles the chorus effect of the Diffusion Network on and off.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Chorus"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="chorusamount" get="1" set="1" type="float" size="1">
+            <digest>
+                Chorus Amount
+            </digest>
+            <description>
+                Adjusts the amplitude of the chorus modulation in the diffusion network. [0.01, 4.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Chorus Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="chorusrate" get="1" set="1" type="float" size="1">
+            <digest>
+                Chorus Rate
+            </digest>
+            <description>
+                Adjusts the frequency of the chorus modulation in the diffusion network. [0.01, 8.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Chorus Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="cut" get="1" set="1" type="int" size="1">
+            <digest>
+                Cut
+            </digest>
+            <description>
+                Modifies <at>freeze</at> by preventing the input signal from adding to the frozen reverberation. When
+                off, the input signal will contribute to the diffused amplitude.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Cut"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="decaytime" get="1" set="1" type="float" size="1">
+            <digest>
+                Decay Time (s)
+            </digest>
+            <description>
+                Adjusts the time required for the diffusion network's tail to drop to 1/1000th (-60 dB) of its initial
+                amplitude. [0.2, 60.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay Time (s)"/>
+            </attributelist>
+        </attribute>
+        <attribute name="density" get="1" set="1" type="int" size="1">
+            <digest>
+                Density
+            </digest>
+            <description>
+                Controls the density of the reverb's output by changing the amount of parallel processing chains. Higher
+                settings require more CPU resources.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="4">
+                    <enumlist>
+                        <enum name="Sparse">
+                            <digest>
+                                Sparse density
+                            </digest>
+                            <description>
+                                Lowest density setting with minimal parallel processing chains. Uses the least CPU
+                                resources.
+                            </description>
+                        </enum>
+                        <enum name="Low">
+                            <digest>
+                                Low density
+                            </digest>
+                            <description>
+                                Low density setting with few parallel processing chains.
+                            </description>
+                        </enum>
+                        <enum name="Mid">
+                            <digest>
+                                Medium density
+                            </digest>
+                            <description>
+                                Medium density setting with moderate parallel processing chains.
+                            </description>
+                        </enum>
+                        <enum name="High">
+                            <digest>
+                                High density
+                            </digest>
+                            <description>
+                                Highest density setting with maximum parallel processing chains. Uses the most CPU
+                                resources.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Density"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="diffuse" get="1" set="1" type="float" size="1">
+            <digest>
+                Diffuse Level
+            </digest>
+            <description>
+                Adjusts the amplitude of the diffusion. [0.03, 1.9953]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Diffuse Level"/>
+            </attributelist>
+        </attribute>
+        <attribute name="diffusion" get="1" set="1" type="float" size="1">
+            <digest>
+                Diffusion
+            </digest>
+            <description>
+                Controls the Diffusion Network's density. Low values produce thinner sounding echoes while higher values
+                produce denser ones. [0.001, 0.96]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Diffusion"/>
+            </attributelist>
+        </attribute>
+        <attribute name="flat" get="1" set="1" type="int" size="1">
+            <digest>
+                Flat
+            </digest>
+            <description>
+                Bypasses the diffusion network filters when <at>freeze</at> is enabled.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Flat"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freeze" get="1" set="1" type="int" size="1">
+            <digest>
+                Freeze
+            </digest>
+            <description>
+                Increases the feedback within the reverb's diffusion network to 100% so that reverberation will sustain
+                endlessly. Freeze can also be used to test the output signal or to generate rich, droney textures.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highcut" get="1" set="1" type="int" size="1">
+            <digest>
+                Input Filter High Cut
+            </digest>
+            <description>
+                Enables or disables the high-cut filter for the input signal. Disabling the filter will save some CPU
+                power.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Filter High Cut"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highshelf" get="1" set="1" type="int" size="1">
+            <digest>
+                High Shelf
+            </digest>
+            <description>
+                Enables or disables the high-frequency filter in the diffusion network. This filter provides
+                frequency-dependent reverberation decay. May be turned off to save CPU consumption. The former name @highpass is also accepted.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Shelf"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highshelffreq" get="1" set="1" type="float" size="1">
+            <digest>
+                High Shelf Frequency
+            </digest>
+            <description>
+                Sets the frequency of the high-frequency filter in the diffusion network. [20., 16000.] The former name @highpassfreq is also accepted.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Shelf Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highshelftype" get="1" set="1" type="int" size="1">
+            <digest>
+                High Shelf Type
+            </digest>
+            <description>
+                Sets the type of filter for the high-frequency filter in the diffusion network. The former name @highpasstype is also accepted.
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="2">
+                    <enumlist>
+                        <enum name="Shelf">
+                            <digest>
+                                Shelving filter
+                            </digest>
+                            <description>
+                            </description>
+                        </enum>
+                        <enum name="Lowpass">
+                            <digest>
+                                Low-pass filter
+                            </digest>
+                            <description>
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Shelf Type"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="highshelfgain" get="1" set="1" type="float" size="1">
+            <digest>
+                High Shelf Gain
+            </digest>
+            <description>
+                Sets the amplitude of the high-frequency filter in the diffusion network. [0.2, 1.] The former name @highpassgain is also accepted.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="High Shelf Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowcut" get="1" set="1" type="int" size="1">
+            <digest>
+                Input Filter Low Cut
+            </digest>
+            <description>
+                Enables or disables the low-cut filter for the input signal. Disabling the filter can save CPU power.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Input Filter Low Cut"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowshelf" get="1" set="1" type="int" size="1">
+            <digest>
+                Low Shelf
+            </digest>
+            <description>
+                Enables or disables the low-frequency shelf filter in the diffusion network. This filter provides
+                frequency-dependent reverberation decay. May be turned off to save CPU consumption.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Shelf"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowshelffreq" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Shelf Frequency
+            </digest>
+            <description>
+                Sets the frequency of the low-frequency shelf filter in the diffusion network. [20., 15000.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Shelf Frequency"/>
+            </attributelist>
+        </attribute>
+        <attribute name="lowshelfgain" get="1" set="1" type="float" size="1">
+            <digest>
+                Low Shelf Gain
+            </digest>
+            <description>
+                Sets the gain of the low-frequency shelf filter in the diffusion network. [0.2, 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Low Shelf Gain"/>
+            </attributelist>
+        </attribute>
+        <attribute name="mix" get="1" set="1" type="float" size="1">
+            <digest>
+                Dry/Wet
+            </digest>
+            <description>
+                Adjusts the balance between the input signal (dry) and the processed signal (wet). [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/Wet"/>
+            </attributelist>
+        </attribute>
+        <attribute name="predelay" get="1" set="1" type="float" size="1">
+            <digest>
+                Pre-delay (ms)
+            </digest>
+            <description>
+                Controls the delay time, in milliseconds, before the onset of the first early reflection. One's
+                impression of the size of a room depends partly on this delay. Typical values for natural sounds range
+                from 1ms to 25ms. [0.5, 250.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pre-delay (ms)"/>
+            </attributelist>
+        </attribute>
+        <attribute name="reflections" get="1" set="1" type="float" size="1">
+            <digest>
+                Reflect Level
+            </digest>
+            <description>
+                Adjusts the amplitude of the early reflections. [0.03, 1.9953]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Reflect Level"/>
+            </attributelist>
+        </attribute>
+        <attribute name="scale" get="1" set="1" type="float" size="1">
+            <digest>
+                Scale
+            </digest>
+            <description>
+                Controls the coarseness of the diffusion. Higher values tend to produce a darker sound. [0.05, 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Scale"/>
+            </attributelist>
+        </attribute>
+        <attribute name="shape" get="1" set="1" type="float" size="1">
+            <digest>
+                Early Reflections Shape
+            </digest>
+            <description>
+                Sculpts the prominence of early reflections, as well as their overlap with the diffused sound. With
+                small values the reflections decay more gradually, with large values the reflections decay more rapidly.
+                [0., 1.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Early Reflections Shape"/>
+            </attributelist>
+        </attribute>
+        <attribute name="size" get="1" set="1" type="float" size="1">
+            <digest>
+                Room Size
+            </digest>
+            <description>
+                Controls the size of the virtual room. A high value will lend a shifting, diffused delay effect to the
+                reverb. A very small value will give it a highly colored, metallic feel. [0.222, 500.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Room Size"/>
+            </attributelist>
+        </attribute>
+        <attribute name="smoothing" get="1" set="1" type="int" size="1">
+            <digest>
+                Smoothing
+            </digest>
+            <description>
+                Specifies the behavior of the <at>size</at> attribute when its value is adjusted
+            </description>
+            <attributelist>
+                <attribute name="enumvals" get="1" set="1" type="atom" size="3">
+                    <enumlist>
+                        <enum name="None">
+                            <digest>
+                                No smoothing
+                            </digest>
+                            <description>
+                                The Diffusion Network's delay times are changed immediately, which can cause artifacts
+                                when changing the Size value.
+                            </description>
+                        </enum>
+                        <enum name="Slow">
+                            <digest>
+                                Slow smoothing
+                            </digest>
+                            <description>
+                                New delay times are updated over a longer time period, which results in a smoother sound
+                                when transitioning between values.
+                            </description>
+                        </enum>
+                        <enum name="Fast">
+                            <digest>
+                                Fast smoothing
+                            </digest>
+                            <description>
+                                New delay times are updated over a shorter time period, which results in a smoother
+                                sound when transitioning between values.
+                            </description>
+                        </enum>
+                    </enumlist>
+                </attribute>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Smoothing"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spin" get="1" set="1" type="int" size="1">
+            <digest>
+                ER Spin
+            </digest>
+            <description>
+                Toggles the modulation of the early reflections on and off.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="ER Spin"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spinamount" get="1" set="1" type="float" size="1">
+            <digest>
+                Early Reflections Spin Amount
+            </digest>
+            <description>
+                Adjusts the amplitude of the early reflections modulation. [2., 55.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Early Reflections Spin Amount"/>
+            </attributelist>
+        </attribute>
+        <attribute name="spinrate" get="1" set="1" type="float" size="1">
+            <digest>
+                Early Reflections Spin Rate
+            </digest>
+            <description>
+                Adjusts the frequency of the early reflections modulation. [0.074, 1.3]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Early Reflections Spin Rate"/>
+            </attributelist>
+        </attribute>
+        <attribute name="stereo" get="1" set="1" type="float" size="1">
+            <digest>
+                Stereo Image
+            </digest>
+            <description>
+                Determines the width of the output's stereo image. At 120 degrees, each ear receives a reverberant
+                channel that is independent of the other. At 0, the output signal is mono. [0., 120.]
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Image"/>
+            </attributelist>
+        </attribute>
+    </attributelist>
+    <!--EXAMPLE-->
+    <examplelist>
+        <example caption="" img=""/>
+    </examplelist>
+    <!--SEEALSO-->
+    <seealsolist>
+        <seealso name="abl.device.reverb~"/>
+    </seealsolist>
+</c74object>

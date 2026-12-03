@@ -38,7 +38,7 @@ Sets the number of output channels, which determines the number of signal outlet
 
 Disk buffer size
 
-An additional optional argument can be used to specify the disk buffer size in samples. The default disk buffer size is 120960, and disk buffer sizes must be specified as multiples of 20160. If this argument has a value of 0, the default disk buffer size will be used.
+An additional optional argument can be used to specify the disk buffer size in samples. In general, we recommend using the default buffer size unless you are experiencing dropouts during playback. The default disk buffer size is 483840 for instances with up to 8 channels, and 80640 times the number of channels for instances with more than 8 channels. Disk buffer sizes will be rounded to the nearest multiples of 20160. If this argument has a value of 0, the default disk buffer size will be used.
 
 ### position-outlet-flag `int` *(optional)*
 

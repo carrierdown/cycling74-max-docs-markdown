@@ -176,7 +176,7 @@
                 Fade Out
             </digest>
             <description>
-                Sets the time over which a freeze will fade out. [0.02, 10.]
+                Sets the time over which a freeze will fade out (default = 0.04). [0.02, 10.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Fade Out"/>
@@ -255,7 +255,7 @@
                 Dry/wet
             </digest>
             <description>
-                Sets the dry/wet mix of the output signal.
+                Sets the dry/wet mix of the output signal. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>

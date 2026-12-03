@@ -237,7 +237,7 @@
       <description>
         The parameter's value. </description>
     </attribute>
-    <attribute get="1" name="_parameter_invisible" set="1" size="1" type="int">
+    <attribute name="_parameter_invisible" get="1" set="1" size="1" type="int">
       <digest>
         Parameter Visibility
       </digest>
@@ -247,11 +247,23 @@
         causes the parameter's value to be ignored when storing and recalling
         data. Non-automatable parameters (Blob) are 'Stored Only' by default,
         and can be set to 'Hidden', if desired.
+
+        The 'Visible' and 'Visible (Not Stored)' visibility modes expose parameters to Live, but don't support automation. Practically, this means that they are visible to Push (and other control surfaces), but won't appear in Live's automation view. The 'Visible' mode also causes Live to store the parameter's value in presets and with the set for later restore. 'Visible (Not Stored)' does not store the value (useful for momentary controls). Note that these modes are only available for Float, Int and Enum parameter types.
+
+When using these 'Visible' modes, a new parameter attribute will become available in the object's inspector: 'Undo When Visible'. This is on by default, but when disabled, a Visible parameter becomes invisible to Live's Undo system.
+      </description>
+    </attribute>
+    <attribute name="_parameter_visible_undoable" get="1" set="1" size="1" type="int">
+      <digest>
+        Undo When Visible
+      </digest>
+      <description>
+        When using the 'Visible' modes (see 'Parameter Visibility'), a this attribute is available in the object's inspector. It is on by default, but when disabled, a Visible parameter becomes invisible to Live's Undo system.
       </description>
     </attribute>
     <attribute get="1" name="_parameter_annotation_name" set="1" size="1" type="symbol">
       <digest>
-        Parameter Visibility
+        Parameter Annotation Name
       </digest>
       <description>
         The name displayed as the header of the Info View in Live's user
@@ -261,7 +273,7 @@
     </attribute>
     <attribute get="1" name="annotation_name" set="1" size="1" type="symbol">
       <digest>
-        Parameter Visibility
+        Parameter Annotation Name
       </digest>
       <description>
         The name displayed as the header of the Info View in Live's user

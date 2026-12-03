@@ -62,5 +62,4 @@ The threshold below which matrix values are set to 0. (default = 0.)
 ## See Also
 
 - [jit.brass](jit.brass.md)
-- [jit.qt.effect](jit.qt.effect.md)
 - [jit.robcross](jit.robcross.md)

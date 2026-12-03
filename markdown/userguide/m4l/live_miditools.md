@@ -65,33 +65,33 @@ To summarise, the note [dict](/reference/dict) that is output from [live.miditoo
 
 ```clike
 {
-	"notes" : [ // the brackets denote the start of an array
-		// this here is the first note
-		{
-			"note_id" : 9,
-			"pitch" : 60,
-			"start_time" : 0.0,
-			"duration" : 0.25,
-			"velocity" : 127,
-			"mute" : 0,
-			"probability" : 1,
-			"velocity_deviation" : 0,
-			"release_velocity" : 0
-		}
-		// this here is the second note
+  "notes" : [ // the brackets denote the start of an array
+    // this here is the first note
+    {
+      "note_id" : 9,
+      "pitch" : 60,
+      "start_time" : 0.0,
+      "duration" : 0.25,
+      "velocity" : 127,
+      "mute" : 0,
+      "probability" : 1,
+      "velocity_deviation" : 0,
+      "release_velocity" : 0
+    }
+    // this here is the second note
 , 		{
-			"note_id" : 10,
-			"pitch" : 61,
-			"start_time" : 0.25,
-			"duration" : 0.25,
-			"velocity" : 127,
-			"mute" : 0,
-			"probability" : 1,
-			"velocity_deviation" : 0,
-			"release_velocity" : 0
-		}
- 	],
-	}
+      "note_id" : 10,
+      "pitch" : 61,
+      "start_time" : 0.25,
+      "duration" : 0.25,
+      "velocity" : 127,
+      "mute" : 0,
+      "probability" : 1,
+      "velocity_deviation" : 0,
+      "release_velocity" : 0
+    }
+  ],
+  }
 ```
 
 If we want to *transform* this Clip represented by a dictionary, we have to iterate through each sub-dictionary representing a note and modify the properties we are interested in mutating. For example, if we want to pitch shift all the notes up by 1 semitone, we must add 1 to the `"pitch"` property of each sub-dictionary.
@@ -159,29 +159,29 @@ This code example shows all the properties that you can supply to create notes f
 
 ```clike
 {
-	"notes" : [
-		{
-			"pitch" : 60,
-			"start_time" : 0.0,
-			"duration" : 0.25,
-			"velocity" : 127,
-			"mute" : 0,
-			"probability" : 1,
-			"velocity_deviation" : 0,
-			"release_velocity" : 0
-		}
+  "notes" : [
+    {
+      "pitch" : 60,
+      "start_time" : 0.0,
+      "duration" : 0.25,
+      "velocity" : 127,
+      "mute" : 0,
+      "probability" : 1,
+      "velocity_deviation" : 0,
+      "release_velocity" : 0
+    }
 , 		{
-			"pitch" : 61,
-			"start_time" : 0.25,
-			"duration" : 0.25,
-			"velocity" : 127,
-			"mute" : 0,
-			"probability" : 1,
-			"velocity_deviation" : 0,
-			"release_velocity" : 0
-		}
- 	],
-	}
+      "pitch" : 61,
+      "start_time" : 0.25,
+      "duration" : 0.25,
+      "velocity" : 127,
+      "mute" : 0,
+      "probability" : 1,
+      "velocity_deviation" : 0,
+      "release_velocity" : 0
+    }
+  ],
+  }
 ```
 
 Because we are not transforming notes, we are going to take the output of [live.miditool.in](/reference/live.miditool.in) and use it to create a `bang`. This `bang` will initiate the logic of the patch that is responsible for generating the [dict](/reference/dict) that represents the Clip. From here we can implement the generation logic, starting with [uzi](/reference/uzi). In this specific case, we will always generate 16 notes, so we'll set the first argument to 16, and the second argument to 0, so that it counts up from 0 for the right outlet.

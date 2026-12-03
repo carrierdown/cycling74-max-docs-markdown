@@ -102,7 +102,6 @@
 	<!--SEEALSO-->
 	<seealsolist>
 		<seealso name="jit.brass" />
-		<seealso name="jit.qt.effect" />
 		<seealso name="jit.sobel" />
 	</seealsolist>
 	<discussion>

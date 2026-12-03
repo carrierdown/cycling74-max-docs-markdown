@@ -176,7 +176,13 @@ The word `getslotname`, followed by a number, causes the name of the preset slot
 
 Output a list of preset names
 
-The word `getslotnamelist`, followed by an optional number, reports the slot names of all used slots to be sent from the `pattrstorage` object's outlet as a series of messages, each preceded by the symbol `slotlist`. The output of `getslotlist` is finished when the message `slotname done` is output. Without an argument, or with an argument of 0, the `getslotnamelist` message will cause all slots from 0 to the largest stored slot number to be output, regardless of whether the slot has been defined or not. The facilitates the use of the `getslotlist` message with objects such as `umenu`. To filter undefined slots (even if they have names), send the `getslotlist` message with a non-0 argument. For more information, see the `pattrstorage` object's help file.
+The word `getslotnamelist`, followed by an optional number, reports the slot names of all used slots to be sent from the `pattrstorage` object's outlet as a series of messages, each preceded by the symbol `slotname`. The output of `getslotnamelist` is finished when the message `slotname done` is output. Without an argument, or with an argument of 0, the `getslotnamelist` message will cause all slots from 0 to the largest stored slot number to be output, regardless of whether the slot has been defined or not. This facilitates the use of the `getslotnamelist` message with objects such as `umenu`. To filter undefined slots (even if they have names), send the `getslotnamelist` message with a non-0 argument. For more information, see the `pattrstorage` object's help file.
+
+### `getstate`
+
+Get state as a dictionary
+
+The word `getstate` will cause the `pattrstorage` object's current state, as a dictionary, to be output from the object, preceded by `state`.
 
 ### `getstoredvalue client`
 
@@ -285,6 +291,12 @@ The word `resolvealias`, followed by a symbol that specifies the alias of a clie
 Set a value for all presets
 
 The word `setall`, followed by a symbol that specifies the path name or alias of a client object and a variable number of additional arguments corresponding to the value of the client object, sets the value of the specified client object *for all preset slots* to that value. No data is sent to the client object itself.
+
+### `setstate dictionary-name?`
+
+Set state using a dictionary
+
+The word `setstate`, followed by a dictionary name (either in the form `dictionary [dictname]` or in the single-symbol form `obj:dictionary:[name]`), will set the internal state of the pattrstorage object. Typically, a state dictionary as provided by the `getstate` message should be used to ensure that the dictionary is valid.
 
 ### `setstoredvalue client`
 

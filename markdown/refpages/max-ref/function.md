@@ -404,8 +404,9 @@ The `mousemode` attribute determines the behavior when moving a point by draggin
 Default: `0`
 
 Values:
-- `Free` — TEXT_HERE
-- `Shift` — TEXT_HERE
+- `Free` — Free
+- `Shift` — Shift
+- `Reorder` — Reorder
 
 ### mousereport `(int, get/set)`
 

@@ -86,6 +86,15 @@
 				Open the JXP file
 			</description>
 		</method>
+		<method name="open">
+			<arglist />
+			<digest>
+				Open the JXP file
+			</digest>
+			<description>
+				Open the JXP file
+			</description>
+		</method>
 		<method name="param">
 			<arglist />
 			<digest>

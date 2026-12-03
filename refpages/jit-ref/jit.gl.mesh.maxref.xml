@@ -485,6 +485,18 @@
 				<attribute name="obsolete" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</attribute>
+		<attribute name="instances" get="1" set="1" type="int" size="1">
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+			<attributelist>
+				<attribute name="invisible" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="obsolete" get="1" set="1" type="int" size="1" value="1" />
+			</attributelist>
+		</attribute>
 		<attribute name="smooth_tangents" get="1" set="1" type="int" size="1">
 			<digest>
 				Enable smooth tangent calculations
@@ -508,8 +520,21 @@
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Transform Feedback Object Name" />
 			</attributelist>
 		</attribute>
+		<attribute name="usebvh" get="1" set="1" type="int" size="1">
+			<digest>
+				Enable BVH-based picking
+			</digest>
+			<description>
+				Enable BVH-based picking (default = 1). When enabled, jit.gl.mesh builds a bounding volume hierarchy from its geometry so that mouse picking hits the actual triangles of the mesh. When disabled, no BVH is built and picking falls back to bounding box testing, faster and less precise. Set this to 0 for meshes where a per-triangle hit isn't meaningful, e.g. an unstructured collection of triangles, or where the geometry changes continuously and you would rather not pay to rebuild the hierarchy. Meshes drawn with a point or line draw_mode have no surface to intersect and use bounding box picking automatically.
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Use BVH" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
 	</attributelist>
 	<jitterattributelist>
+		<jitterattribute name="alpha_mode" />
 		<jitterattribute name="anchor" />
 		<jitterattribute name="anim" />
 		<jitterattribute name="animmode" />

@@ -40,7 +40,7 @@ You can click the *List Path* button in the bottom toolbar to list all of the fo
 
 ## Max 9 Folder
 
-Max adds a folder to the *Documents* directory called `Max 9`, containing files of different kinds that get added to Max as you work with it. This folder is located at `%HOMEDRIVE%%HOMEPATH%\Documents\Max 9\Library` on Windows and `~/Documents/Max 9/` on other operating systems.
+Max adds a folder to the *Documents* directory called `Max 9`, containing files of different kinds that get added to Max as you work with it. This folder is located at `%HOMEDRIVE%%HOMEPATH%\Documents\Max 9` on Windows and `~/Documents/Max 9` on other operating systems.
 
 The *Library* and *Snapshots* folders are automatically added to the search path. Folders in the *Paackages* folder are also added, as each package is loaded.
 

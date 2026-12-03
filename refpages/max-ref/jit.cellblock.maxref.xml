@@ -554,7 +554,7 @@
 				Write all data to a disk file
 			</digest>
 			<description>
-				Opens a file and writes the contents of a cellblock file to disk. If a filename is specified, that file is created and written. If no filename is specified, a file dialog box will be displayed to allow selection of a pathname and file.
+				Opens a file and writes the contents of a cellblock file to disk. If a filename is specified, that file is created and written. If no filename is specified, a file dialog box will be displayed to allow selection of a pathname and file.  Note that write is disabled when jit.cellblock refers to a matrix.
 			</description>
 		</method>
 		<method name="writeagain">
@@ -831,7 +831,7 @@
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Appearance" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Display Scrollbar - Horz" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Display Horizontal Scrollbar" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
@@ -1078,24 +1078,6 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
-		<attribute name="sccolor" get="1" set="1" type="float" size="4">
-			<digest>
-				Scroller Background Color
-			</digest>
-			<description>
-				Sets the default text background color of the scroller in RGBA format.
-			</description>
-			<attributelist>
-				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
-				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="1. 1. 1. 1." />
-				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Scroller Background Color" />
-				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="style" get="1" set="1" type="symbol" size="1" value="rgba" />
-			</attributelist>
-		</attribute>
 		<attribute name="selmode" get="1" set="1" type="int" size="1">
 			<digest>
 				Selection mode
@@ -1197,24 +1179,6 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
-		<attribute name="sgcolor" get="1" set="1" type="float" size="4">
-			<digest>
-				Scroller gutter color
-			</digest>
-			<description>
-				Sets the default text color of the scroller gutter in RGBA format.
-			</description>
-			<attributelist>
-				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
-				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.96 0.96 0.98 1." />
-				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Scroller Gutter Color" />
-				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="style" get="1" set="1" type="symbol" size="1" value="rgba" />
-			</attributelist>
-		</attribute>
 		<attribute name="signalmode" get="1" set="1" type="symbol" size="1">
 			<digest>
 				Signal Analysis Mode
@@ -1281,24 +1245,6 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
-		<attribute name="stcolor" get="1" set="1" type="float" size="4">
-			<digest>
-				Scroller thumb color
-			</digest>
-			<description>
-				Sets the default text color of the scroller handle (thumb) in RGBA format.
-			</description>
-			<attributelist>
-				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
-				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.8 0.8 0.9 1." />
-				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Scroller Thumb Color" />
-				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="style" get="1" set="1" type="symbol" size="1" value="rgba" />
-			</attributelist>
-		</attribute>
 		<attribute name="textcolor" get="1" set="1" type="float" size="4">
 			<digest>
 				Default text color
@@ -1327,7 +1273,7 @@
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Appearance" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Display Scrollbar - Vert" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Display Vertical Scrollbar" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>

@@ -25,7 +25,7 @@ Global functions in jit.gl.lua can be called by sending messages to the jit.gl.l
 
 ```clike
 function  apply()
-	print( "the apply() function was called" )
+   print( "the apply() function was called" )
  end
 ```
 
@@ -54,7 +54,7 @@ When a number is sent to a [jit.gl.lua](/reference/jit.gl.lua) inlet, the `float
 
 ```clike
 -- variable arguments captured into a table
- local  thelist = {...}
+  local  thelist = {...}
 ```
 
 When the patcher is loaded, the `loadbang` function is called, and when it is closed, the `closebang` function is called. `loadbang` will only be called when the patcher containing the [jit.gl.lua](/reference/jit.gl.lua) object is called.  This happens once during the patcher lifetime, so if a script is reloaded, `loadbang` will not be called again.  To perform any setup each time a script is loaded, use the `scriptload` function.
@@ -71,19 +71,19 @@ local  gl = require("opengl")
  local  GL = gl
 
  function  dest_changed()
-    -- context is new
+   -- context is new
  end
 
  function  dest_closing()
-    -- context is closing
+   -- context is closing
  end
 
  function  draw()
-    -- draw a line
-   gl.Begin(GL.LINES)
-      gl.Vertex( -1 ,  0 ,  0 )
-      gl.Vertex( 1 ,  0 ,  0 )
-   gl.End()
+   -- draw a line
+  gl.Begin(GL.LINES)
+    gl.Vertex( -1 ,  0 ,  0 )
+    gl.Vertex( 1 ,  0 ,  0 )
+  gl.End()
  end
 ```
 
@@ -131,23 +131,23 @@ Once created, the messages and attributes of the object are exposed to Lua in th
 ```clike
 gshape = jit.new( "jit.gl.gridshape" , this.drawto)
 
- function  draw()
-    -- use ':' to call the gridshape's draw function
-    -- equivalent to gshape.draw(gshape)
-   gshape:draw()
- end
+  function  draw()
+        -- use ':' to call the gridshape's draw function
+        -- equivalent to gshape.draw(gshape)
+      gshape:draw()
+  end
 ```
 
 All Jitter object messages can be called this way.  Attributes are acessed more like properties stored in a table and can be accessed using the '.' operator.  For example:
 
 ```clike
 gshape = jit.new("jit.gl.gridshape", this.drawto)
- -- set some of the gridshape's attributes
+  -- set some of the gridshape's attributes
 gshape.shape =  "cylinder"
 gshape.automatic =  0
 gshape.poly_mode = { 1 ,  1 }   -- set an attribute that takes a list of values
 
- -- print the shape attribute
+  -- print the shape attribute
 print("gridshape using shape", gshape.shape)
 ```
 
@@ -161,7 +161,7 @@ There are two ways to create a jit.matrix object in [jit.gl.lua](/reference/jit.
 -- equivalent to jit.new("jit.matrix", 4, "char", 720, 480)
 mat1 = jit.matrix(4,  "char" , 720, 480)
 
- -- a named matrix
+  -- a named matrix
 mat2 = jit.matrix( "frame" )
 ```
 
@@ -171,13 +171,13 @@ Certain Jitter objects such as [jit.window](/reference/jit.window) send messages
 
 ```clike
 -- listener function
- function  wincb(event)
-  print(event.subjectname)
-  print(table.concat(event.args,  ", " ))
- end
+  function  wincb(event)
+    print(event.subjectname)
+    print(table.concat(event.args,  ", " ))
+  end
 
 win = jit.new( "jit.window" ,  "x" )
- -- list to the window with wincb as the callback function
+  -- list to the window with wincb as the callback function
 listener = jit.listener(win.name, wincb)
 ```
 
@@ -185,9 +185,9 @@ jit.listener takes two arguments: the name of the object to listen to and the fu
 
 ```clike
 function  wincb(event)
-   print(event.subjectname)
-   print(table.concat(event.args,  ", " ))
- end
+      print(event.subjectname)
+      print(table.concat(event.args,  ", " ))
+  end
 
 win = jit.new( "jit.window" ,  "x" )
 listener = jit.listener(win.name,  "wincb" )
@@ -203,7 +203,7 @@ In addition to the low-level OpenGL bindings discussed below, jit.gl.lua has bin
 -- v2 and v3 are optional
 jit.gl.texcoord(v1, [v2], [v3])
 
- -- also can take a table
+  -- also can take a table
 jit.gl.texcoord({v1, [v2], [v3]})
 ```
 
@@ -230,7 +230,7 @@ local  gl = require( "opengl" )
 
 ```clike
 jit.gl.bindtexture(texname, texunit)
- -- draw some geometry
+  -- draw some geometry
 jit.gl.unbindtexture(texname, texunit)
 ```
 
@@ -238,7 +238,7 @@ jit.gl.unbindtexture(texname, texunit)
 
 ```clike
 jit.gl.begincapture(texname)
- -- draw some geometry
+  -- draw some geometry
 jit.gl.endcapture(texname)
 ```
 
@@ -246,44 +246,44 @@ jit.gl.endcapture(texname)
 
 ```clike
 local  gl = require( "opengl" )
- local  GL = gl
+  local  GL = gl
 
- local  pi = math.pi
+  local  pi = math.pi
 
- local  tex = jit.new( "jit.gl.texture" , this.drawto)
+  local  tex = jit.new( "jit.gl.texture" , this.drawto)
 tex.dim = {1024, 1024}
 
- function  draw()
-    -- capture to texture
-   jit.gl.begincapture(tex.name)
-      gl.Color( 1 ,  1 ,  1 ,  1 )
-      gl.Begin(GL.LINES)
-      for i= 0 , pi, pi/ 100  do
-         gl.Vertex(math.cos(i), math.sin(i* 2.4 ))
-         gl.Vertex(math.cos(i+pi), math.sin(i* 2.4 +pi))
-      end
-      gl.End()
-       -- end capturing to texture
-   jit.gl.endcapture(tex.name)
+  function  draw()
+        -- capture to texture
+      jit.gl.begincapture(tex.name)
+            gl.Color( 1 ,  1 ,  1 ,  1 )
+            gl.Begin(GL.LINES)
+            for i= 0 , pi, pi/ 100  do
+                  gl.Vertex(math.cos(i), math.sin(i* 2.4 ))
+                  gl.Vertex(math.cos(i+pi), math.sin(i* 2.4 +pi))
+            end
+            gl.End()
+              -- end capturing to texture
+      jit.gl.endcapture(tex.name)
 
-    -- draw the result
-   gl.Color( 1 ,  1 ,  1 ,  1 )
-   jit.gl.bindtexture(tex.name,  0 )
-   gl.Begin(GL.QUADS)
-      gl.TexCoord( 0 ,  0 ) gl.Vertex( -1 , - 1 ,  0 )
-      gl.TexCoord( 1 ,  0 ) gl.Vertex( 1 , - 1 ,  0 )
-      gl.TexCoord( 1 ,  1 ) gl.Vertex( 1 ,  1 ,  0 )
-      gl.TexCoord( 0 ,  1 ) gl.Vertex( -1 ,  1 ,  0 )
-   gl.End()
-   jit.gl.unbindtexture(tex.name,  0 )
- end
+        -- draw the result
+      gl.Color( 1 ,  1 ,  1 ,  1 )
+      jit.gl.bindtexture(tex.name,  0 )
+      gl.Begin(GL.QUADS)
+            gl.TexCoord( 0 ,  0 ) gl.Vertex( -1 , - 1 ,  0 )
+            gl.TexCoord( 1 ,  0 ) gl.Vertex( 1 , - 1 ,  0 )
+            gl.TexCoord( 1 ,  1 ) gl.Vertex( 1 ,  1 ,  0 )
+            gl.TexCoord( 0 ,  1 ) gl.Vertex( -1 ,  1 ,  0 )
+      gl.End()
+      jit.gl.unbindtexture(tex.name,  0 )
+  end
 ```
 
 ```clike
 -- arguments can be either a table or list of values
 screenpos = jit.gl.worldtoscreen(worldpos)
 
- -- arguments can be either a table or list of values
+  -- arguments can be either a table or list of values
 worldpos = jit.gl.screentoworld(screenpos)
 ```
 
@@ -291,9 +291,9 @@ worldpos = jit.gl.screentoworld(screenpos)
 
 ```clike
 function  castray(x, y)
-    local  raystart = jit.gl.screentoworld(x, y,  0 )
-    local  rayend = jit.gl.screentoworld(x, y,  1 )
-    return  raystart, rayend
+   local  raystart = jit.gl.screentoworld(x, y,  0 )
+   local  rayend = jit.gl.screentoworld(x, y,  1 )
+   return  raystart, rayend
  end
 ```
 
@@ -316,12 +316,12 @@ Sometimes it's useful to have explicit control over this sequence of calls withi
 gshape = jit.new( "jit.gl.gridshape" , this.drawto)
 gshape.automatic = 0
 
- function  draw()
-    -- equivalent to gshape:draw()
-   jit.gl.draw_begin(gshape)
-   gshape:drawraw()
-   jit.gl.draw_end(gshape)
- end
+  function  draw()
+        -- equivalent to gshape:draw()
+      jit.gl.draw_begin(gshape)
+      gshape:drawraw()
+      jit.gl.draw_end(gshape)
+  end
 ```
 
 ## Vector Math Functions
@@ -376,16 +376,16 @@ The Lua bindings for OpenGL also have enumerations.  These are stored in the sam
 
 ```clike
 -- set the OpenGL module to the variable 'gl'
- local  gl = require( "opengl" )
- -- alias the OpenGL module to the variable 'GL' to emulate the C enumeration style
- local  GL = gl
+  local  gl = require( "opengl" )
+  -- alias the OpenGL module to the variable 'GL' to emulate the C enumeration style
+  local  GL = gl
 
- function  draw()
-   gl.Enable(GL.DEPTH_TEST)
-   gl.Disable(GL.BLEND)
+  function  draw()
+      gl.Enable(GL.DEPTH_TEST)
+      gl.Disable(GL.BLEND)
 
-    -- draw some geometry
- end
+        -- draw some geometry
+  end
 ```
 
 ## Color Functions
@@ -418,7 +418,7 @@ For example, the code below converts an RGBA color to an HSLA color, lightens it
 ```clike
 color = { 1 ,  0.2 ,  0.2 ,  0.5 }
 hsla = RGBtoHSL(color)
- -- lighten the color
+  -- lighten the color
 hsla[ 3 ] = hsla[ 3 ]* 1.1
 color = HSLtoRGB(hsla)
 ```

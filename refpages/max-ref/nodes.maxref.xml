@@ -339,10 +339,8 @@
 				Sets the RGBA values for the third node color in candycane mode.
 			</description>
 			<attributelist>
-				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
 				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.29392 0.41441 0.71583 0.4" />
-				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Candycane Color 2" />
 				<attribute name="order" get="1" set="1" type="int" size="1" value="5" />
 				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
@@ -358,8 +356,10 @@
 				Sets the RGBA values for the fourth node color in candycane mode.
 			</description>
 			<attributelist>
+				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
 				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.44088 0.62161 0.07375 0.4" />
+				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Candycane Color 3" />
 				<attribute name="order" get="1" set="1" type="int" size="1" value="6" />
 				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
@@ -394,8 +394,10 @@
 				Sets the RGBA values for the sixth node color in candycane mode.
 			</description>
 			<attributelist>
+				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
 				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.7348 0.03601 0.78958 0.4" />
+				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Candycane Color 5" />
 				<attribute name="order" get="1" set="1" type="int" size="1" value="8" />
 				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
@@ -430,8 +432,10 @@
 				Sets the RGBA values for the eighth node color in candycane mode.
 			</description>
 			<attributelist>
+				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
 				<attribute name="defaultname" get="1" set="1" type="float" size="4" value="0.02872 0.45042 0.50541 0.4" />
+				<attribute name="dynamiccolor_default" get="1" set="1" type="symbol" size="1" value="" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Candycane Color 7" />
 				<attribute name="order" get="1" set="1" type="int" size="1" value="10" />
 				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />

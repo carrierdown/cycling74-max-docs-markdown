@@ -73,10 +73,10 @@
 		<method name="bang">
 			<arglist />
 			<digest>
-				TEXT_HERE
+				Repeat previous input to left inlet
 			</digest>
 			<description>
-				TEXT_HERE
+				Repeats the previously input list to the left inlet.
 			</description>
 		</method>
 		<method name="int">

@@ -265,6 +265,17 @@
                                 associated FX macro value sets the threshold.
                             </description>
                         </enum>
+                        <enum name="Scrambler">
+                            <digest>
+                                Scrambler
+                            </digest>
+                            <description>
+                                Permutes ranges of the input level. The input is divided into four amplitude ranges, and
+                                all parts of the input that fall within a certain range are mapped to the output
+                                amplitude ranges according to one of 24 possible permutations. The permutation is set by
+                                the FX macro value.
+                            </description>
+                        </enum>
                     </enumlist>
                 </attribute>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Transformer type"/>

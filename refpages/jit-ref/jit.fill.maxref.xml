@@ -8,7 +8,7 @@
 		Fill a matrix with a list
 	</digest>
 	<description>
-		Fills one plane of a named matrix with the values of a list received in its left inlet. The <at>offset</at> and <at>plane</at> attributes determine the cells to be filled. Upon completion, the <o>jit.fill</o> object sends a <m>bang</m> message out its left outlet.
+		Fills one plane of a named matrix with the values of a list received in its left inlet. The <at>offset</at> and <at>plane</at> attributes determine the cells to be filled. Upon completion, the <o>jit.fill</o> object sends a <m>bang</m> message out its left outlet. The object can only reference one plane per list, and it will only fill up to 2 dimensions.
 	</description>
 	<!--METADATA-->
 	<metadatalist>

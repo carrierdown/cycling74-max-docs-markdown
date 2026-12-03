@@ -32,6 +32,12 @@ Dictionary syntax, JSON, or a compressed form of either, from which a dictionary
 
 TEXT_HERE
 
+### `string string-name`
+
+Dictionary syntax, JSON, or a compressed form of either, as a string object, from which a dictionary will be created
+
+TEXT_HERE
+
 ## Attributes
 
 ### name `(symbol, get/set)`

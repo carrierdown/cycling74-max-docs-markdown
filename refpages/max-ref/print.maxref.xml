@@ -311,6 +311,12 @@
 	<!--SEEALSO-->
 	<seealsolist>
 		<seealso name="console" />
+		<seealso name="dict.print" />
+		<seealso name="dict.view" />
+		<seealso name="jit.fprint" />
+		<seealso name="jit.print" />
+		<seealso name="message" />
+		<seealso name="messageview" />
 	</seealsolist>
 	<misc name="Output">
 		<entry name="anything">

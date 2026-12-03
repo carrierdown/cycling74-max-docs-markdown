@@ -46,7 +46,7 @@ Values:
 
 Dry/wet
 
-Sets the compression parameter. For shape = 0, no effect occurs, for shape = 1, the standard A-Law parameter is used.
+Sets the compression parameter. For shape = 0, no effect occurs, for shape = 1, the standard A-Law parameter is used. [0., 1.]
 
 ### ins `(symbol, get/set)`
 

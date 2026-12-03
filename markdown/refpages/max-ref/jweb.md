@@ -15,6 +15,22 @@ The `jweb` object uses the cross-platform Chromium Embedded Framework (CEF) to h
 
 ## Messages
 
+### `bang`
+
+TEXT_HERE
+
+### `int ARG_NAME_0`
+
+TEXT_HERE
+
+### `float ARG_NAME_0`
+
+TEXT_HERE
+
+### `list ARG_NAME_0`
+
+TEXT_HERE
+
 ### `anything`
 
 Send messages
@@ -44,6 +60,10 @@ When a sequence of multiple pages has been loaded, and the object has received t
 Navigate to a page in the browser history
 
 If the `history` attribute has been set to a named dictionary, `gotohistory` followed by an index will navigate to the page with that index in the dictionary. The most recently visited page is stored at index 0.
+
+### `jit_matrix ARG_NAME_0`
+
+TEXT_HERE
 
 ### `(mouse)`
 

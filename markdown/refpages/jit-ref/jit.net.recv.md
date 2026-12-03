@@ -80,6 +80,4 @@ The port to monitor for incoming connections (default = 7474)
 
 ## See Also
 
-- [jit.broadcast](jit.broadcast.md)
 - [jit.net.send](jit.net.send.md)
-- [jit.qt.broadcast](jit.qt.broadcast.md)

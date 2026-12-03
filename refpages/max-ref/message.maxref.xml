@@ -353,6 +353,7 @@
 		<seealso name="comment" />
 		<seealso name="itoa" />
 		<seealso name="jit.cellblock" />
+		<seealso name="messageview" />
 		<seealso name="prepend" />
 		<seealso name="receive" />
 	</seealsolist>

@@ -112,9 +112,9 @@ Use the `param` tag to create parameters, which define bindings between values a
 
 ```xml
 <jittershader>
-    <param name="myparam" type="float" default="1.0">
-        <description> A parameter description </description>
-    </param>
+  <param name="myparam" type="float" default="1.0">
+    <description> A parameter description </description>
+  </param>
 </jittershader>
 ```
 
@@ -140,7 +140,7 @@ Create a binding to a numerical value in Max by creating a `param` tag without a
 
 ```xml
 <jittershader>
-    <param name="myparam" type="float" default="1.0" />
+  <param name="myparam" type="float" default="1.0" />
 </jittershader>
 ```
 
@@ -361,20 +361,20 @@ After the description, textures, and parameters are declared, the `language` tag
   <!-- list of language implementations -->
   <language type="glsl" version="1.0">
 
-    <!-- list of binding targets for shader parameters -->
-    <bind param="myparam" program="vp"/>
+  <!-- list of binding targets for shader parameters -->
+  <bind param="myparam" program="vp"/>
 
-    <!-- vertex and fragment programs -->
-    <program name="vp" type="vertex" source="sh.passthru.xform.vp.glsl"/>
-    <program name="fp" type="fragment">
-        <![CDATA[
-            // entry point
-            void main()
-            {
-                gl_FragColor=vec4(0.5, 0.5, 0.5, 1.0);
-            }
-        ]]>
-    </program>
+  <!-- vertex and fragment programs -->
+  <program name="vp" type="vertex" source="sh.passthru.xform.vp.glsl"/>
+  <program name="fp" type="fragment">
+    <![CDATA[
+      // entry point
+      void main()
+      {
+        gl_FragColor=vec4(0.5, 0.5, 0.5, 1.0);
+      }
+    ]]>
+  </program>
 </language>
 ```
 
@@ -386,35 +386,35 @@ The `bind` tag binds declared parameters to variables in any one of the shader p
 
 ```xml
 <jittershader>
-    <param name="myparam1" type="vec3" default="3.0 4.0 5.0" />
-    <param name="myparam2" type="float" default="0" />
+  <param name="myparam1" type="vec3" default="3.0 4.0 5.0" />
+  <param name="myparam2" type="float" default="0" />
 
-    <language type="glsl" version="1.5">
+  <language type="glsl" version="1.5">
 
-    <bind param="myparam1" program="vp" />
-    <bind param="myparam2" program="fp" />
+  <bind param="myparam1" program="vp" />
+  <bind param="myparam2" program="fp" />
 
-    <program name="vp" type="vertex">
-    <![CDATA[
-        uniform vec3 myparam1;
+  <program name="vp" type="vertex">
+  <![CDATA[
+    uniform vec3 myparam1;
 
-        void main() {
-            // ... the vertex program
-        }
-    ]]>
-    </program>
+    void main() {
+      // ... the vertex program
+    }
+  ]]>
+  </program>
 
-    <program name="fp" type="fragment">
-    <![CDATA[
-        uniform float myparam2;
+  <program name="fp" type="fragment">
+  <![CDATA[
+    uniform float myparam2;
 
-        void main() {
-            // ... the fragment program
-        }
-    ]]>
-    </program>
+    void main() {
+      // ... the fragment program
+    }
+  ]]>
+  </program>
 
-    </langauge>
+  </langauge>
 </jittershader>
 ```
 
@@ -442,14 +442,14 @@ A `program` tag contains the actual shader program. The `name` of a `program` ta
 
 ```xml
 <language type="glsl" version="1.0">
-    <program name="vp" type="vertex" source="sh.passthru.xform.vp.glsl"/>
-    <program name="fp" type="fragment">
-        <![CDATA[
-        void main()
-        {
-            gl_FragColor=vec4(0.5, 0.5, 0.5, 1.0);
-        }
-        ]]>
-    </program>
+  <program name="vp" type="vertex" source="sh.passthru.xform.vp.glsl"/>
+  <program name="fp" type="fragment">
+    <![CDATA[
+    void main()
+    {
+      gl_FragColor=vec4(0.5, 0.5, 0.5, 1.0);
+    }
+    ]]>
+  </program>
 </language>
 ```

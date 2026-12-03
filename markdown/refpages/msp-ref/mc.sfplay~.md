@@ -32,13 +32,13 @@ If the first argument is a `symbol`, it names an `sflist~` that the `mc.sfplay~`
 
 Number of output channels
 
-Sets the number of channels to output as one multi-channel signal. The maximum number of channels is 28. The default is 1. If the audio file being played has more output channels than the `mc.sfplay~` object, higher-numbered channels will not be played. If the audio file has fewer channels than the `mc.sfplay~` object, those channels not being used will be zeroed.
+Sets the number of channels to output as one multi-channel signal. The maximum number of channels is 64. The default is 1. If the audio file being played has more output channels than the `mc.sfplay~` object, higher-numbered channels will not be played. If the audio file has fewer channels than the `mc.sfplay~` object, those channels not being used will be zeroed.
 
 ### buffer-size `int` *(optional)*
 
 Disk buffer size
 
-An additional optional argument can be used to specify the disk buffer size in samples. The default disk buffer size is 120960, and disk buffer sizes must be specified as multiples of 20160. If this argument has a value of 0, the default disk buffer size will be used.
+An additional optional argument can be used to specify the disk buffer size in samples. In general, we recommend using the default buffer size unless you are experiencing dropouts during playback. The default disk buffer size is 483840 for instances with up to 8 channels, and 80640 times the number of channels for instances with more than 8 channels. Disk buffer sizes will be rounded to the nearest multiples of 20160. If this argument has a value of 0, the default disk buffer size will be used.
 
 ### position-outlet-flag `int` *(optional)*
 

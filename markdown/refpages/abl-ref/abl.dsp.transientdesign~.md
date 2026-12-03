@@ -57,7 +57,7 @@ TEXT_HERE
 
 Attack Time
 
-Sets how long (in seconds) it takes the envelope to reach the maximum value.
+Sets how long (in seconds) it takes the envelope to reach the maximum value. [-0.7, 1.]
 
 ### sustain `(float, get/set)`
 
@@ -65,7 +65,7 @@ Sets how long (in seconds) it takes the envelope to reach the maximum value.
 
 Sustain Amount
 
-Sets the amount of sustain envelope applied to the signal.
+Sets the amount of sustain envelope applied to the signal. [-1., 0.7]
 
 ## See Also
 

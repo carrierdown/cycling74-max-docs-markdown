@@ -54,5 +54,4 @@ Edge detection threshold (default 0.). Cell values below this threshold are set 
 ## See Also
 
 - [jit.brass](jit.brass.md)
-- [jit.qt.effect](jit.qt.effect.md)
 - [jit.sobel](jit.sobel.md)

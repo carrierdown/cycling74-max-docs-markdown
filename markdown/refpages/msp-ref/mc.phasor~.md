@@ -204,7 +204,7 @@ The `limit` attribute sets an absolute amount by which the frequency can vary fr
 
 Frequency lock enable
 
-When `lock` is set to 1, the `phasor~` is synchronized to the Max (or Max for Live) transport. When the transport is off, the `phasor~` will output a frequency of zero. For accurate timing, [Scheduler in Audio Interrupt](scheduler) must be enabled. The `lock` attribute will only accept frequencies specified using notevalues.
+When `lock` is set to 1, the `phasor~` is synchronized to the Max (or Max for Live) transport. When the transport is off, the `phasor~` will output a frequency of zero. For accurate timing, [Scheduler in Audio Interrupt](scheduler) must be enabled. When the `lock` attribute is enabled, frequency can only be set with tempo-relative Max [time formats](time_value_syntax) syntax (for example: ticks, bars.beats.units, or notevalues).
 
 ### phaseoffset `(float, get/set)`
 

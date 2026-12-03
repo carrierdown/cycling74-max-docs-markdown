@@ -4,7 +4,7 @@
 
 > Fill a matrix with a list
 
-Fills one plane of a named matrix with the values of a list received in its left inlet. The `offset` and `plane` attributes determine the cells to be filled. Upon completion, the `jit.fill` object sends a `bang` message out its left outlet.
+Fills one plane of a named matrix with the values of a list received in its left inlet. The `offset` and `plane` attributes determine the cells to be filled. Upon completion, the `jit.fill` object sends a `bang` message out its left outlet. The object can only reference one plane per list, and it will only fill up to 2 dimensions.
 
 **Tags:** Jitter, Jitter Lists
 

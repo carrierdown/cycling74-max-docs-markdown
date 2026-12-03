@@ -76,7 +76,7 @@ Values:
 
 DJ Control
 
-Controls the transition between low-pass and high-pass filtering. Values above 0.0 filter out low frequencies, while values below 0.0 filter out high frequencies. The filter resonance also shifts as the filtering changes: values near 0.0% result in only a slight boost of the emphasized frequencies; this boost grows progressively as values near -1.0 or 1.0.
+Controls the transition between low-pass and high-pass filtering. Values above 0.0 filter out low frequencies, while values below 0.0 filter out high frequencies. The filter resonance also shifts as the filtering changes: values near 0.0% result in only a slight boost of the emphasized frequencies; this boost grows progressively as values near -1.0 or 1.0. [-1., 1.]
 
 ### drive `(float, get/set)`
 
@@ -84,7 +84,7 @@ Controls the transition between low-pass and high-pass filtering. Values above 0
 
 Filter Drive
 
-Applies additional input drive to the signal before it reaches the filter to add distortion. At 0.0, the signal remains clean and unaltered. As the `drive` value is increased, most filter types will progressively blend in the distortion for a more saturated sound.
+Applies additional input drive to the signal before it reaches the filter to add distortion. At 0.0, the signal remains clean and unaltered. As the `drive` value is increased, most filter types will progressively blend in the distortion for a more saturated sound. [0., 1.]
 
 ### envamount `(float, get/set)`
 
@@ -92,7 +92,7 @@ Applies additional input drive to the signal before it reaches the filter to add
 
 Envelope Amount
 
-Determines the extent to which the envelope modulation affects the filter frequency.
+Determines the extent to which the envelope modulation affects the filter frequency. [-1., 1.]
 
 ### envattack `(float, get/set)`
 
@@ -100,7 +100,7 @@ Determines the extent to which the envelope modulation affects the filter freque
 
 Envelope Attack
 
-Sets how quickly the envelope responds to rising input levels.
+Sets how quickly the envelope responds to rising input levels. [0., 0.1]
 
 ### envhold `(int, get/set)`
 
@@ -116,7 +116,7 @@ When on, the envelope completes the entire attack phase before the release phase
 
 Envelope Release
 
-Sets how quickly the envelope responds to falling input levels.
+Sets how quickly the envelope responds to falling input levels. [0., 3.]
 
 ### filterslope `(int, get/set)`
 
@@ -156,7 +156,7 @@ Values:
 
 Filter Frequency
 
-Sets the filter cutoff frequency
+Sets the filter cutoff frequency [20., 20000.]
 
 ### lfoamount `(float, get/set)`
 
@@ -164,7 +164,7 @@ Sets the filter cutoff frequency
 
 LFO Amount
 
-Sets the amount of LFO modulation.
+Sets the amount of LFO modulation. [0., 1.]
 
 ### lfomorph `(float, get/set)`
 
@@ -172,7 +172,7 @@ Sets the amount of LFO modulation.
 
 LFO Morph
 
-Morphs the LFO waveform.
+Morphs the LFO waveform. [-1., 1.]
 
 ### lfophase `(float, get/set)`
 
@@ -180,7 +180,7 @@ Morphs the LFO waveform.
 
 LFO Phase
 
-Adjusts the offset between the left and right LFO channels. At 180 degrees, the LFO channels will be perfectly out of phase.
+Adjusts the offset between the left and right LFO channels. At 180 degrees, the LFO channels will be perfectly out of phase. [0., 360.]
 
 ### lfophaseoffset `(float, get/set)`
 
@@ -188,7 +188,7 @@ Adjusts the offset between the left and right LFO channels. At 180 degrees, the 
 
 LFO Phase Offset
 
-Shifts the starting point of both LFO channels along their waveforms.
+Shifts the starting point of both LFO channels along their waveforms. [0., 360.]
 
 ### lfoquantize `(int, get/set)`
 
@@ -208,7 +208,7 @@ Values:
 
 LFO Rate
 
-TEXT_HERE
+Sets the LFO rate in Hz. [0.1, 60.]
 
 ### lfosmoothing `(float, get/set)`
 
@@ -216,7 +216,7 @@ TEXT_HERE
 
 LFO Smoothing
 
-Applies smoothing to the LFO Sample and Hold waveform.
+Applies smoothing to the LFO Sample and Hold waveform. [0., 1.]
 
 ### lfospin `(float, get/set)`
 
@@ -224,7 +224,7 @@ Applies smoothing to the LFO Sample and Hold waveform.
 
 LFO Spin
 
-Detunes the left and right LFOs relative to each other.
+Detunes the left and right LFOs relative to each other. [0., 0.5]
 
 ### lfosteps `(int, get/set)`
 
@@ -257,12 +257,18 @@ Sets the waveform used by the LFO.
 Values:
 - `Sine` — TEXT_HERE
 - `Triangle` — TEXT_HERE
-- `Saw` — TEXT_HERE
+- `Analog Triangle` — TEXT_HERE
+- `Triangle 8-Step` — TEXT_HERE
+- `Triangle 16-Step` — TEXT_HERE
+- `Saw Up` — TEXT_HERE
+- `Saw Down` — TEXT_HERE
 - `Square` — TEXT_HERE
+- `Random` — TEXT_HERE
+- `Random Sample and Hold` — TEXT_HERE
+- `Wander` — TEXT_HERE
 - `Ramp Up` — TEXT_HERE
 - `Ramp Down` — TEXT_HERE
-- `Wander` — TEXT_HERE
-- `Sample and Hold` — TEXT_HERE
+- `Sharktooth` — TEXT_HERE
 
 ### mix `(float, get/set)`
 
@@ -270,7 +276,7 @@ Values:
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal.
+Sets the dry/wet mix of the output signal. [0., 1.]
 
 ### morph `(float, get/set)`
 
@@ -278,7 +284,7 @@ Sets the dry/wet mix of the output signal.
 
 Filter Morph
 
-Sets the filter position in its morph cycle. For the Morph filter, you can smoothly transition between low-pass, band-pass, and high-pass filtering. For the Comb filter, you can shift the filter between either the peaks or notches that appear at multiples of the set filter `frequency`. For the Notch+LP filter, you can shift the position of the notch relative to the low-pass cutoff. For the Vowel filter, you can increasingly normalize the gain of the formants.
+Sets the filter position in its morph cycle. For the Morph filter, you can smoothly transition between low-pass, band-pass, and high-pass filtering. For the Comb filter, you can shift the filter between either the peaks or notches that appear at multiples of the set filter `frequency`. For the Notch+LP filter, you can shift the position of the notch relative to the low-pass cutoff. For the Vowel filter, you can increasingly normalize the gain of the formants. [0., 1.]
 
 ### morphslope `(int, get/set)`
 
@@ -300,7 +306,7 @@ Values:
 
 Output Gain
 
-Defines the wet signal level at the output of the device in dB.
+Defines the wet signal level at the output of the device in dB. [-70., 0.]
 
 ### oversample `(int, get/set)`
 
@@ -316,7 +322,7 @@ Activates oversampling hi-quality mode, which helps reduce unwanted artifacts.
 
 Filter Resonance
 
-Defines the amount of emphasis at the cutoff frequency specified by `frequency`.
+Defines the amount of emphasis at the cutoff frequency specified by `frequency`. [0., 1.]
 
 ### sceq `(int, get/set)`
 
@@ -348,7 +354,7 @@ Values:
 
 Sidechain EQ Frequency
 
-Sets the frequency of sidechain input EQ filtering.
+Sets the frequency of sidechain input EQ filtering. [30., 15000.]
 
 ### scgain `(float, get/set)`
 
@@ -356,7 +362,7 @@ Sets the frequency of sidechain input EQ filtering.
 
 Sidechain Gain
 
-Adjusts the level of the external sidechain signal.
+Adjusts the level of the external sidechain signal. [-15., 15.]
 
 ### sclisten `(int, get/set)`
 
@@ -380,7 +386,7 @@ Converts the sidechain signal to mono so that the envelope follower modulation i
 
 Sidechain EQ Q
 
-Sets the resonance of the sidechain EQ filter.
+Sets the resonance of the sidechain EQ filter. [0.1, 12.]
 
 ### softclip `(int, get/set)`
 
@@ -396,7 +402,7 @@ Enable to apply soft clipping to the device output. This is useful for limiting 
 
 Vowel Formant
 
-Morphs through the following vowels: a, e, i, o, and u.
+Morphs through the following vowels: a, e, i, o, and u. [0., 1.]
 
 ### vowelpitch `(float, get/set)`
 
@@ -404,7 +410,7 @@ Morphs through the following vowels: a, e, i, o, and u.
 
 Vowel Pitch
 
-Shifts the formants up or down by the set number of semitones.
+Shifts the formants up or down by the set number of semitones. [-36., 36.]
 
 ### ins `(symbol, get/set)`
 

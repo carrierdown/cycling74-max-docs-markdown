@@ -227,7 +227,7 @@
 				Texture color mode
 			</digest>
 			<description>
-				TEXT_HERE
+				Sets the color format of the texture (default = auto). The colormode determines the number of planes and the internal GPU format used for storing the texture data. It also determines the swizzling used when sampling in a shader. When set to <m>auto</m>, the colormode is forced to 4 plane RGBA. Changing the colormode will recreate the texture on the GPU.
 			</description>
 			<attributelist>
 				<attribute name="basic" get="1" set="1" type="int" size="1" value="1" />
@@ -235,90 +235,90 @@
 					<enumlist>
 						<enum name="auto">
 							<digest>
-								TEXT_HERE
+								Automatic colormode (rgba)
 							</digest>
 							<description>
-								TEXT_HERE
+								Force color mode to 4 plane RGBA.
 							</description>
 						</enum>
 						<enum name="alpha">
 							<digest>
-								TEXT_HERE
+								Single channel alpha
 							</digest>
 							<description>
-								TEXT_HERE
+								Single plane texture storing alpha values. When sampled in a shader, returns (0, 0, 0, value) — the value appears only in the alpha channel with RGB set to zero.
 							</description>
 						</enum>
 						<enum name="depth">
 							<digest>
-								TEXT_HERE
+								Single channel depth
 							</digest>
 							<description>
-								TEXT_HERE
+								Unused legacy option. When sampled in a shader, returns (value, value, value, 1.0) — the value is broadcast to RGB with alpha set to 1.
 							</description>
 						</enum>
 						<enum name="intensity">
 							<digest>
-								TEXT_HERE
+								Single channel intensity
 							</digest>
 							<description>
-								TEXT_HERE
+								Single plane texture storing intensity values. When sampled in a shader, the value is broadcast to all four channels (value, value, value, value).
 							</description>
 						</enum>
 						<enum name="luminance">
 							<digest>
-								TEXT_HERE
+								Single channel luminance
 							</digest>
 							<description>
-								TEXT_HERE
+								Single plane texture storing luminance values. When sampled in a shader, returns (value, value, value, 1.0) — the value is broadcast to RGB with alpha set to 1.
 							</description>
 						</enum>
 						<enum name="lumalpha">
 							<digest>
-								TEXT_HERE
+								Two channel luminance and alpha
 							</digest>
 							<description>
-								TEXT_HERE
+								Two plane texture storing luminance and alpha values. When sampled in a shader, returns (lum, lum, lum, alpha) — the luminance value is broadcast to RGB.
 							</description>
 						</enum>
 						<enum name="rgb">
 							<digest>
-								TEXT_HERE
+								Three channel RGB
 							</digest>
 							<description>
-								TEXT_HERE
+								Three plane texture storing red, green, and blue color values.
 							</description>
 						</enum>
 						<enum name="argb">
 							<digest>
-								TEXT_HERE
+								Four channel RGBA
 							</digest>
 							<description>
-								TEXT_HERE
+								Four plane texture storing red, green, blue, and alpha color values.
 							</description>
 						</enum>
 						<enum name="uyvy">
 							<digest>
-								TEXT_HERE
+								YCbCr 4:2:2 video
 							</digest>
 							<description>
-								TEXT_HERE
+								Four plane texture using YCbCr 4:2:2 encoding for video data.
 							</description>
 						</enum>
 						<enum name="srgb">
 							<digest>
-								TEXT_HERE
+								Three channel sRGB
 							</digest>
 							<description>
-								TEXT_HERE
+								Three plane texture storing red, green, and blue values in the sRGB color space. The GPU automatically converts from sRGB to linear color space when the texture is sampled, enabling correct gamma-aware rendering.
 							</description>
 						</enum>
 						<enum name="srgba">
 							<digest>
-								TEXT_HERE
+								Four channel sRGB with alpha
 							</digest>
 							<description>
-								TEXT_HERE
+								Four plane texture storing red, green, blue, and alpha values with RGB in the sRGB color space. The GPU automatically converts RGB from sRGB to linear color space when sampled, while the alpha channel remains linear.
 							</description>
 						</enum>
 					</enumlist>

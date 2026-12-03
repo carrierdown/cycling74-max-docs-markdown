@@ -92,7 +92,7 @@
             <digest>
                 Attack Time
             </digest>
-            <description>Sets how long (in seconds) it takes the envelope to reach the maximum value.</description>
+            <description>Sets how long (in seconds) it takes the envelope to reach the maximum value. [0.001, 10.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Attack Time"/>
             </attributelist>
@@ -101,7 +101,7 @@
             <digest>
                 Release Time
             </digest>
-            <description>Sets how long (in seconds) it takes the envelope to fall from the maximum value.</description>
+            <description>Sets how long (in seconds) it takes the envelope to fall from the maximum value. [0.001, 10.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Release Time"/>
             </attributelist>

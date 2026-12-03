@@ -52,7 +52,7 @@ TEXT_HERE
 
 Attack Time
 
-Sets how long (in seconds) it takes the envelope to reach the maximum value.
+Sets how long (in seconds) it takes the envelope to reach the maximum value. [0.001, 10.]
 
 ### release `(float, get/set)`
 
@@ -60,7 +60,7 @@ Sets how long (in seconds) it takes the envelope to reach the maximum value.
 
 Release Time
 
-Sets how long (in seconds) it takes the envelope to fall from the maximum value.
+Sets how long (in seconds) it takes the envelope to fall from the maximum value. [0.001, 10.]
 
 ## See Also
 

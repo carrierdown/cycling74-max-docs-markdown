@@ -136,6 +136,16 @@ Toggles floating-point output from the `slider` object. The default is 0 (off).
 
 Default: `0`
 
+### inputrangemode `(int, get/set)`
+
+*Use Output Range for Input*
+
+Use Output Range for Input
+
+TEXT_HERE
+
+Default: `0`
+
 ### listmode `(int, get/set)`
 
 *List Output*

@@ -48,39 +48,39 @@
 				Number of filters
 			</digest>
 			<description>
-				The first argument specifies the number of filters (default 4, minimum 1, maximum 128 for <o>fffb~</o> and 1024 for <o>mcs.fffb~</o>).
+				Specify the number of filters (default 4, minimum 1, maximum 128 for <o>fffb~</o> and 1024 for <o>mcs.fffb~</o>).
 			</description>
 		</objarg>
 		<objarg name="1st-filter-frequency" optional="1" type="float">
 			<digest>
-				Frequency of the first filter
+				First filter frequency
 			</digest>
 			<description>
-				Three additional float arguments may be used to specify the frequency of the first filter, the ratio of frequencies between successive filters, and the Q factor for all of the filters.
+				Set the center frequency of the first filter.
 			</description>
 		</objarg>
-		<objarg name="filter-frequency-ratios (float)" optional="1" type="float">
+		<objarg name="filter-frequency-ratios" optional="1" type="float or symbol">
 			<digest>
-				TEXT_HERE
+				Ratio of frequencies for successive filters
 			</digest>
 			<description>
-				Following the initial first filter frequency, a list is used to specify the ratio of frequencies between successive filters.
+				Set the ratio of frequencies for successive filters. Use 'H' here to tune the filters to a harmonic series.
 			</description>
 		</objarg>
-		<objarg name="Q" optional="1" type="list">
+		<objarg name="Q" optional="1" type="float">
 			<digest>
 				Q factor for all filters
 			</digest>
 			<description>
-				Following the initial first filter frequency and frequency ratio arguments, a third argument specifies the Q applied to all filters.
+				Set the Q applied to all filters.
 			</description>
 		</objarg>
-		<objarg name="harmonic-series-flag (H)" optional="1" type="symbol">
+		<objarg name="gain" optional="1" type="float">
 			<digest>
-				Harmonic series flag
+				Gain for all filters
 			</digest>
 			<description>
-				If you use the letter H as the second argument rather than a float, the filters will be tuned to a harmonic series rather using frequency ratios.
+				Set the gain applied to all filters.
 			</description>
 		</objarg>
 	</objarglist>

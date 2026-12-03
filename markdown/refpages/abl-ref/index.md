@@ -1,6 +1,6 @@
 # Ableton DSP Object Reference
 
-74 objects.
+77 objects.
 
 - [abl.device.autofilter~](abl.device.autofilter~.md) — Classic analog filter emulation.
 - [abl.device.channeleq~](abl.device.channeleq~.md) — Semi-parametric 3-band channel EQ
@@ -12,10 +12,12 @@
 - [abl.device.echo~](abl.device.echo~.md) — Modulation delay
 - [abl.device.limiter~](abl.device.limiter~.md) — Limiter
 - [abl.device.redux~](abl.device.redux~.md) — Downsampling and bit-reduction effect
+- [abl.device.reverb2~](abl.device.reverb2~.md) — Feedback Delay Network Reverb
 - [abl.device.reverb~](abl.device.reverb~.md) — Plate reverb
 - [abl.device.roar~](abl.device.roar~.md) — Three-stage saturator
 - [abl.device.spectralresonator~](abl.device.spectralresonator~.md) — Spectral resonator
 - [abl.device.spectraltime~](abl.device.spectraltime~.md) — Spectral delay
+- [abl.device.stereocompressor~](abl.device.stereocompressor~.md) — Stereo Compressor
 - [abl.device.utility~](abl.device.utility~.md) — Swiss army knife for audio
 - [abl.dsp.alternate~](abl.dsp.alternate~.md) — Alternating modulator
 - [abl.dsp.basicshapes~](abl.dsp.basicshapes~.md) — Basic shape oscillator
@@ -28,6 +30,7 @@
 - [abl.dsp.darkhall~](abl.dsp.darkhall~.md) — Dark hall reverb
 - [abl.dsp.dfm~](abl.dsp.dfm~.md) — Digitally modeled analog lowpass filter
 - [abl.dsp.distortion~](abl.dsp.distortion~.md) — Guitar pedal distortion
+- [abl.dsp.djfilter~](abl.dsp.djfilter~.md) — DJ-style filter
 - [abl.dsp.doubler~](abl.dsp.doubler~.md) — Doubler
 - [abl.dsp.dualbasicshapes~](abl.dsp.dualbasicshapes~.md) — Dual basic shape oscillator
 - [abl.dsp.ensemble~](abl.dsp.ensemble~.md) — Ensemble

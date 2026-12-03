@@ -10,11 +10,11 @@ Conceptual topic guides — see [userguide/README.md](userguide/README.md).
 
 Per-object reference pages (inlets, outlets, arguments, messages, attributes):
 
-- [Ableton DSP](refpages/abl-ref/index.md) — 74 objects
-- [Jitter (Video/Matrix)](refpages/jit-ref/index.md) — 210 objects
+- [Ableton DSP](refpages/abl-ref/index.md) — 77 objects
+- [Jitter (Video/Matrix)](refpages/jit-ref/index.md) — 212 objects
 - [Max for Live](refpages/m4l-ref/index.md) — 37 objects
 - [Max](refpages/max-ref/index.md) — 473 objects
-- [MSP (Audio)](refpages/msp-ref/index.md) — 454 objects
+- [MSP (Audio)](refpages/msp-ref/index.md) — 456 objects
 
 ---
 

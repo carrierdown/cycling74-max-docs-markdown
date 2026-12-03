@@ -50,7 +50,7 @@ Clear the matrix or texture image from the background, replacing with the `erase
 
 Mouse events and double-click to bring window to front
 
-Mouse events and double-click to bring window to front.
+Double-click on the object box brings the window to front, and mouse events on the window are reported out the dump outlet preceded by the symbol `mouse` when the left mouse button is down, or `mouseidle` if `idlemouse` is enabled via the `sendwindow` message. The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 
 ### `draw`
 
@@ -455,7 +455,7 @@ Window position is specified in pixels by an x and y offset value in global coor
 
 Enable window visibility
 
-Enable window visibility (default = 1).
+Enable window visibility (default = 1). When visibility is disabled window attributes have no effect. These include `size`, `windowposition`, `floating`, `border` and `fullscreen`. To set the output texture dimensions when invisible use the `dim` attribute.
 
 ## See Also
 

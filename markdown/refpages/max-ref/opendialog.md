@@ -65,7 +65,7 @@ The word `set`, followed by one or more [four-letter filetype codes](filetypes) 
 
 Specifies a file path to use when the dialog is opened
 
-Specifies a file path to use when the standard dialog window is opened with the `bang` message, if the path is valid. Omitting the `filepath` argument unsets any path previously set.
+Specifies a directory path to use when the standard dialog window is opened with the `bang` message, if the path is valid. Omitting the `filepath` argument unsets any path previously set.
 
 ### `sound`
 

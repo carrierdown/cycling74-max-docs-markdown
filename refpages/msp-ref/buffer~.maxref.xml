@@ -162,13 +162,24 @@
 		</method>
 		<method name="crop">
 			<arglist>
-				<arg name="start and end times" optional="0" type="list" />
+				<arg name="start and end times (ms)" optional="0" type="list" />
 			</arglist>
 			<digest>
 				Trim the <o>buffer~</o> contents to new start and end points
 			</digest>
 			<description>
 				The <m>crop</m> message, followed by two numbers that specify start and end time in milliseconds, will trim the audio data in the buffer. It resizes the buffer~ to the selection length.
+			</description>
+		</method>
+		<method name="crop_samples">
+			<arglist>
+				<arg name="start and end times (samples)" optional="0" type="list" />
+			</arglist>
+			<digest>
+				Trim the <o>buffer~</o> contents to new start and end points (as samples)
+			</digest>
+			<description>
+				The <m>crop</m> message, followed by two numbers that specify start and end time in samples, will trim the audio data in the buffer. It resizes the buffer~ to the selection length.
 			</description>
 		</method>
 		<method name="(mouse)">
@@ -371,6 +382,44 @@
 				The <m>replace</m> message is equivalent to the <m>read</m> message with a negative duration argument.
 			</description>
 		</method>
+		<method name="replacechannel">
+			<arglist>
+				<arg name="dst channel" optional="0" type="int" />
+				<arg name="src file" optional="1" type="symbol" />
+				<arg name="src channel" optional="1" type="int" />
+				<arg name="src offset (ms)" optional="1" type="float" units="milliseconds" />
+				<arg name="src duration (ms)" optional="1" type="float" untils="milliseconds" />
+				<arg name="resize to src duration flag" optional="1" type="int" />
+			</arglist>
+			<digest>
+				Replace the contents of an existing channel with data from another source
+			</digest>
+			<description>
+				The <m>replacechannel</m> message can be used to copy data from one channel to another in a single buffer, or to copy data from an external file to a channel in the current buffer (if the <m>src file</m> argument is specified). Data is copied to the beginning of the specified <m>dst channel</m> and existing contents are zeroed.
+				<br />
+				<br />
+				Optional arguments specify an offset into the source data, and a duration (in milliseconds). An optional flag determines whether the buffer will be resized to the length of the source data, or left as-is.
+			</description>
+		</method>
+		<method name="replacechannel_samples">
+			<arglist>
+				<arg name="dst channel" optional="0" type="int" />
+				<arg name="src file" optional="1" type="symbol" />
+				<arg name="src channel" optional="1" type="int" />
+				<arg name="src offset (ms)" optional="1" type="int" units="samples" />
+				<arg name="src duration (ms)" optional="1" type="int" untils="samples" />
+				<arg name="resize to src duration flag" optional="1" type="int" />
+			</arglist>
+			<digest>
+				Replace the contents of an existing channel with data from another source (samples)
+			</digest>
+			<description>
+				The <m>replacechannel</m> message can be used to copy data from one channel to another in a single buffer, or to copy data from an external file to a channel in the current buffer (if the <m>src file</m> argument is specified). Data is copied to the beginning of the specified <m>dst channel</m> and existing contents are zeroed.
+				<br />
+				<br />
+				Optional arguments specify an offset into the source data, and a duration (in samples). An optional flag determines whether the buffer will be resized to the length of the source data, or left as-is.
+			</description>
+		</method>
 		<method name="samptype">
 			<arglist>
 				<arg name="sample-type" optional="0" type="symbol" />
@@ -438,6 +487,32 @@
 			</digest>
 			<description>
 				The word <m>sizeinsamps</m>, followed by a duration in samples, sets the size of the <o>buffer~</o> object's sample memory. This limits the amount of data that can be stored, unless this size limitation is overridden by a <m>replace</m> message or a duration argument in a <m>read</m> message.
+			</description>
+		</method>
+		<method name="trim">
+			<arglist>
+				<arg name="start-pad-in-ms" type="float" optional="1" units="milliseconds" />
+				<arg name="end-pad-in-ms" type="float" optional="1" units="milliseconds" />
+				<arg name="reference-channel" type="int" optional="1" />
+			</arglist>
+			<digest>
+				Trim leading and trailing silence from the <o>buffer~</o> contents with optional silence padding.
+			</digest>
+			<description>
+				The <m>trim</m> message, followed by two optional numbers that specify the duration of silence padding (start and end) in milliseconds, and an optional number specifying the channel to analyze (no channel provided: analyze all channels), will trim the audio data in the buffer, removing any silence at the start and end. If padding is specified, silence is added to the beginning and/or end. The buffer~ will be resized to the trimmed audio, plus any padding.
+			</description>
+		</method>
+		<method name="trim_samples">
+			<arglist>
+				<arg name="start-pad-in-samples" type="int" optional="1" units="samples" />
+				<arg name="end-pad-in-samples" type="int" optional="1" units="samples" />
+				<arg name="reference-channel" type="int" optional="1" />
+			</arglist>
+			<digest>
+				Trim leading and trailing silence from the <o>buffer~</o> contents with optional silence padding (in samples).
+			</digest>
+			<description>
+				The <m>trim</m> message, followed by two optional numbers that specify the duration of silence padding (start and end) in samples, and an optional number specifying the channel to analyze (no channel provided: analyze all channels), will trim the audio data in the buffer, removing any silence at the start and end. If padding is specified, silence is added to the beginning and/or end. The buffer~ will be resized to the trimmed audio, plus any padding.
 			</description>
 		</method>
 		<method name="wclose">
@@ -794,6 +869,17 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Rate" />
+			</attributelist>
+		</attribute>
+		<attribute name="url" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Remote URL
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Remote URL" />
 			</attributelist>
 		</attribute>
 	</attributelist>

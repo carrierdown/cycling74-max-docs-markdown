@@ -84,11 +84,11 @@ Offset event positions
 
 The message `delay` followed by a number will move the entire sequence of recorded note values over with the first note of the sequence beginning at the specified number.
 
-### `export time file-format`
+### `export filename? time? file-format? tempo?`
 
 Write a Standard MIDI File to disk
 
-Same as `write`.
+Similar to `write`, but additional arguments are available. If the first argument is non-zero, the file will be saved with time represented in milliseconds rather than as bars, beats, and ticks in a certain tempo. If the argument is 0 or not present, the file is saved as beats. The second argument indicates the MIDI file format: Type 0 (all notes on a single track); or Type 1 (multi-track format, using the track parameter to separate the notes). If the optional `tempo` argument is provided, that value will be written to the file, as well (a tempo will always be written to multi-track files; if no tempo is provided, no tempo will be specified in a Type 0 file, but a default tempo of 120 bpm will be used to calculate the beat offsets of the events). Starting in Max 9.1.0, a `time` argument of `2` will export Standard MIDI Files using the millisecond times as specified in the `detonate` object. Previously, all times were multiplied by two for legacy interoperability with Pd's `explode` object.
 
 ### `follow pitch`
 
@@ -102,7 +102,7 @@ Find and start following from a specific event
 
 The word `followat`, followed by a pitch, a velocity, and a MIDI channel number, causes `detonate` to look for a note event with those attributes in its stored score. If such a note is found, `detonate` commences score-following from the next event onward. If not, it simply prints `detonate: note not found` in the Max Console.
 
-### `import filename`
+### `import filename? time?`
 
 Load a Standard MIDI File
 
@@ -180,11 +180,11 @@ Set score following behavior
 
 The word `params`, followed by three numbers, modifies the score-following behavior of `detonate` for cases when the received pitch does not match the pitch of the current note in the score. The first number tells `detonate` how many errors to tolerate before moving ahead in the score. The second number tells how many milliseconds to move ahead in the score when too many errors have occurred. The third number, if non-zero, tells `detonate` to treat a received pitch that is an octave too high or too low as if it were a match. For example, the message `params 3 1000 1` means to allow three successive errors (with octave displacements considered to be a match) before moving ahead one second in the score and resuming. By default, `detonate` allows 2 errors before moving ahead 200 milliseconds, and does not consider octave pitch displacements to be a match for the stored note.
 
-### `read filename`
+### `read filename? time?`
 
 Load a Standard MIDI File
 
-The word `read` by itself opens a dialog for loading in a standard MIDI file as contents of the `detonate` score. If `read` is followed by the name of a MIDI file in Max's search path, that file is read in directly without opening a dialog box. The `read` message can also be followed by a number which--if non-zero--causes the time values in the file to be interpreted as milliseconds rather than as bars, beats and ticks at a certain tempo. If the number is 0 or not present, the times are read as bars and beats.
+The word `read` by itself opens a dialog for loading in a standard MIDI file as contents of the `detonate` score. If `read` is followed by the name of a MIDI file in Max's search path, that file is read in directly without opening a dialog box. The `read` message can also be followed by a number which--if non-zero--causes the time values in the file to be interpreted as milliseconds rather than as bars, beats and ticks at a certain tempo. If the number is 0 or not present, the times are read as bars and beats. Starting in Max 9.1.0, a `time` argument of `2` will import a Standard MIDI File using the millisecond times as specified. Previously, all such times were divided by two for legacy interoperability with Pd's `explode` object.
 
 ### `record`
 
@@ -240,17 +240,17 @@ Close the editing window
 
 Closes a previously opened editing window.
 
-### `write filename? time? file-format?`
+### `write filename? tempo?`
 
 Write a Standard MIDI File to disk
 
-Opens a dialog for saving the contents of `detonate` as a standard MIDI file. The word `write` may optionally be followed by up to two numbers. If the first number is non-zero, the file will be saved with time represented in milliseconds rather than as bars, beats, and ticks in a certain tempo. If the number is 0 or not present, the file is saved as beats. The second number indicates the MIDI file format: 0 (all notes on a single track) o multi-track format, using the track parameter to separate the notes). The contents of `detonate` are also saved as part of the patch, when the patch is saved.
+With no argument, the `write` message opens a dialog for saving the contents of `detonate` as a standard MIDI file. The word `write` may optionally be followed by a symbol, in which case the contents of `detonate` will be written to the named file, and no dialog will be displayed. Single-track contents will be saved as a Type 0 MIDI file, while multi-track data will be saved as a Type 1 file. If the optional `tempo` argument is provided, that value will be written to the file, as well (a tempo will always be written to multi-track files; if no tempo is provided, no tempo will be specified in a Type 0 file, but a default tempo of 120 bpm will be used to calculate the beat offsets of the events). The contents of `detonate` are saved as part of the patcher, when the patcher is saved.
 
 ### `writemax filename?`
 
 Write a Max text file to disk
 
-The message `writemax` followed by a symbol, saves the patch as a Max text file named after the symbol.
+The message `writemax` followed by a symbol, saves the contents of `detonate` as a Max text file named after the symbol.
 
 ## See Also
 

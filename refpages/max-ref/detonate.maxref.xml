@@ -253,14 +253,19 @@
 		</method>
 		<method name="export">
 			<arglist>
-				<arg name="time" optional="0" type="int" />
-				<arg name="file-format" optional="0" type="int" />
+				<arg name="filename" optional="1" type="symbol" />
+				<arg name="time" optional="1" type="int" />
+				<arg name="file-format" optional="1" type="int" />
+				<arg name="tempo" optional="1" type="float" />
 			</arglist>
 			<digest>
 				Write a Standard MIDI File to disk
 			</digest>
 			<description>
-				Same as <m>write</m>.
+				Similar to <m>write</m>, but additional arguments are available. If the first argument is non-zero, the file will be saved with time represented in milliseconds rather than as bars, beats, and ticks in a certain tempo. If the argument is 0 or not present, the file is saved as beats. The second argument indicates the MIDI file format: Type 0 (all notes on a single track); or Type 1 (multi-track format, using the track parameter to separate the notes). If the optional <m>tempo</m> argument is provided, that value will be written to the file, as well (a tempo will always be written to multi-track files; if no tempo is provided, no tempo will be specified in a Type 0 file, but a default tempo of 120 bpm will be used to calculate the beat offsets of the events).
+				<br />
+				<br />
+				Starting in Max 9.1.0, a <m>time</m> argument of <m>2</m> will export Standard MIDI Files using the millisecond times as specified in the <o>detonate</o> object. Previously, all times were multiplied by two for legacy interoperability with Pd's <m>explode</m> object.
 			</description>
 		</method>
 		<method name="follow">
@@ -289,7 +294,8 @@
 		</method>
 		<method name="import">
 			<arglist>
-				<arg name="filename" optional="0" type="list" />
+				<arg name="filename" optional="1" type="symbol" />
+				<arg name="time" optional="1" type="int" />
 			</arglist>
 			<digest>
 				Load a Standard MIDI File
@@ -435,13 +441,17 @@
 		</method>
 		<method name="read">
 			<arglist>
-				<arg name="filename" optional="0" type="list" />
+				<arg name="filename" optional="1" type="symbol" />
+				<arg name="time" optional="1" type="int" />
 			</arglist>
 			<digest>
 				Load a Standard MIDI File
 			</digest>
 			<description>
 				The word <m>read</m> by itself opens a dialog for loading in a standard MIDI file as contents of the <o>detonate</o> score. If <m>read</m> is followed by the name of a MIDI file in Max's search path, that file is read in directly without opening a dialog box. The <m>read</m> message can also be followed by a number which--if non-zero--causes the time values in the file to be interpreted as milliseconds rather than as bars, beats and ticks at a certain tempo. If the number is 0 or not present, the times are read as bars and beats.
+				<br />
+				<br />
+				Starting in Max 9.1.0, a <m>time</m> argument of <m>2</m> will import a Standard MIDI File using the millisecond times as specified. Previously, all such times were divided by two for legacy interoperability with Pd's <m>explode</m> object.
 			</description>
 		</method>
 		<method name="record">
@@ -545,14 +555,16 @@
 		<method name="write">
 			<arglist>
 				<arg name="filename" optional="1" type="symbol" />
-				<arg name="time" optional="1" type="int" />
-				<arg name="file-format" optional="1" type="int" />
+				<arg name="tempo" optional="1" type="float" />
 			</arglist>
 			<digest>
 				Write a Standard MIDI File to disk
 			</digest>
 			<description>
-				Opens a dialog for saving the contents of <o>detonate</o> as a standard MIDI file. The word <m>write</m> may optionally be followed by up to two numbers. If the first number is non-zero, the file will be saved with time represented in milliseconds rather than as bars, beats, and ticks in a certain tempo. If the number is 0 or not present, the file is saved as beats. The second number indicates the MIDI file format: 0 (all notes on a single track) o multi-track format, using the track parameter to separate the notes). The contents of <o>detonate</o> are also saved as part of the patch, when the patch is saved.
+				With no argument, the <m>write</m> message opens a dialog for saving the contents of <o>detonate</o> as a standard MIDI file. The word <m>write</m> may optionally be followed by a symbol, in which case the contents of <o>detonate</o> will be written to the named file, and no dialog will be displayed. Single-track contents will be saved as a Type 0 MIDI file, while multi-track data will be saved as a Type 1 file. If the optional <m>tempo</m> argument is provided, that value will be written to the file, as well (a tempo will always be written to multi-track files; if no tempo is provided, no tempo will be specified in a Type 0 file, but a default tempo of 120 bpm will be used to calculate the beat offsets of the events).
+				<br />
+				<br />
+				The contents of <o>detonate</o> are saved as part of the patcher, when the patcher is saved.
 			</description>
 		</method>
 		<method name="writemax">
@@ -563,7 +575,7 @@
 				Write a Max text file to disk
 			</digest>
 			<description>
-				The message <m>writemax</m> followed by a symbol, saves the patch as a Max text file named after the symbol.
+				The message <m>writemax</m> followed by a symbol, saves the contents of <o>detonate</o> as a Max text file named after the symbol.
 			</description>
 		</method>
 	</methodlist>

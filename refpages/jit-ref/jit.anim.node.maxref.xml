@@ -664,6 +664,38 @@
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Scale" />
 			</attributelist>
 		</attribute>
+		<attribute name="scalemode" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Determines which axes inherited <at>parentscale</at> is applied along
+			</digest>
+			<description>
+				Determines which axes the inherited <at>parentscale</at> is applied along when <at>inherit_scale</at> is enabled (default = local). Has no effect when <at>inherit_scale</at> is disabled or when this node has no parent.
+			</description>
+			<attributelist>
+				<attribute name="enumvals" get="1" set="1" type="atom" size="2">
+					<enumlist>
+						<enum name="local">
+							<digest>
+								Inherited scale applied along this node's local (rotated) axes
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="parent">
+							<digest>
+								Inherited scale applied along the parent's axes
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+					</enumlist>
+				</attribute>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Scale Mode" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enum" />
+			</attributelist>
+		</attribute>
 		<attribute name="transform" get="1" set="1" type="float" size="16">
 			<digest>
 				Full local transform

@@ -31,9 +31,9 @@ Stop recording
 
 Stop recording.
 
-### `write movie-name? FPS codec quality timescale`
+### `write movie-name? codec`
 
-Writes the sequence of incoming Jitter matrices to a disk file as a movie. The default is to write a `30` fps `raw` codec `max` quality file with a timescale of `600`. The following list of codecs is deprecated (retained for reference). See `codeclist` for the preferred method to list valid system codecs. *The available codec types are `raw`, `cinepak`, `graphics`, `animation`, `video`, `componentvideo`, `jpeg`, `mjpega`, `mjpegb`, `sgi`, `planarrgb`, `macpaint`, `gif`, `photocd`, `qdgx`, `avrjpeg`, `opendmljpeg`, `bmp`, `winraw`, `vector`, `qd`, `h261`, `h263`, `dvntsc`, `dvpal`, `dvprontsc`, `dvpropal`, `flc`, `targa`, `png`, `tiff`, `componentvideosigned`, `componentvideounsigned`, `cmyk`, `microsoft`, `sorenson`, `indeo4`, `argb64`, `rgb48`, `alphagrey32`, `grey16`, `mpegyuv420`, `yuv420`, `sorensonyuv9` and `mpeg4`.* The available codec quality settings are `lossless`, `max`, `min`, `low`, `normal`, or `high`. Note that minimum quality is, in many cases, the codec's default quality. Use "low" quality for consistent results.
+Writes the sequence of incoming Jitter matrices to a disk file as a movie. See the `codec` attribute for supported codecs.
 
 ## Jitter Messages
 
@@ -61,7 +61,7 @@ Adapt output matrix dimensions to matrix input. If dimension arguments provided,
 
 Set movie codec for recording
 
-Set movie codec for recording (default = prores4444).
+Set movie codec for recording. The possible values depend on the enabled [video engine](jitter/video_engine).
 
 Values:
 - `jpeg` — TEXT_HERE
@@ -83,7 +83,7 @@ The portion of the output matrix written to by the input frame (default = 0 0 (m
 
 Video engine backend.
 
-Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include `avf` (Mac only), and `qt`.
+Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the [Video Engine](jitter/video_engine) Max preference.
 
 ### fps `(int, get/set)`
 
@@ -147,6 +147,7 @@ Source rect flag (default = 0) When the flag is set, the `srcrect` attributes ar
 
 ## See Also
 
-- [jit.qt.grab](jit.qt.grab.md)
-- [jit.qt.movie](jit.qt.movie.md)
-- [jit.qt.record](jit.qt.record.md)
+- [jit.movie](jit.movie.md)
+- [jit.movie~](jit.movie~.md)
+- [jit.record](jit.record.md)
+- [jit.grab](jit.grab.md)

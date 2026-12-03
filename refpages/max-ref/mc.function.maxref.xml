@@ -1108,7 +1108,7 @@
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Behavior" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
-				<attribute name="enumvals" get="1" set="1" type="atom" size="2">
+				<attribute name="enumvals" get="1" set="1" type="atom" size="3">
 					<enumlist>
 						<enum name="Free">
 							<digest>
@@ -1119,6 +1119,14 @@
 							</description>
 						</enum>
 						<enum name="Shift">
+							<digest>
+								TEXT_HERE
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="Reorder">
 							<digest>
 								TEXT_HERE
 							</digest>

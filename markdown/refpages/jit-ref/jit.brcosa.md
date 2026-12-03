@@ -70,4 +70,3 @@ Saturation (default = 1.) Values below 1. (to 0.) decrease saturation, bringing 
 - [jit.op](jit.op.md)
 - [jit.scalebias](jit.scalebias.md)
 - [jit.traffic](jit.traffic.md)
-- [jit.qt.effect](jit.qt.effect.md)

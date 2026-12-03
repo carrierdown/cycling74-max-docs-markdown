@@ -168,5 +168,6 @@ Sets the [style](styles) to be applied to the object. Styles can be set using th
 - [comment](comment.md)
 - [itoa](itoa.md)
 - [jit.cellblock](jit.cellblock.md)
+- [messageview](messageview.md)
 - [prepend](prepend.md)
 - [receive](receive.md)

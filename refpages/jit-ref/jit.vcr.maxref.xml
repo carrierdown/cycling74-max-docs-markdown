@@ -99,23 +99,11 @@
 		<method name="write">
 			<arglist>
 				<arg name="movie-name" optional="1" type="symbol" />
-				<arg name="FPS" type="float" />
 				<arg name="codec" type="symbol" />
-				<arg name="quality" type="symbol" />
-				<arg name="timescale" type="int" />
 			</arglist>
 			<digest />
 			<description>
-				Writes the sequence of incoming Jitter matrices to a disk file as a movie. The default is to write a <m>30.</m> fps <m>raw</m> codec <m>max</m> quality file with a timescale of <m>600</m>.				<p>
-					The following list of codecs is deprecated (retained for reference). See <at>codeclist</at> for the preferred method to list valid system codecs.
-					<br />
-					<i>The available codec types are <m>raw</m>, <m>cinepak</m>, <m>graphics</m>, <m>animation</m>, <m>video</m>, <m>componentvideo</m>, <m>jpeg</m>, <m>mjpega</m>, <m>mjpegb</m>, <m>sgi</m>, <m>planarrgb</m>, <m>macpaint</m>, <m>gif</m>, <m>photocd</m>, <m>qdgx</m>, <m>avrjpeg</m>, <m>opendmljpeg</m>, <m>bmp</m>, <m>winraw</m>, <m>vector</m>, <m>qd</m>, <m>h261</m>, <m>h263</m>, <m>dvntsc</m>, <m>dvpal</m>, <m>dvprontsc</m>, <m>dvpropal</m>, <m>flc</m>, <m>targa</m>, <m>png</m>, <m>tiff</m>, <m>componentvideosigned</m>, <m>componentvideounsigned</m>, <m>cmyk</m>, <m>microsoft</m>, <m>sorenson</m>, <m>indeo4</m>, <m>argb64</m>, <m>rgb48</m>, <m>alphagrey32</m>, <m>grey16</m>, <m>mpegyuv420</m>, <m>yuv420</m>, <m>sorensonyuv9</m> and <m>mpeg4</m>.</i> 
-				</p>
-				<p>
-					The available codec quality settings are <m>lossless</m>, <m>max</m>, <m>min</m>, <m>low</m>, <m>normal</m>, or <m>high</m>.					<br />
-					<br />
-					Note that minimum quality is, in many cases, the codec's default quality. Use &quot;low&quot; quality for consistent results.
-				</p>
+				Writes the sequence of incoming Jitter matrices to a disk file as a movie. See the <at>codec</at> attribute for supported codecs.
 			</description>
 		</method>
 	</methodlist>
@@ -145,7 +133,7 @@
 				Set movie codec for recording
 			</digest>
 			<description>
-				Set movie codec for recording (default = prores4444).
+				Set movie codec for recording. The possible values depend on the enabled <link type="userguide" name="jitter/video_engine">video engine</link>.
 			</description>
 			<attributelist>
 				<attribute name="enumvals" get="1" set="1" type="atom" size="4">
@@ -207,7 +195,7 @@
 				Video engine backend.
 			</digest>
 			<description>
-				Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include <ar>avf</ar> (Mac only), and <ar>qt</ar>.
+				Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the <link type="userguide" name="jitter/video_engine">Video Engine</link> Max preference.
 			</description>
 			<attributelist>
 				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="7.0.0" />
@@ -329,8 +317,9 @@
 	</examplelist>
 	<!--SEEALSO-->
 	<seealsolist>
-		<seealso display="jit.grab" name="jit.qt.grab" />
-		<seealso display="jit.movie" name="jit.qt.movie" />
-		<seealso display="jit.record" name="jit.qt.record" />
+		<seealso name="jit.movie" />
+		<seealso name="jit.movie~" />
+		<seealso name="jit.record" />
+		<seealso name="jit.grab" />
 	</seealsolist>
 </c74object>

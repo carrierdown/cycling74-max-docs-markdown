@@ -99,7 +99,10 @@
 				Mouse events and double-click to bring window to front
 			</digest>
 			<description>
-				Mouse events and double-click to bring window to front.
+				Double-click on the object box brings the window to front, and mouse events on the window are reported out the dump outlet preceded by the symbol <m>mouse</m> when the left mouse button is down, or <m>mouseidle</m> if <at>idlemouse</at> is enabled via the <m>sendwindow</m> message.
+				<br />
+				<br />
+				The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 			</description>
 		</method>
 		<method name="draw">
@@ -746,7 +749,7 @@
 				Enable window visibility
 			</digest>
 			<description>
-				Enable window visibility (default = 1).
+				Enable window visibility (default = 1). When visibility is disabled window attributes have no effect. These include <at>size</at>, <at>windowposition</at>, <at>floating</at>, <at>border</at> and <at>fullscreen</at>. To set the output texture dimensions when invisible use the <at>dim</at> attribute.
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Visible" />

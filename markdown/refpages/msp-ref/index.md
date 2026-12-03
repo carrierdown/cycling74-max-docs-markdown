@@ -1,6 +1,6 @@
 # MSP (Audio) Object Reference
 
-454 objects.
+456 objects.
 
 - [2d.wave~](2d.wave~.md) — Two-dimensional wavetable
 - [abs~](abs~.md) — Absolute value of a signal
@@ -53,6 +53,7 @@
 - [/~](div~.md) — Divide one signal by another
 - [downsamp~](downsamp~.md) — Downsample a signal
 - [dspstate~](dspstate~.md) — Report current DSP settings
+- [dspstress~](dspstress~.md) — TEXT_HERE
 - [dsptime~](dsptime~.md) — Report milliseconds of audio processed
 - [edge~](edge~.md) — Detect logical signal transitions
 - [==~](equals~.md) — Is equal to, comparison of two signals
@@ -131,6 +132,7 @@
 - [mc.bitnot~](mc.bitnot~.md) — Bitwise inversion of a floating point signal (multichannel)
 - [mc.bitor~](mc.bitor~.md) — Bitwise or-operation of floating point signals (multichannel)
 - [mc.bitsafe~](mc.bitsafe~.md) — Replace NaN and infinite signal values with 0 (multichannel)
+- [mc.bitshift~](mc.bitshift~.md) — Bit shifting for floating point signals (multichannel)
 - [mc.bitxor~](mc.bitxor~.md) — Bitwise exclusive-or-operation of floating point signals (multichannel)
 - [mc.buffir~](mc.buffir~.md) — buffer-based FIR filter (multichannel)
 - [mc.cartopol~](mc.cartopol~.md) — Signal Cartesian to Polar coordinate conversion (multichannel)

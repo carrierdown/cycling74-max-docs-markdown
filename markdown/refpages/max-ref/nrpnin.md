@@ -57,9 +57,15 @@ The message `set` without any arguments, or with an argument of `-1`, will cause
 
 High resolution value mode
 
-When enabled, `nrpnin` expects high resolution, 14-bit values from the non-registered parameter. If you know that the parameter you are monitoring only transmits 7-bit values using the MSB, set `hires` to `0` to avoid inaccurate output from the object. If the parameter you are monitoring transmits 'high resolution' 7-bit values using an MSB of 0 and a value in the LSB, this setting will have no effect.
+Determines how the object responds to differently formatted input
 
 Default: `1`
+
+Values:
+- `Off` — Off
+- `MSB first` — MSB first (default)
+- `MSB output` — MSB output
+- `Output any` — Output any
 
 ### permissive `(int, get/set)`
 

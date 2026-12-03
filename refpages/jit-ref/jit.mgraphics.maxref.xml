@@ -1091,6 +1091,15 @@
 				Set the source color transform's offset values.
 			</description>
 		</method>
+		<method name="updatetextfield">
+			<arglist />
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 		<method name="user_to_device">
 			<arglist>
 				<arg name="x" type="float" />

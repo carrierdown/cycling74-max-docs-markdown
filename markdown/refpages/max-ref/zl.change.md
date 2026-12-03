@@ -30,7 +30,9 @@ Sets the initial list to compare input with.
 
 ### `bang`
 
-TEXT_HERE
+Repeat previous input to left inlet
+
+Repeats the previously input list to the left inlet.
 
 ### `int ARG_NAME_0`
 

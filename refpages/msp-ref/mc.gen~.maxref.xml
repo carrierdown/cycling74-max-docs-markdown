@@ -295,7 +295,7 @@
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</attribute>
-		<attribute name="gen" get="1" set="1" type="symbol" size="1">
+		<attribute name="gen" get="1" set="1" type="symbol" size="1" alias="file">
 			<digest>
 				Gen patcher name to load from disk
 			</digest>
@@ -353,7 +353,7 @@
 	<!--SEEALSO-->
 	<seealsolist>
 		<seealso type="userguide" name="gen/gen_common_operators" display="Gen Common Operators" />
-		<seealso type="userguide" name="gen/gen_overview" display="Gen Overview" />
+		<seealso type="userguide" name="gen/_gen_overview" display="Gen Overview" />
 		<seealso type="userguide" name="gen/gen~_operators" display="gen~ Operators" />
 		<seealso name="mcs.gen~" />
 		<seealso name="mc.gen~" />

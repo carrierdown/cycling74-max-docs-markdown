@@ -123,12 +123,30 @@
 				TEXT_HERE
 			</description>
 		</method>
+		<method name="clear">
+			<arglist />
+			<digest>
+				Set all dictionary keys to <m>*</m> (wildcard)
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 		<method name="dictionary">
 			<arglist>
 				<arg name="value" optional="0" type="symbol" />
 			</arglist>
 			<digest>
 				Define the value for the key associated with the inlet
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
+		<method name="reset">
+			<arglist />
+			<digest>
+				Restore dictionary to its original state (before any values were changed or keys appended)
 			</digest>
 			<description>
 				TEXT_HERE

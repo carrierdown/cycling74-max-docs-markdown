@@ -7,7 +7,7 @@ description: "How to customize the appearance of Max UI objects, using jspainter
 
 In addition to creating a completely new object by writing your own [Max External](./externals.md), you can also customize the appearance of Max objects using JavaScript. If you want to change the look of an existing user interface object, you can set its `@jspainter` attribute to a JavaScript file with your custom drawing code. If you want to create a UI object with custom behavior, you can use the [jsui](/reference/jsui) object, which combines the [js](/reference/js) object with a context you can draw to. Most custom drawing uses the **MGraphics** API for "painter's canvas" style drawing, and in fact this in the only drawing API available with `@jspainter`. With [jsui](/reference/jsui) you can use either **MGraphics** or the older **Sketch** API, which wraps a lower-level OpenGL 2.1 drawing context.
 
-## Customzing Existing UI Objects
+## Customizing Existing UI Objects
 
 To customize the appearance of an existing Max object, set the `@jspainterfile` attribute of that object to a JavaScript file containing JavaScript drawing code.
 
@@ -20,9 +20,7 @@ function paint() {
   var viewsize = mgraphics.size;
   var width = viewsize[0];
   var height = viewsize[1];
-  mgraphics.set_source_rgba(
-    box.getattr("bgcolor")
-  );
+  mgraphics.set_source_rgba(box.getattr("bgcolor"));
   mgraphics.rectangle(0, 0, width, height);
   mgraphics.fill();
 }
@@ -64,25 +62,25 @@ This can be useful if you want to look up an object's attribute name based on it
 ```js
 // Solid-color toggle, using theme colors
 function paint() {
-    var val = box.getvalueof(); // this is an array of size 1
-    var isToggleOn = val[0] > 0;
-    var viewsize = mgraphics.size;
-    var width = viewsize[0];
-    var height = viewsize[1];
+  var val = box.getvalueof(); // this is an array of size 1
+  var isToggleOn = val[0] > 0;
+  var viewsize = mgraphics.size;
+  var width = viewsize[0];
+  var height = viewsize[1];
 
-    var onColorName = box.attrname_forstylemap("color");
-    var offColorName = box.attrname_forstylemap("elementcolor");
-    var oncolor = box.getattr(onColorName);
-    var offcolor = box.getattr(offColorName);
+  var onColorName = box.attrname_forstylemap("color");
+  var offColorName = box.attrname_forstylemap("elementcolor");
+  var oncolor = box.getattr(onColorName);
+  var offcolor = box.getattr(offColorName);
 
-    if (isToggleOn) {
-      mgraphics.set_source_rgba(oncolor);
-    } else {
-      mgraphics.set_source_rgba(offcolor);
-    }
-    mgraphics.rectangle(0, 0, width, height);
-    mgraphics.fill();
+  if (isToggleOn) {
+    mgraphics.set_source_rgba(oncolor);
+  } else {
+    mgraphics.set_source_rgba(offcolor);
   }
+  mgraphics.rectangle(0, 0, width, height);
+  mgraphics.fill();
+}
 ```
 
 ### Calling the original `paint` function
@@ -108,6 +106,87 @@ function paint() {
   mgraphics.set_source_rgba(bordercolor);
   mgraphics.rectangle(0.5, 0.5, width - 1, height - 1);
   mgraphics.stroke();
+}
+```
+
+Note that calling `parentpaint` can recalculate custom automation dot positions, so any custom values to the [automationpoint attribute](#customizing-the-automation-dot-behavior) should be set after calling `parentpaint`.
+
+### Hidden jspainter attributes
+
+To make customizing parameter control objects more flexible, a number of object attributes can be set only from jspainter code. These attributes are not visible in the inspector.
+
+#### Customizing the focus border
+
+- `"jspainterfocus", -1 | 0 | 1` - read and write. Assuming the control is focussed / selected:
+
+  - `-1` (default): uses default / legacy behavior:
+
+    - For live.gain/slider/dial, the original focus border is always drawn, regardless of whether `parentpaint` is called.
+    - For other objects, the original focus border is drawn only when `parentpaint` is called.
+  - `0`: never draws the original focus border, even when calling `parentpaint`. Only works for live.gain/slider/dial.
+  - `1`: always draws a focus border, even if `parentpaint` is not called. Note that this draws a standard focus border of four corners, always using the `focusbordercolor` color attribute, regardless of the object type or its `appearance` attribute.
+- `"hasfocus", 0 | 1` - read only. Returns `1` if the user currently has this parameter control focussed / selected or `0` otherwise.
+
+For example, this draws a heavy 4 pixels thick focus frame instead of the standard one:
+
+```js
+// Don't draw the standard focus border, even when using parentpaint
+box.setattr("jspainterfocus", 0);
+
+function paint() {
+  var focusBorderColor = box.getattr("focusbordercolor");
+  var width = mgraphics.size[0];
+  var height = mgraphics.size[1];
+
+  mgraphics.parentpaint();
+
+  if (box.getattr("hasfocus")) {
+    // Draw extra heavy focus frame
+    mgraphics.set_source_rgba(focusBorderColor);
+    mgraphics.set_line_width(4);
+    mgraphics.rectangle(2, 2, width - 4, height - 4);
+    mgraphics.stroke();
+  }
+}
+```
+
+#### Customizing the automation dot behavior
+
+Controls how the automation, modulation, and macro dots are shown when a parameter is automated, modulated or assigned to a macro knob.
+
+- `"jspainterautomation", -1 | 0 | 1` - read and write.
+
+  - `-1` (default): dots are drawn only when using `parentpaint`.
+  - `0`: dots are never drawn, allowing the jspainter script to draw custom dots, even when `parentpaint` is used.
+  - `1`: dots are always drawn, regardless of whether `parentpaint` is used.
+- `"automationpoint", x, y` - read and write. Set the position of the upper-left corner of the dots.
+
+  - Note: calling `parentpaint` can recalculate this position. For a custom dots position, make sure to update the `automationpoint` value *after* calling `parentpaint`.
+- `isautomated, 0 | 1` - read only. Returns `1` if automation is applied to the parameter or `0` otherwise.
+- `ismodulated, 0 | 1` - read only. Returns `1` if modulation is applied to the parameter or `0` otherwise.
+- `ismacroassigned, 0 | 1` - read only. Returns `1` if the parameter is assigned to a macro knob or `0` otherwise.
+
+Here is an example that, when applied to live.dial, draws the regular parameter visual only when the parameter is automated and also draws the automation dot on the right side of the control.
+
+```js
+// Always draw the dots even if parentpaint is not called
+box.setattr("jspainterautomation", 1);
+
+function paint() {
+  if (box.maxclass != "live.dial") {
+    mpgraphics.parentpaint();
+    return;
+  }
+
+  var width = mgraphics.size[0];
+
+  // Only draw the live.dial's original content if it is automated
+  if (box.getattr("isautomated")) mpgraphics.parentpaint();
+
+  // Move the automation dot to the right side of the control, leaving room
+  // for both the automation and the modulation dots, which are stacked
+  // if both are present. Note: the macro dot, if present, hides both others.
+  box.setattr("automationpoint", width - 10, 10.5);
 }
 ```
 
@@ -138,7 +217,7 @@ The full arguments to any of the mouse events include `x, y, button, mod1, shift
  * @remarks
  * The "button" argument will always be 1.
  */
-function onclick(x, y, button, mod1, shift, caps, opt, mod2) { }
+function onclick(x, y, button, mod1, shift, caps, opt, mod2) {}
 ```
 
 ```js
@@ -147,7 +226,7 @@ function onclick(x, y, button, mod1, shift, caps, opt, mod2) { }
  * @remarks
  * The "button" argument will always be 1.
  */
-function ondblclick(x, y, button, mod1, shift, caps, opt, mod2) { }
+function ondblclick(x, y, button, mod1, shift, caps, opt, mod2) {}
 ```
 
 ```js
@@ -156,7 +235,7 @@ function ondblclick(x, y, button, mod1, shift, caps, opt, mod2) { }
  * @remarks
  * The "button" argument will be 1 while dragging, and 0 when dragging stops.
  */
-function ondrag(x, y, button, mod1, shift, caps, opt, mod2) { }
+function ondrag(x, y, button, mod1, shift, caps, opt, mod2) {}
 ```
 
 ```js
@@ -165,7 +244,7 @@ function ondrag(x, y, button, mod1, shift, caps, opt, mod2) { }
  * @remarks
  * Equivalent to a "mouse over" event. The "button" argument will always be 0.
  */
-function onidle(x, y, button, mod1, shift, caps, opt, mod2) { }
+function onidle(x, y, button, mod1, shift, caps, opt, mod2) {}
 ```
 
 ```js
@@ -174,7 +253,7 @@ function onidle(x, y, button, mod1, shift, caps, opt, mod2) { }
  * @remarks
  * Equivalent to a "mouse out" event. The "button" argument will always be 0.
  */
-function onidleout(x, y, button, mod1, shift, caps, opt, mod2) { }
+function onidleout(x, y, button, mod1, shift, caps, opt, mod2) {}
 ```
 
 There is one more event that will be received when the object resizes.
@@ -183,7 +262,7 @@ There is one more event that will be received when the object resizes.
 /**
  * Receives the new size of the object in width and height
  */
-function onresize(width, height) { }
+function onresize(width, height) {}
 ```
 
 ## MGraphics
@@ -193,8 +272,8 @@ MGraphics uses a "painter's canvas" drawing model. You call functions that creat
 ```js
 // Implement this somewhere in your custom drawing code
 function paint() {
-  mgraphics.rectangle(-0.2, 0.2, 0.2, -0.2)
-  mgraphics.fill()
+  mgraphics.rectangle(-0.2, 0.2, 0.2, -0.2);
+  mgraphics.fill();
 }
 ```
 
@@ -243,13 +322,13 @@ MGraphics supports two coordinate systems: relative and absolute. With absolute 
  * same size, no matter how the mgraphics context is resized.
  */
 function paint() {
-  mgraphics.move_to(0, 0) // the top-left
-  mgraphics.line_to(400, 200) // the bottom-right
-  mgraphics.stroke() // draw it
+  mgraphics.move_to(0, 0); // the top-left
+  mgraphics.line_to(400, 200); // the bottom-right
+  mgraphics.stroke(); // draw it
 
-  mgraphics.move_to(400, 0) // the top-right
-  mgraphics.line_to(0, 200) // the bottom-left
-  mgraphics.stroke()
+  mgraphics.move_to(400, 0); // the top-right
+  mgraphics.line_to(0, 200); // the bottom-left
+  mgraphics.stroke();
 }
 ```
 
@@ -263,13 +342,13 @@ Switch to the relative coordinate system by setting `relative_coords` to `1` on 
 mgraphics.relative_coords = 1;
 
 function paint() {
-  mgraphics.move_to(-1, -1) // the top-left
-  mgraphics.line_to(1, 1) // the bottom-right
-  mgraphics.stroke() // draw it
+  mgraphics.move_to(-1, -1); // the top-left
+  mgraphics.line_to(1, 1); // the bottom-right
+  mgraphics.stroke(); // draw it
 
-  mgraphics.move_to(1, -1) // the top-right
-  mgraphics.line_to(-1, 1) // the bottom-left
-  mgraphics.stroke()
+  mgraphics.move_to(1, -1); // the top-right
+  mgraphics.line_to(-1, 1); // the bottom-left
+  mgraphics.stroke();
 }
 ```
 
@@ -303,3 +382,7 @@ When using `@jspainterfile`, all of the underlying logic of the object is still 
 ### JSPainter limitations
 
 JSPainter is powerful but has some limitations. While drawing with JSPainter, any use of the **Task** object to support timing information in the UI is not supported. Also, objects with text fields will have some issues. Text may be rendered with standard mgraphics API calls, but as is the case with JSUI, there is no automatic linewrapping, and if the underlying object has a textfield (as do number boxes, message objects, comment objects and the standard text object), there will be conflicts or missing text. For this reason the jspainterfile attribute is hidden for such objects. And finally, there is no support for `@autowatch` or double clicking to open the `jspainterfile` in a text editor.
+
+## See Also
+
+- [Max JS API](/apiref/js/)

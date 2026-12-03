@@ -102,7 +102,7 @@ Sets the gain amplitude of the low-shelf filter in dB. [-15., 15.]
 
 Mid Frequency
 
-Sets the frequency of the mid-peak filter in Hz. [120., 75,000.]
+Sets the frequency of the mid-peak filter in Hz. [120., 7500.]
 
 ### midgain `(float, get/set)`
 

@@ -67,7 +67,8 @@
 				Apply compression to the serialized dictionary
 			</description>
 			<attributelist>
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Compress" />
+				<attribute name="category" get="1" set="1" type="atom" size="1" value="Behavior" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Compress Output" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
@@ -79,8 +80,42 @@
 				Switch between dictionary syntax and JSON format
 			</description>
 			<attributelist>
-				<attribute name="category" get="1" set="1" type="symbol" size="1" value="Behavior" />
+				<attribute name="category" get="1" set="1" type="atom" size="1" value="Behavior" />
+				<attribute name="enumvals" get="1" set="1" type="atom" size="2">
+					<enumlist>
+						<enum name="dictionary">
+							<digest>
+								TEXT_HERE
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="json">
+							<digest>
+								TEXT_HERE
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+					</enumlist>
+				</attribute>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Mode" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enum" />
+			</attributelist>
+		</attribute>
+		<attribute name="stringmode" get="1" set="1" type="int" size="1">
+			<digest>
+				Output Result as String
+			</digest>
+			<description>
+				Place the serialized dictionary (either format, compressed or uncompressed) into a string object. Outputs the string object's name preceded by the word <m>string</m>.
+			</description>
+			<attributelist>
+				<attribute name="category" get="1" set="1" type="atom" size="1" value="Behavior" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Result as String" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
 	</attributelist>

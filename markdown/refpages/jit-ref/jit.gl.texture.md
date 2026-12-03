@@ -143,20 +143,20 @@ TEXT_HERE
 
 Texture color mode
 
-TEXT_HERE
+Sets the color format of the texture (default = auto). The colormode determines the number of planes and the internal GPU format used for storing the texture data. It also determines the swizzling used when sampling in a shader. When set to `auto`, the colormode is forced to 4 plane RGBA. Changing the colormode will recreate the texture on the GPU.
 
 Values:
-- `auto` — TEXT_HERE
-- `alpha` — TEXT_HERE
-- `depth` — TEXT_HERE
-- `intensity` — TEXT_HERE
-- `luminance` — TEXT_HERE
-- `lumalpha` — TEXT_HERE
-- `rgb` — TEXT_HERE
-- `argb` — TEXT_HERE
-- `uyvy` — TEXT_HERE
-- `srgb` — TEXT_HERE
-- `srgba` — TEXT_HERE
+- `auto` — Automatic colormode (rgba)
+- `alpha` — Single channel alpha
+- `depth` — Single channel depth
+- `intensity` — Single channel intensity
+- `luminance` — Single channel luminance
+- `lumalpha` — Two channel luminance and alpha
+- `rgb` — Three channel RGB
+- `argb` — Four channel RGBA
+- `uyvy` — YCbCr 4:2:2 video
+- `srgb` — Three channel sRGB
+- `srgba` — Four channel sRGB with alpha
 
 ### compare_func `(symbol, get/set)`
 

@@ -120,9 +120,34 @@ If you like, you can define your own custom Unit Style. Select `Custom` as the v
 
 ## Parameter Visibility
 
-You can change the visibility of a parameter by changing the *Parameter Visibility* attribute in the Inspector. If this attribute is set to `Automated and Stored`, the parameter will be stored in the Live Set and presets, and will be available for automation. If this attribute is set to `Stored Only`, the value will be stored, but it will not be visible to Live's automation system. If this attribute is set to `Hidden`, it will neither be stored nor available for automation.
+The *Parameter Visibility* attribute determines how a parameter is exposed to Ableton Live when your device loads. It affects:
 
-You may want to have a parameter `Hidden` when it affects other Max for Live parameters. This will prevent problems with overloading Live's undo buffer, and will also limit issues with preset storage.
+- **Automation:** Whether the parameter is available to Live's automation system
+- **Stored:** Whether the parameter is saved in a Live Set, included in Live Presets, and recorded in Live's undo history
+- **Visible:** Whether control surfaces (e.g., Push) can access the parameter
+- **Type:** Whether the parameter supports multi-value data (e.g., multislider or dictionary) or is restricted to single values (int, float, enum)
+
+| Mode | Automation | Stored | Visible | Type |
+| --- | --- | --- | --- | --- |
+| Automated and Stored | ✅ | ✅ | ✅ | int, float, enum |
+| Stored Only | ❌ | ✅ | ❌ | multi-value |
+| Visible | ❌ | ✅ | ✅ | int, float, enum |
+| Visible (Not Stored) | ❌ | ❌ | ✅ | int, float, enum |
+| Hidden | ❌ | ❌ | ❌ | multi-value |
+
+- **Automated and Stored**: This is what you want most of the time for most parameters, for any value that you want to be able to automate in Live's Automation View. Only single-value parameters (int, float, enum) can be automated.
+- **Stored Only**: Use for parameters that are part of the device’s persistent state but should not be automated or exposed to control surfaces.
+  Typical examples include UI state (e.g., which tab is selected). This mode may include multi-value data (e.g., multislider or dictionary).
+- **Visible**: Similar to *Stored Only*, but exposed to control surfaces such as Push.
+  Suitable for mode selectors or simple state controls (e.g., filter type, show/hide a UI panel, apply a temporary gain offset). With this option enabled, you can use the *Undo When Visible* attribute to exclude the parameter from Live's Undo system.
+  This mode is limited to single-value parameters (int, float, enum).
+- **Visible (Not Stored)**: Same as *Visible*, but not saved or included in preset storage. With this option enabled, you can use the *Undo When Visible* attribute to exclude the parameter from Live's Undo system.
+  Suitable for momentary or transient controls (e.g., pad-triggered actions).
+- **Hidden**: For internal parameters that use *Parameter Mode* for behavior or notifications but should not be exposed to Live or control surfaces.
+  Not stored in the Live Set or presets, not visible to control surfaces, and not recorded in Live’s undo history.
+  Effectively equivalent to a standard Max object with *Parameter Mode* enabled.
+
+If a parameter primarily exists to drive or modulate other parameters, consider setting it to *Hidden*. This can reduce pressure on Live’s undo buffer and avoid unintended preset storage interactions.
 
 ## Parameter Window
 

@@ -153,6 +153,17 @@
 				TEXT_HERE
 			</description>
 		</method>
+		<method name="closedspstatus">
+			<arglist>
+				<arg name="ARG_NAME_0" type="list" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 		<method name="closefile">
 			<arglist>
 				<arg name="name" optional="0" type="symbol" />
@@ -166,6 +177,15 @@
 			<attributelist>
 				<attribute name="undocumented" get="1" set="1" type="int" size="1" value="0" />
 			</attributelist>
+		</method>
+		<method name="closepreferences">
+			<arglist />
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
 		</method>
 		<method name="db.reset">
 			<arglist>
@@ -2524,18 +2544,6 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enum" />
 			</attributelist>
 		</attribute>
-		<attribute name="dbupdatecomplete" get="1" set="1" type="int" size="1">
-			<digest>
-				Database Update Complete
-			</digest>
-			<description>
-				TEXT_HERE
-			</description>
-			<attributelist>
-				<attribute name="dontsave" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Database Update Complete" />
-			</attributelist>
-		</attribute>
 		<attribute name="debugqueuesize" get="1" set="1" type="int" size="1">
 			<digest>
 				Illustration Mode Event Queue Size
@@ -2625,7 +2633,7 @@
 								TEXT_HERE
 							</description>
 						</enum>
-						<enum name="MP-Rnbo">
+						<enum name="MP-M4L">
 							<digest>
 								TEXT_HERE
 							</digest>
@@ -2633,7 +2641,7 @@
 								TEXT_HERE
 							</description>
 						</enum>
-						<enum name="MaxScore Combo">
+						<enum name="MP-Rnbo">
 							<digest>
 								TEXT_HERE
 							</digest>
@@ -3905,7 +3913,7 @@
 				Defer OSC
 			</digest>
 			<description>
-				Turn this on to output received OSC in the low-priority queue.
+				TEXT_HERE
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="OSC" />
@@ -4060,7 +4068,7 @@
 				Default Quantization For Receiving OSC
 			</digest>
 			<description>
-				Output OSC only on the specified time-boundary. The quantization can be specified in bars.beats.units, ticks, or note values.
+				TEXT_HERE
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="OSC" />
@@ -4076,7 +4084,7 @@
 				Default Time Threshold For Receiving OSC
 			</digest>
 			<description>
-				Time threshold under which only one message may be received. Time can be specified in any of the time formats used in Max.
+				TEXT_HERE
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="OSC" />
@@ -4141,7 +4149,7 @@
 				Default Time Threshold For Sending OSC
 			</digest>
 			<description>
-				Time threshold under which only one message may be sent. Time can be specified in any of the time formats used in Max.
+				TEXT_HERE
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="OSC" />
@@ -5284,16 +5292,8 @@
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="Jitter" />
-				<attribute name="enumvals" get="1" set="1" type="atom" size="3">
+				<attribute name="enumvals" get="1" set="1" type="atom" size="2">
 					<enumlist>
-						<enum name="qt">
-							<digest>
-								TEXT_HERE
-							</digest>
-							<description>
-								TEXT_HERE
-							</description>
-						</enum>
 						<enum name="viddll">
 							<digest>
 								TEXT_HERE

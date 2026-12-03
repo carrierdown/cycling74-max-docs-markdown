@@ -335,6 +335,16 @@ Toggles the use of a background "on" color.
 
 Default: `0`
 
+### usegradient `(int, get/set)`
+
+*Gradient Background*
+
+Gradient Background
+
+When enabled, the button background is drawn with a gradient. When disabled, the background is drawn with a solid color. In either setting of `usegradient` the background will be drawn using the `bgcolor` attribute.
+
+Default: `1`
+
 ### usetextovercolor `(int, get/set)`
 
 *Use Text Over Color*

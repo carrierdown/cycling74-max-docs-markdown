@@ -38,13 +38,17 @@ Set maximum queue size
 
 The word `maxqueuesize`, followed by an integer, sets the maximum number of incoming messages that can be in the queue at any given time (default=512). The work queue will grow as needed until this maximum limit is reached. In high-traffic or high-speed situations, you may need to increase the maximum queue size to avoid dropped messages.
 
-### `port port`
-
-Set the network port
-
-The word `port`, followed by a number, sets the local port that the `udpreceive` object will use to listen for incoming messages.
-
 ## Attributes
+
+### active `(int, get/set)`
+
+*Active*
+
+Active
+
+When enabled (default), messages are received on the observed `port`. When disabled, the object is functionally detached from the port and won't output data arriving there.
+
+Default: `1`
 
 ### defer `(int, get/set)`
 
@@ -62,7 +66,7 @@ Default: `0`
 
 Output Format
 
-TEXT_HERE
+How the `udpreceive` object outputs data.
 
 Default: `message`
 
@@ -72,6 +76,16 @@ Values:
 - `fullpacket` — TEXT_HERE
 - `rawbytes` — TEXT_HERE
 
+### port `(int, get/set)`
+
+*Port Number (1 - 65535)*
+
+Port Number (1 - 65535)
+
+Sets the local port that the `udpreceive` object will use to listen for incoming messages.
+
+Default: `7374`
+
 ### quiet `(int, get/set)`
 
 *Quiet*
@@ -79,6 +93,16 @@ Values:
 Quiet
 
 When enabled, status notifications to the Max Console are suppressed.
+
+### usestring `(int, get/set)`
+
+*Output String Data As String Object*
+
+Output String Data As String Object
+
+When enabled, string data will be output as a string object, bypassing Max's symbol table.
+
+Default: `0`
 
 ## See Also
 

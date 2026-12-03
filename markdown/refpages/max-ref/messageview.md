@@ -110,5 +110,8 @@ Sets the display color for text using the RGBA format in the range 0. - 1.
 
 ## See Also
 
+- [chooser](chooser.md)
+- [dict.print](dict.print.md)
 - [dict.view](dict.view.md)
 - [message](message.md)
+- [print](print.md)

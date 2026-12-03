@@ -83,7 +83,7 @@ Invert the feedback polarity.
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### mod `(float, get/set)`
 

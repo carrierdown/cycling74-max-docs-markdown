@@ -66,9 +66,21 @@ TEXT_HERE
 
 TEXT_HERE
 
+### `clear`
+
+Set all dictionary keys to `*` (wildcard)
+
+TEXT_HERE
+
 ### `dictionary value`
 
 Define the value for the key associated with the inlet
+
+TEXT_HERE
+
+### `reset`
+
+Restore dictionary to its original state (before any values were changed or keys appended)
 
 TEXT_HERE
 

@@ -53,9 +53,9 @@ TEXT_HERE
 
 ### `(mouse)`
 
-Mouse events
+Mouse events reported out the dump outlet
 
-TEXT_HERE
+Mouse events are reported out the dump outlet preceded by the symbol `mouse` when the left mouse button is down, or `mouseidle` if `idlemouse` is enabled. The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 
 ### `sendrender message values?`
 
@@ -174,6 +174,8 @@ Enables gizmo drawing and manipulation for `jit.gl.light` and `jit.gl.camera` ob
 *Idlemouse*
 
 Mouse idle events enable
+
+When enabled, idle mouse events are reported (default = 0). When disabled mouse events are only reported when the mouse button is down.
 
 Default: `0`
 

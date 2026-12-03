@@ -9,9 +9,6 @@
 	</digest>
 	<description>
 		Coerces a matrix into different types/planecount without copying data (sometimes called &quot;header munging&quot;). This may be useful for treating integers as floating point data and vice versa, or treating a four-plane char matrix as a single plane long matrix.
-		<br />
-		<br />
-		Similar to <o>jit.submatrix</o>, jit.coerce only outputs a reference matrix and does not create a separate memory allocation. To use the resulting reference matrix with some jitter objects such as jit.cellblock, you may need to pass the output into another <o>jit.matrix</o> object first.
 	</description>
 	<!--METADATA-->
 	<metadatalist>
@@ -90,4 +87,10 @@
 		<seealso name="jit.unpack" />
 		<seealso name="jit.submatrix" />
 	</seealsolist>
+	<discussion>
+		In order to function the object requires both <at>type</at> and <at>planecount</at> provided as box arguments.
+		<br />
+		<br />
+		Similar to <o>jit.submatrix</o>, jit.coerce only outputs a reference matrix and does not create a separate memory allocation. To use the resulting reference matrix with some jitter objects such as jit.cellblock, you may need to pass the output into another <o>jit.matrix</o> object first.
+	</discussion>
 </c74object>

@@ -134,7 +134,7 @@
 				Specifies a file path to use when the dialog is opened
 			</digest>
 			<description>
-				Specifies a file path to use when the standard dialog window is opened with the <m>bang</m> message, if the path is valid. Omitting the <m>filepath</m> argument unsets any path previously set.
+				Specifies a directory path to use when the standard dialog window is opened with the <m>bang</m> message, if the path is valid. Omitting the <m>filepath</m> argument unsets any path previously set.
 			</description>
 		</method>
 	</methodlist>

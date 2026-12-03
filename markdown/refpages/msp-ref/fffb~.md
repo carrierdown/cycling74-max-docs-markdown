@@ -27,31 +27,31 @@ This object is more efficient than using a number of `reson~` objects, but for t
 
 Number of filters
 
-The first argument specifies the number of filters (default 4, minimum 1, maximum 128 for `fffb~` and 1024 for `mcs.fffb~`).
+Specify the number of filters (default 4, minimum 1, maximum 128 for `fffb~` and 1024 for `mcs.fffb~`).
 
 ### 1st-filter-frequency `float` *(optional)*
 
-Frequency of the first filter
+First filter frequency
 
-Three additional float arguments may be used to specify the frequency of the first filter, the ratio of frequencies between successive filters, and the Q factor for all of the filters.
+Set the center frequency of the first filter.
 
-### filter-frequency-ratios (float) `float` *(optional)*
+### filter-frequency-ratios `float or symbol` *(optional)*
 
-TEXT_HERE
+Ratio of frequencies for successive filters
 
-Following the initial first filter frequency, a list is used to specify the ratio of frequencies between successive filters.
+Set the ratio of frequencies for successive filters. Use 'H' here to tune the filters to a harmonic series.
 
-### Q `list` *(optional)*
+### Q `float` *(optional)*
 
 Q factor for all filters
 
-Following the initial first filter frequency and frequency ratio arguments, a third argument specifies the Q applied to all filters.
+Set the Q applied to all filters.
 
-### harmonic-series-flag (H) `symbol` *(optional)*
+### gain `float` *(optional)*
 
-Harmonic series flag
+Gain for all filters
 
-If you use the letter H as the second argument rather than a float, the filters will be tuned to a harmonic series rather using frequency ratios.
+Set the gain applied to all filters.
 
 ## Messages
 

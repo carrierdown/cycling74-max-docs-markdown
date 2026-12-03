@@ -79,3 +79,4 @@ Sets the display color for text using the RGBA format in the range 0. - 1.
 - [dictionaries](dictionaries.md)
 - [dict](dict.md)
 - [dict.print](dict.print.md)
+- [messageview](messageview.md)

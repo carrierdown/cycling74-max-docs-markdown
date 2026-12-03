@@ -81,7 +81,7 @@ The portion of the output matrix written to by the input frame (default = 0 0 (m
 
 Video engine backend.
 
-Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include `avf` (Mac only), and `qt`.
+Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the [Video Engine](jitter/video_engine) Max preference.
 
 ### fps `(float, get/set)`
 
@@ -157,6 +157,7 @@ Source rect flag (default = 0) When the flag is set, the `srcrect` attributes ar
 
 ## See Also
 
-- [jit.qt.grab](jit.qt.grab.md)
-- [jit.qt.movie](jit.qt.movie.md)
+- [jit.movie](jit.movie.md)
+- [jit.movie~](jit.movie~.md)
+- [jit.grab](jit.grab.md)
 - [jit.vcr](jit.vcr.md)

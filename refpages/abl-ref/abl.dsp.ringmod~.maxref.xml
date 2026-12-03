@@ -127,7 +127,7 @@
             <digest>
                 Dry/wet
             </digest>
-            <description>Sets the dry/wet mix of the output signal</description>
+            <description>Sets the dry/wet mix of the output signal [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
             </attributelist>

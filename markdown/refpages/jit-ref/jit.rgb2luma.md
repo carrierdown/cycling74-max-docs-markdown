@@ -4,7 +4,7 @@
 
 > Converts RGB to monochrome (luminance)
 
-`jit.rgb2luma` converts a 4-plane char ARGB (alpha, red, green, blue) matrix into a 1-plane char monochrome matrix containing the luminosity of the original matrix using the equation L = (.299 * R value) + (.587 * G value) + (.114 * B value).
+`jit.rgb2luma` converts a 4-plane ARGB (alpha, red, green, blue) matrix into a 1-plane monochrome matrix containing the luminosity of the original matrix using the equation L = (.299 * R value) + (.587 * G value) + (.114 * B value).
 
 **Tags:** Jitter, Jitter Colorspace
 

@@ -24,13 +24,13 @@ Using JavaScript, you can also get a reference to an object using its scripting 
 
 ```js
 function find_object(name) {
-    let obj = this.patcher.getnamed(name);
+  let obj = this.patcher.getnamed(name);
 
-    if (obj) {
-        post(`Found an object named ${name}\n`);
-    } else {
-        post(`No object with name ${name}\n`);
-    }
+  if (obj) {
+    post(`Found an object named ${name}\n`);
+  } else {
+    post(`No object with name ${name}\n`);
+  }
 }
 ```
 

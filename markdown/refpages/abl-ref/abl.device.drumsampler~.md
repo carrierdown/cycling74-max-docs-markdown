@@ -63,7 +63,7 @@ Sets a new associated buffer~
 
 Attack Time
 
-Sets the time needed to travel from the initial level to the peak level in seconds.
+Sets the time needed to travel from the initial level to the peak level in seconds. [0.0001, 20.]
 
 ### cutoff `(float, get/set)`
 
@@ -71,7 +71,7 @@ Sets the time needed to travel from the initial level to the peak level in secon
 
 Filter Cutoff
 
-Sets the filter cutoff frequency in Hz.
+Sets the filter cutoff frequency in Hz. [30., 22000.]
 
 ### decay `(float, get/set)`
 
@@ -79,7 +79,7 @@ Sets the filter cutoff frequency in Hz.
 
 Decay Time
 
-Sets the amount of time in seconds for the envelope to travel from the peak level to zero.
+Sets the amount of time in seconds for the envelope to travel from the peak level to zero. [0.001, 60.]
 
 ### detune `(float, get/set)`
 
@@ -87,7 +87,7 @@ Sets the amount of time in seconds for the envelope to travel from the peak leve
 
 Detune
 
-Sets the global detune amount in cents.
+Sets the global detune amount in cents. [-0.5, 0.5]
 
 ### eightbitdecay `(float, get/set)`
 
@@ -95,7 +95,7 @@ Sets the global detune amount in cents.
 
 8-Bit Decay
 
-Sets the decay time for the internal low-pass filter of the 8-bit effect.
+Sets the decay time for the internal low-pass filter of the 8-bit effect. [0.01, 5.]
 
 ### eightbitrate `(float, get/set)`
 
@@ -103,7 +103,7 @@ Sets the decay time for the internal low-pass filter of the 8-bit effect.
 
 8-Bit Rate
 
-Sets the sample rate to be used to play back the sample.
+Sets the sample rate to be used to play back the sample. [1000., 30000.]
 
 ### envtype `(int, get/set)`
 
@@ -145,7 +145,7 @@ Values:
 
 FM Amount
 
-Sets the amount of frequency modulation applied to the sample.
+Sets the amount of frequency modulation applied to the sample. [0., 1.]
 
 ### fmfreq `(float, get/set)`
 
@@ -153,7 +153,7 @@ Sets the amount of frequency modulation applied to the sample.
 
 FM Frequency
 
-Sets the frequency used to modulate the sample's pitch. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played.
+Sets the frequency used to modulate the sample's pitch. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played. [10., 4500.]
 
 ### fx `(int, get/set)`
 
@@ -188,7 +188,7 @@ Values:
 
 Sample Gain
 
-Sets the sample gain in dB.
+Sets the sample gain in dB. [-70., 24.]
 
 ### hold `(float, get/set)`
 
@@ -196,7 +196,7 @@ Sets the sample gain in dB.
 
 Hold Time
 
-Sets the amount of time in seconds that the amplitude will be kept at the peak level after reaching the attack time. This has no effect when the envelope mode is set to gate.
+Sets the amount of time in seconds that the amplitude will be kept at the peak level after reaching the attack time. This has no effect when the envelope mode is set to gate. [0.001, 60.]
 
 ### length `(float, get/set)`
 
@@ -204,7 +204,7 @@ Sets the amount of time in seconds that the amplitude will be kept at the peak l
 
 Sample Length
 
-Sets the length of the sample region that is played, calculated as a percentage of the sample's length.
+Sets the length of the sample region that is played, calculated as a percentage of the sample's length. [0., 1.]
 
 ### looplength `(float, get/set)`
 
@@ -212,7 +212,7 @@ Sets the length of the sample region that is played, calculated as a percentage 
 
 Loop Length
 
-Sets the length of the loop. Note that the loop length will be adjusted based on the global pitch controls and the MIDI note played.
+Sets the length of the loop. Note that the loop length will be adjusted based on the global pitch controls and the MIDI note played. [0.01, 0.5]
 
 ### loopoffset `(float, get/set)`
 
@@ -220,7 +220,7 @@ Sets the length of the loop. Note that the loop length will be adjusted based on
 
 Loop Offset
 
-Sets the loop start point in relation to the sample start point. Note that the loop offset will be adjusted based on the global pitch controls and MIDI note played.
+Sets the loop start point in relation to the sample start point. Note that the loop offset will be adjusted based on the global pitch controls and MIDI note played. [0., 1.]
 
 ### mod `(float, get/set)`
 
@@ -228,7 +228,7 @@ Sets the loop start point in relation to the sample start point. Note that the l
 
 Modulation Amount
 
-Sets the modulation amount.
+Sets the modulation amount. [-1., 1.]
 
 ### moddst `(int, get/set)`
 
@@ -264,7 +264,7 @@ Values:
 
 Noise Amount
 
-Sets the level of the noise oscillator. Note that the oscillator's envelope uses the global attack and decay settings.
+Sets the level of the noise oscillator. Note that the oscillator's envelope uses the global attack and decay settings. [0., 1.]
 
 ### noisecolor `(float, get/set)`
 
@@ -272,7 +272,7 @@ Sets the level of the noise oscillator. Note that the oscillator's envelope uses
 
 Noise Color
 
-Sets the frequency used to filter the noise oscillator. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played.
+Sets the frequency used to filter the noise oscillator. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played. [180., 15000.]
 
 ### pan `(float, get/set)`
 
@@ -280,7 +280,7 @@ Sets the frequency used to filter the noise oscillator. Note that the frequency 
 
 Panning
 
-Sets the global panning.
+Sets the global panning. [-1., 1.]
 
 ### peak `(float, get/set)`
 
@@ -288,7 +288,7 @@ Sets the global panning.
 
 Filter Peak Gain
 
-Sets the peak gain in dB for the peak filter.
+Sets the peak gain in dB for the peak filter. [-12., 12.]
 
 ### pitchenv `(float, get/set)`
 
@@ -296,7 +296,7 @@ Sets the peak gain in dB for the peak filter.
 
 Pitch Envelope Amount
 
-Sets the amount of pitch modulation applied to the sample. Positive or negative values can be used, resulting in higher or lower pitch, respectively.
+Sets the amount of pitch modulation applied to the sample. Positive or negative values can be used, resulting in higher or lower pitch, respectively. [-1., 1.]
 
 ### pitchenvdecay `(float, get/set)`
 
@@ -304,7 +304,7 @@ Sets the amount of pitch modulation applied to the sample. Positive or negative 
 
 Pitch Envelope Decay
 
-Sets the time required for the pitch to go back to the base value as determined by the pitch controls.
+Sets the time required for the pitch to go back to the base value as determined by the pitch controls. [0.005, 2.]
 
 ### punch `(float, get/set)`
 
@@ -312,7 +312,7 @@ Sets the time required for the pitch to go back to the base value as determined 
 
 Punch Amount
 
-Sets the amount of ducking applied to the sample.
+Sets the amount of ducking applied to the sample. [0., 1.]
 
 ### punchrelease `(float, get/set)`
 
@@ -320,7 +320,7 @@ Sets the amount of ducking applied to the sample.
 
 Punch Release
 
-Sets the time in seconds for the gain reduction to fall back to zero after the initial trigger.
+Sets the time in seconds for the gain reduction to fall back to zero after the initial trigger. [0.06, 1.]
 
 ### res `(float, get/set)`
 
@@ -328,7 +328,7 @@ Sets the time in seconds for the gain reduction to fall back to zero after the i
 
 Filter Resonance
 
-Sets the filter resonance for the lowpass or highpass filter.
+Sets the filter resonance for the lowpass or highpass filter. [0., 1.]
 
 ### rm `(float, get/set)`
 
@@ -336,7 +336,7 @@ Sets the filter resonance for the lowpass or highpass filter.
 
 Ring Mod Amount
 
-Sets the amount of ring modulation applied to the sample.
+Sets the amount of ring modulation applied to the sample. [0., 1.]
 
 ### rmfreq `(float, get/set)`
 
@@ -344,7 +344,7 @@ Sets the amount of ring modulation applied to the sample.
 
 Ring Mod Frequency
 
-Sets the frequency used to modulate the sample's amplitude. Low values create a tremolo effect while high values add typical ring modulation artifacts. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played.
+Sets the frequency used to modulate the sample's amplitude. Low values create a tremolo effect while high values add typical ring modulation artifacts. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played. [1., 5000.]
 
 ### start `(float, get/set)`
 
@@ -352,7 +352,7 @@ Sets the frequency used to modulate the sample's amplitude. Low values create a 
 
 Sample Start
 
-Sets the sample start point, calculated as a percentage of the sample length.
+Sets the sample start point, calculated as a percentage of the sample length. [0., 1.]
 
 ### stretchfactor `(float, get/set)`
 
@@ -360,7 +360,7 @@ Sets the sample start point, calculated as a percentage of the sample length.
 
 Stretch Factor
 
-Sets the amount of time-stretching as a factor of the original playback speed.
+Sets the amount of time-stretching as a factor of the original playback speed. [1., 20.]
 
 ### stretchgrain `(float, get/set)`
 
@@ -368,7 +368,7 @@ Sets the amount of time-stretching as a factor of the original playback speed.
 
 Stretch Grain
 
-Sets the the size of the grain (in seconds) used to time-stretch the sample.
+Sets the the size of the grain (in seconds) used to time-stretch the sample. [0.005, 0.3]
 
 ### subosc `(float, get/set)`
 
@@ -376,7 +376,7 @@ Sets the the size of the grain (in seconds) used to time-stretch the sample.
 
 Sub Oscillator Amount
 
-Sets the level of the sub oscillator. Note that the oscillator's envelope uses the global attack and decay settings.
+Sets the level of the sub oscillator. Note that the oscillator's envelope uses the global attack and decay settings. [0., 1.]
 
 ### suboscfreq `(float, get/set)`
 
@@ -384,7 +384,7 @@ Sets the level of the sub oscillator. Note that the oscillator's envelope uses t
 
 Sub Oscillator Frequency
 
-Sets the sub oscillator frequency. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played.
+Sets the sub oscillator frequency. Note that the frequency will be adjusted based on the global pitch controls and the MIDI note played. [30., 120.]
 
 ### transpose `(float, get/set)`
 
@@ -392,7 +392,7 @@ Sets the sub oscillator frequency. Note that the frequency will be adjusted base
 
 Transpose
 
-Sets the global transposition amount in semitones.
+Sets the global transposition amount in semitones. [-48., 48.]
 
 ### vel `(float, get/set)`
 
@@ -400,7 +400,7 @@ Sets the global transposition amount in semitones.
 
 Velocity Volume Scaling
 
-Sets how much the volume will be modulated by incoming MIDI note velocity.
+Sets how much the volume will be modulated by incoming MIDI note velocity. [0., 1.]
 
 ### volume `(float, get/set)`
 
@@ -408,7 +408,7 @@ Sets how much the volume will be modulated by incoming MIDI note velocity.
 
 Volume
 
-Sets the global volume in dB.
+Sets the global volume in dB. [-36., 36.]
 
 ### ins `(symbol, get/set)`
 

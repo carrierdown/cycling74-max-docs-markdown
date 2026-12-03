@@ -58,7 +58,7 @@ TEXT_HERE
 
 Duty Cycle
 
-Sets the warping of the LFO waveform. Values between -1 and 0 stretch the start of the waveform and compress the end. Values between 0 and 1 compress the start and compress the end.
+Sets the warping of the LFO waveform. Values between -1 and 0 stretch the start of the waveform and compress the end. Values between 0 and 1 compress the start and compress the end. [-1., 1.]
 
 ### enablespin `(int, get/set)`
 
@@ -74,7 +74,7 @@ When spin is on, stereo phase offset is disabled. Spin allows changing the relat
 
 Frequency
 
-TEXT_HERE
+Sets the LFO frequency in Hz. [0., 20500.]
 
 ### phase `(float, get/set)`
 
@@ -82,15 +82,15 @@ TEXT_HERE
 
 Phase
 
-Sets the normalized phase. This sets the global phase offset for both output channels. See
+Sets the normalized phase. This sets the global phase offset for both output channels. See [0., 1.]
 
 ### spin `(float, get/set)`
 
-*Spin*
+*Spin Amount*
 
-Spin
+Spin Amount
 
-Sets the factor by which the right channel LFO will be faster than the left. For example, if spin is 0.5, the right frequency is 1.5 * left frequency.
+Sets the factor by which the right channel LFO will be faster than the left. For example, if spin is 0.5, the right frequency is 1.5 * left frequency. [0., 20500.]
 
 ### stereophase `(float, get/set)`
 
@@ -98,7 +98,7 @@ Sets the factor by which the right channel LFO will be faster than the left. For
 
 Stereo Phase Offset
 
-Sets the phase offset for the right channel LFO (in degrees).
+Sets the phase offset for the right channel LFO (in degrees). [0., 360.]
 
 ### waveform `(int, get/set)`
 
@@ -122,6 +122,7 @@ Values:
 - `Wander` — TEXT_HERE
 - `Ramp Up` — TEXT_HERE
 - `Ramp Down` — TEXT_HERE
+- `Sharktooth` — TEXT_HERE
 
 ### ins `(symbol, get/set)`
 

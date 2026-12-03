@@ -62,11 +62,19 @@ Causes Max not to display a Save Changes dialog when you close a window or quit,
 
 TEXT_HERE
 
+### `closedspstatus ARG_NAME_0`
+
+TEXT_HERE
+
 ### `closefile name`
 
 Close a file that was opened with the `openfile` message
 
 The word `closefile`, followed by a symbol, closes the patcher file previously opened with the `openfile` message to Max associated with the symbol.
+
+### `closepreferences`
+
+TEXT_HERE
 
 ### `db.reset ARG_NAME_0`
 
@@ -941,14 +949,6 @@ Values:
 - `Always` — TEXT_HERE
 - `Never` — TEXT_HERE
 
-### dbupdatecomplete `(int, get/set)`
-
-*Database Update Complete*
-
-Database Update Complete
-
-TEXT_HERE
-
 ### debugqueuesize `(int, get/set)`
 
 *Illustration Mode Event Queue Size*
@@ -974,8 +974,8 @@ Values:
 - `Generalissimo` — TEXT_HERE
 - `GreenScreen` — TEXT_HERE
 - `IceCubeTray` — TEXT_HERE
+- `MP-M4L` — TEXT_HERE
 - `MP-Rnbo` — TEXT_HERE
-- `MaxScore Combo` — TEXT_HERE
 - `SynthBuildingBlocks` — TEXT_HERE
 - `TheSands` — TEXT_HERE
 - `audiostart` — TEXT_HERE
@@ -1409,7 +1409,7 @@ TEXT_HERE
 
 Defer OSC
 
-Turn this on to output received OSC in the low-priority queue.
+TEXT_HERE
 
 ### oscparamenableddefault `(int, get/set)`
 
@@ -1474,7 +1474,7 @@ Values:
 
 Default Quantization For Receiving OSC
 
-Output OSC only on the specified time-boundary. The quantization can be specified in bars.beats.units, ticks, or note values.
+TEXT_HERE
 
 Units: ticks bars.beats.units notevalues
 
@@ -1484,7 +1484,7 @@ Units: ticks bars.beats.units notevalues
 
 Default Time Threshold For Receiving OSC
 
-Time threshold under which only one message may be received. Time can be specified in any of the time formats used in Max.
+TEXT_HERE
 
 Units: ms hh:mm:ss ticks bars.beats.units notevalues hz samples
 
@@ -1514,7 +1514,7 @@ Values:
 
 Default Time Threshold For Sending OSC
 
-Time threshold under which only one message may be sent. Time can be specified in any of the time formats used in Max.
+TEXT_HERE
 
 Units: ms hh:mm:ss ticks bars.beats.units notevalues hz samples
 
@@ -1979,7 +1979,6 @@ Video Engine
 Sets the default video engine used by jit.movie, jit.record and jit.playlist objects.
 
 Values:
-- `qt` — TEXT_HERE
 - `viddll` — TEXT_HERE
 - `avf` — TEXT_HERE
 

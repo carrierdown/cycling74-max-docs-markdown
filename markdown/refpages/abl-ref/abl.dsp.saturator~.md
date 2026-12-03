@@ -63,6 +63,7 @@ Values:
 - `Hard Curve` — TEXT_HERE
 - `Sinoid Fold` — TEXT_HERE
 - `Digital Clip` — TEXT_HERE
+- `Bass Shaper` — TEXT_HERE
 
 ### dcblock `(int, get/set)`
 
@@ -94,7 +95,7 @@ Sets the output gain in dB after waveshaping. [-70.6, 0.]
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### oversample `(int, get/set)`
 
@@ -116,6 +117,12 @@ Values:
 - `No Clip` — TEXT_HERE
 - `Soft Clip` — TEXT_HERE
 - `Hard Clip` — TEXT_HERE
+
+### bassthreshold `(float, get/set)`
+
+Bass Threshold
+
+Sets the threshold for the Bass Shaper curve. The curve remains linear when the input signal is below the threshold, but it smoothly starts to clip once the signal exceeds the threshold. Low threshold values work best for bass signals, especially when combined with high Drive values. [-50., 0.]
 
 ### ins `(symbol, get/set)`
 

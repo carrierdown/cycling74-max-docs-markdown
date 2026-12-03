@@ -143,8 +143,7 @@
             </digest>
             <description>
                 Sets the warping of the LFO waveform. Values between -1 and 0 stretch the start of the waveform
-                and compress the end. Values between 0 and 1 compress the start and compress the end.
-            </description>
+                and compress the end. Values between 0 and 1 compress the start and compress the end. [-1., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Duty Cycle"/>
             </attributelist>
@@ -167,7 +166,7 @@
                 Frequency
             </digest>
             <description>
-                TEXT_HERE
+                Sets the LFO frequency in Hz. [0., 20500.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Frequency"/>
@@ -179,7 +178,7 @@
             </digest>
             <description>
                 Sets the normalized phase. This sets the global phase offset for both output channels.
-                See
+                See [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Phase"/>
@@ -187,14 +186,14 @@
         </attribute>
         <attribute name="spin" get="1" set="1" type="float" size="1">
             <digest>
-                Spin
+                Spin Amount
             </digest>
             <description>
                 Sets the factor by which the right channel LFO will be faster than the left. For example, if spin is
-                0.5, the right frequency is 1.5 * left frequency.
+                0.5, the right frequency is 1.5 * left frequency. [0., 20500.]
             </description>
             <attributelist>
-                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spin"/>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Spin Amount"/>
             </attributelist>
         </attribute>
         <attribute name="stereophase" get="1" set="1" type="float" size="1">
@@ -202,7 +201,7 @@
                 Stereo Phase Offset
             </digest>
             <description>
-                Sets the phase offset for the right channel LFO (in degrees).
+                Sets the phase offset for the right channel LFO (in degrees). [0., 360.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Phase Offset"/>
@@ -315,6 +314,14 @@
                             </description>
                         </enum>
                         <enum name="Ramp Down">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Sharktooth">
                             <digest>
                                 TEXT_HERE
                             </digest>

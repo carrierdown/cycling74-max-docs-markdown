@@ -71,6 +71,34 @@
 	</objarglist>
 	<!--MESSAGES-->
 	<methodlist>
+		<method name="copyinput">
+			<arglist>
+				<arg name="buffer-name" optional="0" type="symbol" />
+				<arg name="options" optional="1" type="atom" />
+			</arglist>
+			<digest>
+				Copy the unwindowed inverse FFT frame to a buffer~
+			</digest>
+			<description>
+				Copies the most recent completed FFT inverse-transform frame into a mono <o>buffer~</o>, before output phase rotation and windowing. The destination is resized to the FFT size. The optional <m>scale</m> followed by a finite nonzero number divides copied samples by that value. In fullspectrum mode, each complex time-domain pair is combined as real plus imaginary, matching the signal produced by <o>fftout~</o>. Double-precision frames are converted to the float sample format used by <o>buffer~</o>. This message is unsupported with
+				<a>
+					nofft
+				</a>
+				or the legacy FFT backend. Before DSP initialization or before DSP has produced a frame, the message has no effect.
+			</description>
+		</method>
+		<method name="copyoutput">
+			<arglist>
+				<arg name="buffer-name" optional="0" type="symbol" />
+				<arg name="options" optional="1" type="atom" />
+			</arglist>
+			<digest>
+				Copy the inverse FFT output frame to a buffer~
+			</digest>
+			<description>
+				Copies the most recent completed FFT inverse-transform frame into a mono <o>buffer~</o>. Output phase rotation is applied by default; add <m>nophase</m> to omit it. Add <m>window</m> to apply the current output window, or use <m>scale</m> followed by a finite nonzero number to divide unwindowed samples. When both are supplied, <m>window</m> takes precedence over <m>scale</m>. Fullspectrum, precision conversion, sizing, and availability behave as described for <m>copyinput</m>.
+			</description>
+		</method>
 		<method name="signal">
 			<arglist />
 			<digest>
@@ -83,6 +111,15 @@
 				In right inlet: The imaginary part of a signal that will be inverse-transformed back into the time domain.
 				<br />
 				Note that the real and imaginary inlets of <o>fftout~</o> expect only the first half of the spectrum, as output by <o>fftin~</o>. This half-spectrum is called a spectral frame in <o>pfft~</o> terminology.
+			</description>
+		</method>
+		<method name="updatewindow">
+			<arglist />
+			<digest>
+				Rebuild the output window
+			</digest>
+			<description>
+				Rebuilds the window from the current attributes or user window buffer and publishes the complete window at the next FFT frame boundary. The audio thread is not blocked. Before DSP initialization, or while another window update is pending, the message has no effect.
 			</description>
 		</method>
 	</methodlist>

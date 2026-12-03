@@ -139,7 +139,7 @@ Sets the amount of the second LFO that is mixed with the first LFO. [0., 1.]
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### mod `(float, get/set)`
 

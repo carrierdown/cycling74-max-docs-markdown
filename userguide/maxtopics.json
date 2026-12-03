@@ -211,7 +211,7 @@
     "plugin-browser": {
       "links": [
         {
-          "pathname": "/userguide/patcher_window?panchor=plugins-browser",
+          "pathname": "/userguide/patcher_window?panchor=plug-ins-browser",
           "title": "Plug-ins Browser"
         }
       ]

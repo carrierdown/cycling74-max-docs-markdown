@@ -240,8 +240,7 @@
                 Values above 0.0 filter out low frequencies, while values below 0.0 filter out high
                 frequencies. The filter resonance also shifts as the filtering changes: values near 0.0%
                 result in only a slight boost of the emphasized frequencies; this boost grows
-                progressively as values near -1.0 or 1.0.
-            </description>
+                progressively as values near -1.0 or 1.0. [-1., 1.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="DJ Control"/>
@@ -254,7 +253,7 @@
             <description>
                 Applies additional input drive to the signal before it reaches the filter to add distortion.
                 At 0.0, the signal remains clean and unaltered. As the <at>drive</at> value is increased,
-                most filter types will progressively blend in the distortion for a more saturated sound.
+                most filter types will progressively blend in the distortion for a more saturated sound. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
@@ -267,8 +266,7 @@
             </digest>
             <description>
                 Determines the extent to which the envelope modulation affects the filter
-                frequency.
-            </description>
+                frequency. [-1., 1.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Envelope Amount"/>
@@ -279,7 +277,7 @@
                 Envelope Attack
             </digest>
             <description>
-                Sets how quickly the envelope responds to rising input levels.
+                Sets how quickly the envelope responds to rising input levels. [0., 0.1]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
@@ -304,7 +302,7 @@
                 Envelope Release
             </digest>
             <description>
-                Sets how quickly the envelope responds to falling input levels.
+                Sets how quickly the envelope responds to falling input levels. [0., 3.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Envelope"/>
@@ -446,8 +444,7 @@
                 Filter Frequency
             </digest>
             <description>
-                Sets the filter cutoff frequency
-            </description>
+                Sets the filter cutoff frequency [20., 20000.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Frequency"/>
             </attributelist>
@@ -457,7 +454,7 @@
                 LFO Amount
             </digest>
             <description>
-                Sets the amount of LFO modulation.
+                Sets the amount of LFO modulation. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
@@ -469,8 +466,7 @@
                 LFO Morph
             </digest>
             <description>
-                Morphs the LFO waveform.
-            </description>
+                Morphs the LFO waveform. [-1., 1.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Morph"/>
@@ -482,7 +478,7 @@
             </digest>
             <description>
                 Adjusts the offset between the left and right LFO channels. At 180 degrees, the LFO
-                channels will be perfectly out of phase.
+                channels will be perfectly out of phase. [0., 360.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
@@ -494,7 +490,7 @@
                 LFO Phase Offset
             </digest>
             <description>
-                Shifts the starting point of both LFO channels along their waveforms.
+                Shifts the starting point of both LFO channels along their waveforms. [0., 360.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
@@ -539,8 +535,7 @@
                 LFO Rate
             </digest>
             <description>
-                TEXT_HERE
-            </description>
+                Sets the LFO rate in Hz. [0.1, 60.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="LFO Rate"/>
@@ -551,7 +546,7 @@
                 LFO Smoothing
             </digest>
             <description>
-                Applies smoothing to the LFO Sample and Hold waveform.
+                Applies smoothing to the LFO Sample and Hold waveform. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
@@ -563,7 +558,7 @@
                 LFO Spin
             </digest>
             <description>
-                Detunes the left and right LFOs relative to each other.
+                Detunes the left and right LFOs relative to each other. [0., 0.5]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
@@ -624,7 +619,7 @@
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="LFO"/>
-                <attribute name="enumvals" get="1" set="1" type="atom" size="8">
+                <attribute name="enumvals" get="1" set="1" type="atom" size="14">
                     <enumlist>
                         <enum name="Sine">
                             <digest>
@@ -642,7 +637,39 @@
                                 TEXT_HERE
                             </description>
                         </enum>
-                        <enum name="Saw">
+                        <enum name="Analog Triangle">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 8-Step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Triangle 16-Step">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Up">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Saw Down">
                             <digest>
                                 TEXT_HERE
                             </digest>
@@ -651,6 +678,30 @@
                             </description>
                         </enum>
                         <enum name="Square">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Random Sample and Hold">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
+                        <enum name="Wander">
                             <digest>
                                 TEXT_HERE
                             </digest>
@@ -674,15 +725,7 @@
                                 TEXT_HERE
                             </description>
                         </enum>
-                        <enum name="Wander">
-                            <digest>
-                                TEXT_HERE
-                            </digest>
-                            <description>
-                                TEXT_HERE
-                            </description>
-                        </enum>
-                        <enum name="Sample and Hold">
+                        <enum name="Sharktooth">
                             <digest>
                                 TEXT_HERE
                             </digest>
@@ -701,7 +744,7 @@
                 Dry/wet
             </digest>
             <description>
-                Sets the dry/wet mix of the output signal.
+                Sets the dry/wet mix of the output signal. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
@@ -721,7 +764,7 @@
                 <br/>
                 For the Notch+LP filter, you can shift the position of the notch relative to
                 the low-pass cutoff. For the Vowel filter, you can increasingly normalize the gain of the
-                formants.
+                formants. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
@@ -782,8 +825,7 @@
                 Output Gain
             </digest>
             <description>
-                Defines the wet signal level at the output of the device in dB.
-            </description>
+                Defines the wet signal level at the output of the device in dB. [-70., 0.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Output Gain"/>
             </attributelist>
@@ -805,7 +847,7 @@
                 Filter Resonance
             </digest>
             <description>
-                Defines the amount of emphasis at the cutoff frequency specified by <at>frequency</at>.
+                Defines the amount of emphasis at the cutoff frequency specified by <at>frequency</at>. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
@@ -898,8 +940,7 @@
                 Sidechain EQ Frequency
             </digest>
             <description>
-                Sets the frequency of sidechain input EQ filtering.
-            </description>
+                Sets the frequency of sidechain input EQ filtering. [30., 15000.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ Frequency"/>
@@ -910,8 +951,7 @@
                 Sidechain Gain
             </digest>
             <description>
-                Adjusts the level of the external sidechain signal.
-            </description>
+                Adjusts the level of the external sidechain signal. [-15., 15.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain Gain"/>
@@ -952,8 +992,7 @@
                 Sidechain EQ Q
             </digest>
             <description>
-                Sets the resonance of the sidechain EQ filter.
-            </description>
+                Sets the resonance of the sidechain EQ filter. [0.1, 12.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Sidechain"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sidechain EQ Q"/>
@@ -977,7 +1016,7 @@
                 Vowel Formant
             </digest>
             <description>
-                Morphs through the following vowels: a, e, i, o, and u.
+                Morphs through the following vowels: a, e, i, o, and u. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
@@ -989,8 +1028,7 @@
                 Vowel Pitch
             </digest>
             <description>
-                Shifts the formants up or down by the set number of semitones.
-            </description>
+                Shifts the formants up or down by the set number of semitones. [-36., 36.]</description>
             <attributelist>
                 <attribute name="category" get="1" set="1" type="symbol" size="1" value="Filter"/>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Vowel Pitch"/>

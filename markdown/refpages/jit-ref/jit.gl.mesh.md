@@ -204,6 +204,10 @@ Values:
 
 TEXT_HERE
 
+### instances `(int, get/set)`
+
+TEXT_HERE
+
 ### smooth_tangents `(int, get/set)`
 
 *Smooth Tangents*
@@ -219,6 +223,14 @@ Enables smooth tangents calculations when `auto_tangents` is enabled (default = 
 Transform feedback object name
 
 When set to the `name` of an existing `jit.gl.tf` object, this mesh will be bound to that object and used to render the transform feedback processs.
+
+### usebvh `(int, get/set)`
+
+*Use BVH*
+
+Enable BVH-based picking
+
+Enable BVH-based picking (default = 1). When enabled, jit.gl.mesh builds a bounding volume hierarchy from its geometry so that mouse picking hits the actual triangles of the mesh. When disabled, no BVH is built and picking falls back to bounding box testing, faster and less precise. Set this to 0 for meshes where a per-triangle hit isn't meaningful, e.g. an unstructured collection of triangles, or where the geometry changes continuously and you would rather not pay to rebuild the hierarchy. Meshes drawn with a point or line draw_mode have no surface to intersect and use bounding box picking automatically.
 
 ## See Also
 

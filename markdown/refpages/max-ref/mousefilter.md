@@ -56,6 +56,16 @@ Pass the message if the mouse button is up
 
 Performs the same as `list`.
 
+## Attributes
+
+### button `(symbol, get/set)`
+
+*Filter on Mouse Button*
+
+Filter on Mouse Button
+
+The `left` mouse button is the legacy default. The `right` and `middle` buttons can also be used. This attribute can be set either as a single symbol, or as a list (for example, `left right` to filter on both left-click and right-click). You can also pass a list of integers (`1`= `left`, `2`= `right`, `4`= `middle`), or a single integer as a bitfield (`3`= `left`+ `right`). Finally, `none` (or `0`) will disable the filtering entirely.
+
 ## See Also
 
 - [mousestate](mousestate.md)

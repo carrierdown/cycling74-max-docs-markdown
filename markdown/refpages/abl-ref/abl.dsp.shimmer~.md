@@ -91,9 +91,17 @@ Controls the density of the algorithm's reverb tail. Low values produce sparser 
 
 *Freeze*
 
-Freeze
+Freeze reverb tail
 
-Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly.
+Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly. Freezing begins when this attribute is enabled and ends when disabled, so you will most likely want to toggle this attribute while audio is being processed for it to take effect.
+
+### freezein `(int, get/set)`
+
+*Freeze In*
+
+Add incoming signal to the frozen reverb tail
+
+When enabled, new input signals are added to the frozen reverberation. When disabled, `freeze` will endlessly sustain the output of the reverb, and any additional input signals will not be processed until `freeze` is turned off and then back on. This attribute is disabled by default.
 
 ### mix `(float, get/set)`
 

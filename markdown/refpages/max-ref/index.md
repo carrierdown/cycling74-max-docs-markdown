@@ -357,7 +357,6 @@
 - [string.iter](string.iter.md) — Iterate the UTF-8 characters of a string object as individual symbols
 - [string.length](string.length.md) — Determine the length of a string object
 - [string](string.md) — Create or duplicate a string object
-- [string.passcmp](string.passcmp.md) — Route a string by its prefix
 - [string.prepend](string.prepend.md) — Prepend a string to another string object, with an optional separator
 - [string.regexp](string.regexp.md) — Use regular expressions to process input
 - [string.remove](string.remove.md) — Remove a range of characters from a string object
@@ -379,6 +378,7 @@
 - [string.trimend](string.trimend.md) — Trim whitespace from the end of a string object
 - [string.trimstart](string.trimstart.md) — Remove whitespace from the beginning of a string object
 - [string.utf8](string.utf8.md) — Iterate the UTF-8 characters in a string as integers
+- [string.withpass](string.withpass.md) — Route a string by a matching substring
 - [stripnote](stripnote.md) — Filter out note-off messages
 - [strippath](strippath.md) — Separate filename from a full pathname
 - [substitute](substitute.md) — Substitute symbols within a message

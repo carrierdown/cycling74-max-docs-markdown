@@ -367,6 +367,7 @@
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="Timestretching" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="dontsave" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Progress Bar" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>

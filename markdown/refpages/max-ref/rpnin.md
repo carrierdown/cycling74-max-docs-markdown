@@ -61,6 +61,12 @@ When enabled, `rpnin` expects high resolution, 14-bit values from the registered
 
 Default: `1`
 
+Values:
+- `Off` — TEXT_HERE
+- `MSB first` — TEXT_HERE
+- `MSB output` — TEXT_HERE
+- `Output any` — TEXT_HERE
+
 ### permissive `(int, get/set)`
 
 *Permit missing MSB when setting parameter number*

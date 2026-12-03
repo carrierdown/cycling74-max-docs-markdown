@@ -6,7 +6,7 @@
 
 Uses several jit.matrix objects to repeatedly draw an instance of a jit.gl object like `jit.gl.mesh` or `jit.gl.gridshape`. It attaches to a named instance of a jit.gl (OB3D) object provided by the targetname attribute.
 
-Parameters that can be set include position, rotate, rotatexyz, scale, color, and texture. All of these parameters take float32 matrices except texture which takes a char specifying the texture from a list. Parameter matrices can be of differing dim sizes, and will wrap to the dimensions of the matrix specified by the dimparam attribute. For transformation attributes (position, rotate, rotatexyz, and scale), the order parameters are listed in the `glparams` attribute determines the order transformations are applied. The standard jit.gl transformation order is position, rotate, scale. This OB3D object optionally takes one argument: the name of a [drawing context](jitter/graphics_processing.md#graphics-contexts). This is a named instance of a `jit.world`, or `jit.pworld` object, or a `jit.gl.node` sub-context. This value may also be set via the OB3D `drawto` attribute. If no argument is present, the object is implicitly added to the first valid drawing context or sub-context found in the current patch or by searching up the patcher hierarchy. There is an optional second argument which specifies the number of inlets corresponding to the number of arguments in the `glparams` attribute. If this second argument is not present, the default number of inlets is two. Those inlets will be for position and scale if the `glparams` attribute is not specified. If there are `glparams`, it defaults to the first two specified params.
+Parameters that can be set include position, rotate, rotatexyz, scale, color, texcoord, and texture. All of these parameters take float32 matrices except texture which takes a char specifying the texture from a list. Parameter matrices can be of differing dim sizes, and will wrap to the dimensions of the matrix specified by the dimparam attribute. For transformation attributes (position, rotate, rotatexyz, and scale), the order parameters are listed in the `glparams` attribute determines the order transformations are applied. The standard jit.gl transformation order is position, rotate, scale. This OB3D object optionally takes one argument: the name of a [drawing context](jitter/graphics_processing.md#graphics-contexts). This is a named instance of a `jit.world`, or `jit.pworld` object, or a `jit.gl.node` sub-context. This value may also be set via the OB3D `drawto` attribute. If no argument is present, the object is implicitly added to the first valid drawing context or sub-context found in the current patch or by searching up the patcher hierarchy. There is an optional second argument which specifies the number of inlets corresponding to the number of arguments in the `glparams` attribute. If this second argument is not present, the default number of inlets is two. Those inlets will be for position and scale if the `glparams` attribute is not specified. If there are `glparams`, it defaults to the first two specified params.
 
 **Tags:** Jitter, Jitter OpenGL
 
@@ -57,6 +57,12 @@ Specifies a named matrix to use for the rotatexyz parameter if it's in the glpar
 Set the scale parameter
 
 Specifies a named matrix to use for the scale parameter if it's in the glparams list. Must be a 3-plane float32 matrix.
+
+### `texcoord_matrix matrix name`
+
+Set the texcoord parameter
+
+Specifies a named matrix to use for the texcoord parameter if it's in the glparams list. Must be a 4-plane float32 matrix. The texcoord glparam provides per-instance UV remapping for texture atlas sampling. Each instance receives a vec4 (u_start, v_start, u_end, v_end) that remaps texture coordinates from the default 0–1 range to a sub-region.
 
 ### `texture_matrix matrix name`
 

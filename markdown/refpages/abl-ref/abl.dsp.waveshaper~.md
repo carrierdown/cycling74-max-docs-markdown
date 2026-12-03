@@ -110,7 +110,7 @@ Linearity works with the curve and depth parameters to alter the linear portion 
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### oversample `(int, get/set)`
 

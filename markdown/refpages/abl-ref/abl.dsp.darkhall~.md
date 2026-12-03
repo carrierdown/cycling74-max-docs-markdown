@@ -99,9 +99,17 @@ Adjusts the approximate time in seconds required for the algorithm's reverb tail
 
 *Freeze*
 
-Freeze
+Freeze reverb tail
 
-Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly.
+Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly. Freezing begins when this attribute is enabled and ends when disabled, so you will most likely want to toggle this attribute while audio is being processed for it to take effect.
+
+### freezein `(int, get/set)`
+
+*Freeze In*
+
+Add incoming signal to the frozen reverb tail
+
+When enabled, new input signals are added to the frozen reverberation. When disabled, `freeze` will endlessly sustain the output of the reverb, and any additional input signals will not be processed until `freeze` is turned off and then back on. This attribute is disabled by default.
 
 ### mix `(float, get/set)`
 
@@ -121,9 +129,9 @@ Controls the amount of movement within the algorithm's reverb tail. Less modulat
 
 ### shape `(float, get/set)`
 
-*Modulation Amount*
+*Shape*
 
-Modulation Amount
+Shape
 
 Transforms the artificial space's sonic characteristics from small and resonant to large and diffused. [0., 1.]
 

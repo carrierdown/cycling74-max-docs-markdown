@@ -83,7 +83,7 @@ Invert the feedback polarity.
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### mod `(float, get/set)`
 
@@ -123,7 +123,7 @@ Sets the amount of distortion and filtering. [0., 1.]
 
 Stereo Width
 
-Sets the stereo width where 0 is mono, 0.5 is unchanged, and 1 is the maximum increased width. [0., 1.]
+Sets the stereo width where 0 is mono, 1 is unchanged, and 2 is the maximum increased width (default = 0.5). [0., 2.]
 
 ### ins `(symbol, get/set)`
 

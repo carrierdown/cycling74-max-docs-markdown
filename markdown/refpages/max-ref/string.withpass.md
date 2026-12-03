@@ -1,10 +1,10 @@
-# string.passcmp
+# string.withpass
 
 **Module:** max · **Category:** String
 
-> Route a string by its prefix
+> Route a string by a matching substring
 
-Route a string to one of several outputs based on its prefix. Similar to `routepass` but for strings.
+Route a string to one of several outputs based on a substring match. Similar to `routepass` but for strings. This object was renamed from `string.passcmp` (which is now an alias to this object), the functionality remains the same.
 
 **Tags:** TEXT_HERE
 
@@ -18,11 +18,11 @@ Route a string to one of several outputs based on its prefix. Similar to `routep
 
 ## Arguments
 
-### match prefixes `list`
+### match substrings `list`
 
-prefixes to route
+substrings to route
 
-Determines the number of outlets. The last outlet will always be for unmatched strings. Prefixes are routed in order, so the first prefix to match (from left to right) will capture the string for output, even if later prefixes would also have matched.
+Determines the number of outlets. The last outlet will always be for unmatched strings. Substrings are routed in order, so the first substring to match (from left to right) will capture the string for output, even if later substrings would also have matched. Use `match` to determine *where* in the incoming string the provided substrings should match (prefix, suffix, anywhere, etc.).
 
 ## Messages
 
@@ -58,9 +58,9 @@ Convert an incoming list to a string, then process as described for the `string`
 
 ### `string ARG_NAME_0`
 
-Route a string by its prefix
+Route a string by its substring
 
-Match the string with each of the prefixes supplied as arguments to the object. If a prefix matches, output the string from the connected outlet. If no prefixes match, output the string from the last (overflow) outlet. Prefixes are routed in order, so the first prefix to match (from left to right) will capture the string for output, even if later prefixes would also have matched.
+Match the string with each of the substrings supplied as arguments to the object. If a substring matches, output the string from the connected outlet. If no substrings match, output the string from the last (overflow) outlet. Substrings are routed in order, so the first substring to match (from left to right) will capture the string for output, even if later substrings would also have matched. Use `match` to determine *where* in the incoming string the provided substrings should match (prefix, suffix, anywhere, etc.).
 
 ## Attributes
 
@@ -70,7 +70,7 @@ Match the string with each of the prefixes supplied as arguments to the object. 
 
 Matching Mode
 
-By default `string.passcmp` will attempt to match starting at the beginning of the input string. However, some options are available.
+By default `string.withpass` will attempt to match starting at the beginning of the input string. However, some options are available.
 
 Values:
 - `Start` — Match the beginning

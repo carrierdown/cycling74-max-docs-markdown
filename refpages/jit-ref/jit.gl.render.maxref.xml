@@ -424,6 +424,7 @@
 		</attribute>
 	</attributelist>
 	<jitterattributelist>
+		<jitterattribute name="alpha_mode" />
 		<jitterattribute name="anchor" />
 		<jitterattribute name="antialias" />
 		<jitterattribute name="auto_material" />

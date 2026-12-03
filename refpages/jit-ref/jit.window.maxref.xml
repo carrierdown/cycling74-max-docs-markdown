@@ -56,10 +56,13 @@
 	<methodlist>
 		<method name="(mouse)">
 			<digest>
-				Double-click to bring the <o>jit.window</o> to front
+				Mouse events and double-click to bring window to front
 			</digest>
 			<description>
-				TEXT_HERE
+				Double-click on the object box brings the window to front, and mouse events on the window are reported out the dump outlet preceded by the symbol <m>mouse</m> when the left mouse button is down, or <m>mouseidle</m> if <at>idlemouse</at> is enabled.
+				<br />
+				<br />
+				The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 			</description>
 		</method>
 		<method name="front">
@@ -234,10 +237,10 @@
 		</attribute>
 		<attribute name="idlemouse" get="1" set="1" type="int" size="1">
 			<digest>
-				Enable mouse idle events
+				Mouse idle events enable
 			</digest>
 			<description>
-				Enable mouse idle events
+				When enabled, idle mouse events are reported (default = 0). When disabled mouse events are only reported when the mouse button is down.
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Idlemouse" />
@@ -453,11 +456,11 @@
 	</examplelist>
 	<!--SEEALSO-->
 	<seealsolist>
-		<seealso name="jit.gl.render">
-			Render Open GL
-		</seealso>
-		<seealso name="jit.pwindow">
-			In-Patcher Window
-		</seealso>
+		<seealsolist>
+			<seealso name="jit.world" />
+			<seealso name="jit.pwindow" />
+			<seealso name="jit.pworld" />
+			<seealso name="jit.gl.render" />
+		</seealsolist>
 	</seealsolist>
 </c74object>

@@ -184,7 +184,7 @@
 				Frequency lock enable
 			</digest>
 			<description>
-				When <at>lock</at> is set to 1, the <o>phasor~</o> is synchronized to the Max (or Max for Live) transport. When the transport is off, the <o>phasor~</o> will output a frequency of zero. For accurate timing, <link type="userguide" name="scheduler">Scheduler in Audio Interrupt</link> must be enabled. The <at>lock</at> attribute will only accept frequencies specified using notevalues.
+				When <at>lock</at> is set to 1, the <o>phasor~</o> is synchronized to the Max (or Max for Live) transport. When the transport is off, the <o>phasor~</o> will output a frequency of zero. For accurate timing, <link type="userguide" name="scheduler">Scheduler in Audio Interrupt</link> must be enabled. When the <at>lock</at> attribute is enabled, frequency can only be set with tempo-relative Max <link type="userguide" name="time_value_syntax">time formats</link> syntax (for example: ticks, bars.beats.units, or notevalues).
 			</description>
 			<attributelist>
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />

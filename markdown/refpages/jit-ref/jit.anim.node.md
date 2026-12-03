@@ -342,6 +342,18 @@ Local scaling factor
 
 The local 3D scaling factor in the form x y z (default = 1. 1. 1.)
 
+### scalemode `(symbol, get/set)`
+
+*Scale Mode*
+
+Determines which axes inherited `parentscale` is applied along
+
+Determines which axes the inherited `parentscale` is applied along when `inherit_scale` is enabled (default = local). Has no effect when `inherit_scale` is disabled or when this node has no parent.
+
+Values:
+- `local` — Inherited scale applied along this node's local (rotated) axes
+- `parent` — Inherited scale applied along the parent's axes
+
 ### transform `(float, size 16, get/set)`
 
 *Transform*

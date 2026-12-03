@@ -524,6 +524,7 @@ Default: `0`
 Values:
 - `Free` — TEXT_HERE
 - `Shift` — TEXT_HERE
+- `Reorder` — TEXT_HERE
 
 ### mousereport `(int, get/set)`
 

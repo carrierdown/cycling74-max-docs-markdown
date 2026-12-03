@@ -62,6 +62,17 @@
 				TEXT_HERE
 			</description>
 		</method>
+		<method name="string">
+			<arglist>
+				<arg name="string-name" type="symbol" optional="0" />
+			</arglist>
+			<digest>
+				Dictionary syntax, JSON, or a compressed form of either, as a string object, from which a dictionary will be created
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>

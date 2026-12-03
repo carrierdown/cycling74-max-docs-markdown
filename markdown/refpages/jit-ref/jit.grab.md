@@ -130,7 +130,7 @@ The portion of the output matrix used for decompressing media to the internal ma
 
 Video engine backend.
 
-Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include `avf` (Mac only), `qt`, and `viddll`.
+Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the [Video Engine](jitter/video_engine) Max preference.
 
 ### format `(int, get/set)`
 
@@ -238,5 +238,7 @@ The current video digitizer (default = 0)
 
 ## See Also
 
-- [jit.qt.movie](jit.qt.movie.md)
-- [jit.qt.record](jit.qt.record.md)
+- [jit.movie](jit.movie.md)
+- [jit.movie~](jit.movie~.md)
+- [jit.record](jit.record.md)
+- [jit.vcr](jit.vcr.md)

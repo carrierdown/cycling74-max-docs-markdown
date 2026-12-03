@@ -112,6 +112,19 @@
 		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
+	<attributelist>
+		<attribute name="button" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Filter on Mouse Button
+			</digest>
+			<description>
+				The <m>left</m> mouse button is the legacy default. The <m>right</m> and <m>middle</m> buttons can also be used. This attribute can be set either as a single symbol, or as a list (for example, <m>left right</m> to filter on both left-click and right-click). You can also pass a list of integers (<m>1</m>= <m>left</m>, <m>2</m>= <m>right</m>, <m>4</m>= <m>middle</m>), or a single integer as a bitfield (<m>3</m>= <m>left</m>+ <m>right</m>). Finally, <m>none</m> (or <m>0</m>) will disable the filtering entirely.
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter on Mouse Button" />
+			</attributelist>
+		</attribute>
+	</attributelist>
 	<!--EXAMPLE-->
 	<examplelist>
 		<example img="mousefilter.png" caption="Nothing gets through unless the mouse is up" />

@@ -79,6 +79,29 @@
 	</jittermethodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>
+		<attribute name="adapt" get="1" set="1" type="int" size="1">
+			<digest>
+				Adapt texture dims to input
+			</digest>
+			<description>
+				Adapt the readback texture dimensions to the input texture dimensions (default = 1).
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Adapt" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
+		<attribute name="dim" get="1" set="1" type="int" size="2">
+			<digest>
+				Readback texture dimensions
+			</digest>
+			<description>
+				Readback texture dimensions, used when <at>adapt</at>= 0 (default = 640 480).
+			</description>
+			<attributelist>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Readback Dimensions" />
+			</attributelist>
+		</attribute>
 		<attribute name="matrixoutput" get="1" set="1" type="int" size="1">
 			<digest>
 				Output a copy of the frame buffer

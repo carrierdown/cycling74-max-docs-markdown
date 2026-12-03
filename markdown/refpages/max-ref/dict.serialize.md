@@ -30,7 +30,7 @@ TEXT_HERE
 
 ### compress `(int, get/set)`
 
-*Compress*
+*Compress Output*
 
 Apply compression to the serialized dictionary
 
@@ -39,6 +39,18 @@ Apply compression to the serialized dictionary
 *Mode*
 
 Switch between dictionary syntax and JSON format
+
+Values:
+- `dictionary` — TEXT_HERE
+- `json` — TEXT_HERE
+
+### stringmode `(int, get/set)`
+
+*Output Result as String*
+
+Output Result as String
+
+Place the serialized dictionary (either format, compressed or uncompressed) into a string object. Outputs the string object's name preceded by the word `string`.
 
 ## See Also
 

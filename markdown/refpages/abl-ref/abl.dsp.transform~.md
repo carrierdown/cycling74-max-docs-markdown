@@ -81,6 +81,7 @@ Values:
 - `Slew up and down` — Slew up and down
 - `Triggered envelope` — Triggered envelope
 - `Comparator` — Comparator
+- `Scrambler` — Scrambler
 
 ## See Also
 

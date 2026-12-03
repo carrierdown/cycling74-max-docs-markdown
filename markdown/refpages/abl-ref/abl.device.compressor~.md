@@ -109,3 +109,7 @@ Sets the input level (in dB) at which compression will begin. [-70.6, 6.]
 Control Inlets
 
 Declares additional inlets that can be used to control float-type attributes at either event or signal rate. Any declared attributes already mapped to inlets will be ignored. This attribute can only be set when the object is instantiated.
+
+## See Also
+
+- [abl.device.stereocompressor~](abl.device.stereocompressor~.md)

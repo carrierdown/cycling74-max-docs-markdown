@@ -141,5 +141,5 @@ The username, if needed for upload and download (default = [none])
 
 ## See Also
 
-- [jit.qt.movie](jit.qt.movie.md)
+- [jit.movie](jit.movie.md)
 - [jit.textfile](jit.textfile.md)

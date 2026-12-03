@@ -163,6 +163,27 @@
 				Each inlet of <o>sfrecord~</o> accepts a signal which is recorded to a channel of an audio file when recording is turned on.
 			</description>
 		</method>
+		<method name="start">
+			<arglist>
+				<arg name="filename" optional="0" type="symbol" />
+				<arg name="channelcount" optional="1" type="int" />
+			</arglist>
+			<digest>
+				Start recording a file
+			</digest>
+			<description>
+				The <m>start</m> message accepts a filename argument and an optional argument to set the number of channels to record. If audio is on, <m>start</m> creates the file for recording and begins recording immediately. If audio is off when <m>start</m> is received, recording will begin as soon as audio is turned on.
+			</description>
+		</method>
+		<method name="stop">
+			<arglist />
+			<digest>
+				Stop recording
+			</digest>
+			<description>
+				The <m>stop</m> message stops the current recording and closes the file being written.
+			</description>
+		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>

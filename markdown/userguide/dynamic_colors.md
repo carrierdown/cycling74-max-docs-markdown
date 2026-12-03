@@ -5,7 +5,7 @@ description: "Dynamic colors automatically follow the active Max theme, so your 
 
 # Dynamic Colors
 
-**Dynamic Colors** automatically follow the active Max color theme, rather than remainining fixed. An object or a patcher can have a **Fixed Color**, like `1.0, 0.0, 1.0, 1.0`, which will not change when the current [**Color Theme**](./color_themes.md) changes. However, a color can also be specified by name. In this case, the actual color as it appears on screen is dynamic, and will change when the current color theme changes. You can get and set colors in the current theme using the [themecolor](/reference/themecolor) object.
+**Dynamic Colors** automatically follow the active Max color theme, rather than remainining fixed. An object or a patcher can have a **Fixed Color**, like `1.0, 0.0, 1.0, 1.0`, which will not change when the current [**Color Theme**](./color_themes.md) changes. However, a color can also be specified by name. In this case, the actual color as it appears on screen is dynamic, and will change when the current color theme changes. You can get and set colors in the current theme using the [themecolor](/reference/themecolor) object. You can also get dynamic colors using JavaScript.
 
 ## Max for Live
 
@@ -36,6 +36,14 @@ Send an object a message like `elementcolor "Hot Inlet Circle Color"` to set the
 *Someone set the elementcolor of this slider to be the same as a hot inlet.*
 
 A full overview of all Dynamic colors and their names can be found in the "view all" tab of the [themecolor](/reference/themecolor) object help patcher.
+
+## Accessing Dynamic Colors from JavaScript
+
+Inside a JavaScript object like [v8](/reference/v8), [v8ui](/reference/v8ui), or [v8.codebox](/reference/v8.codebox), you can access dynamic colors using the [max.getcolor](https://appdocs.cycling74.com/apiref/js/max#getcolor) function. For example, `max.getcolor(“live_lcd_bg”)` will return the color associated with the *LCD Background* color. If you're using this color with a [custom UI object](./custom_ui_objects.md), it's recommended to fetch this color in your `paint()` method. Since `paint()` is called automatically whenever the theme changes, this guaranetees that your `paint()` function will always be called with up-to-date colors from the current theme.
+
+It's also possible to set the value of a dynamic color in the current theme using the [max.setcolor](https://appdocs.cycling74.com/apiref/js/max#setcolor) function. You could use this function to update the current theme dynamically. Note that this function is only available in **v8**.
+
+The JavaScript API [max.getcolor](https://appdocs.cycling74.com/apiref/js/max#getcolor) and [max.setcolor](https://appdocs.cycling74.com/apiref/js/max#setcolor) functions use theme color *ids*, while the [themecolor](/reference/themecolor) object uses theme color display names.
 
 ## Limitations
 

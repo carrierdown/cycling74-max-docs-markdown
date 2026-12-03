@@ -296,6 +296,24 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
+		<attribute name="inputrangemode" get="1" set="1" type="int" size="1">
+			<digest>
+				Use Output Range for Input
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+			<attributelist>
+				<attribute name="category" get="1" set="1" type="atom" size="1" value="Value" />
+				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
+				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="9.2.0" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Use Output Range for Input" />
+				<attribute name="order" get="1" set="1" type="int" size="1" value="3" />
+				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
 		<attribute name="listmode" get="1" set="1" type="int" size="1">
 			<digest>
 				List output mode
@@ -324,7 +342,7 @@
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Value" />
 				<attribute name="default" get="1" set="1" type="float" size="1" value="0." />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Minimum Value" />
-				<attribute name="order" get="1" set="1" type="int" size="1" value="4" />
+				<attribute name="order" get="1" set="1" type="int" size="1" value="5" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</attribute>
@@ -339,7 +357,7 @@
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Value" />
 				<attribute name="default" get="1" set="1" type="float" size="1" value="1." />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Step Multiplier" />
-				<attribute name="order" get="1" set="1" type="int" size="1" value="5" />
+				<attribute name="order" get="1" set="1" type="int" size="1" value="6" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</attribute>
@@ -456,7 +474,7 @@
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Value" />
 				<attribute name="default" get="1" set="1" type="float" size="1" value="128." />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Range" />
-				<attribute name="order" get="1" set="1" type="int" size="1" value="3" />
+				<attribute name="order" get="1" set="1" type="int" size="1" value="4" />
 				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>

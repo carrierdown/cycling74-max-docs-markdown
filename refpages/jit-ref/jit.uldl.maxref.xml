@@ -237,11 +237,7 @@
 	</examplelist>
 	<!--SEEALSO-->
 	<seealsolist>
-		<seealso name="jit.qt.movie">
-			Play or edit a movie
-		</seealso>
-		<seealso name="jit.textfile">
-			Read and write a matrix as an ASCII text file
-		</seealso>
+		<seealso name="jit.movie" />
+		<seealso name="jit.textfile" />
 	</seealsolist>
 </c74object>

@@ -170,6 +170,15 @@
 				Manually links the shader object.
 			</description>
 		</method>
+		<method name="open">
+			<arglist />
+			<digest>
+				Opens the shader editor
+			</digest>
+			<description>
+				Opens the shader editor. If no file is loaded the editor will load a starter shader to use as the basis for a new shader. This file must be saved to disk for use after the editor is closed.
+			</description>
+		</method>
 		<method name="param">
 			<arglist />
 			<digest>

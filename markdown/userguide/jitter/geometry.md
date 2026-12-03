@@ -45,7 +45,7 @@ Use the [jit.geom.shape](/reference/jit.geom.shape) object to create a simple ge
 
 *Use jit.geom.togeom to convert a Jitter matrix to a geometry*
 
-If you're not working with the output of [jit.gl.model](/reference/jit.gl.model) or [jit.gl.gridshape](/reference/jit.gl.gridshape), then you'll need to make sure that the input to [jit.geom.togeom](/reference/jit.geom.togeom) follows the [standard for 3D surfaces](./graphics_processing.md#using-matrixoutput-with-jitglgridshape) as represented by a Jitter matrix.
+If you're not working with the output of [jit.gl.model](/reference/jit.gl.model) or [jit.gl.gridshape](/reference/jit.gl.gridshape), then you'll need to make sure that the input to [jit.geom.togeom](/reference/jit.geom.togeom) follows the [standard for 3D surfaces](./graphics_processing.md#using-matrixoutput-with-jit_gl_gridshape) as represented by a Jitter matrix.
 
 ## Remeshing, Subdividing, Decimating
 

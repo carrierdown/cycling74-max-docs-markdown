@@ -155,7 +155,7 @@
             <digest>
                 Dry/wet
             </digest>
-            <description>Sets the dry/wet mix of the output signal</description>
+            <description>Sets the dry/wet mix of the output signal [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
             </attributelist>
@@ -191,8 +191,8 @@
             <digest>
                 Stereo Width
             </digest>
-            <description>Sets the stereo width where 0 is mono, 0.5 is unchanged, and 1 is the maximum increased width.
-                [0., 1.]
+            <description>Sets the stereo width where 0 is mono, 1 is unchanged, and 2 is the maximum increased width
+                (default = 0.5). [0., 2.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo Width"/>

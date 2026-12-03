@@ -196,8 +196,6 @@
 	</examplelist>
 	<!--SEEALSO-->
 	<seealsolist>
-		<seealso name="jit.broadcast" />
 		<seealso name="jit.net.recv" />
-		<seealso name="jit.qt.broadcast" />
 	</seealsolist>
 </c74object>

@@ -37,7 +37,7 @@ Use the **Preferences** window to control the behavior of the whole application,
 
 |  |  |
 | --- | --- |
-| Audio Driver | Choose an audio driver from the menu. Mac users will typically use *Core Audio* while Windows user will use *MME* (is this right?) or *ASIO*. The *NonRealTime* driver permits you to capture audio processing to a sound file. For more information on the NonRealTime driver, refer to [Recording](./recording.md). To disable audio, choose *None* as the driver. |
+| Audio Driver | Choose an audio driver from the menu. Mac users will typically use *Core Audio* while Windows users will use *ASIO* or *WASAPI*. The *NonRealTime* driver permits you to capture audio processing to a sound file. For more information on the NonRealTime driver, refer to [Recording](./recording.md). To disable audio, choose *None* as the driver. |
 | Input Device | Choose a device for audio input. For the selected audio driver, the Input Device menu will display the available audio input devices. |
 | Output Device | Choose a device for audio output. For the selected audio driver, the Input Device menu will display the available audio output devices. |
 | Other Driver Options | Depending on the selected audio driver, there may be more options available below the Output Device. |

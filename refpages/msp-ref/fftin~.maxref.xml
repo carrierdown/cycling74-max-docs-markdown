@@ -90,6 +90,15 @@
 				Dummy inlet. The signal input for an <o>fftin~</o> object is an inlet in the <o>pfft~</o> subpatcher which contains the object.
 			</description>
 		</method>
+		<method name="updatewindow">
+			<arglist />
+			<digest>
+				Rebuild the input window
+			</digest>
+			<description>
+				Rebuilds the window from the current attributes or user window buffer and publishes the complete window at the next FFT frame boundary. The audio thread is not blocked. Before DSP initialization, or while another window update is pending, the message has no effect.
+			</description>
+		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>

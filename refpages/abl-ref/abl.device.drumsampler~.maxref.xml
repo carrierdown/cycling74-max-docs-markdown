@@ -139,8 +139,7 @@
                 Attack Time
             </digest>
             <description>
-                Sets the time needed to travel from the initial level to the peak level in seconds.
-            </description>
+                Sets the time needed to travel from the initial level to the peak level in seconds. [0.0001, 20.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Attack Time"/>
             </attributelist>
@@ -150,7 +149,7 @@
                 Filter Cutoff
             </digest>
             <description>
-                Sets the filter cutoff frequency in Hz.
+                Sets the filter cutoff frequency in Hz. [30., 22000.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Cutoff"/>
@@ -161,8 +160,7 @@
                 Decay Time
             </digest>
             <description>
-                Sets the amount of time in seconds for the envelope to travel from the peak level to zero.
-            </description>
+                Sets the amount of time in seconds for the envelope to travel from the peak level to zero. [0.001, 60.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Decay Time"/>
             </attributelist>
@@ -172,8 +170,7 @@
                 Detune
             </digest>
             <description>
-                Sets the global detune amount in cents.
-            </description>
+                Sets the global detune amount in cents. [-0.5, 0.5]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Detune"/>
             </attributelist>
@@ -183,8 +180,7 @@
                 8-Bit Decay
             </digest>
             <description>
-                Sets the decay time for the internal low-pass filter of the 8-bit effect.
-            </description>
+                Sets the decay time for the internal low-pass filter of the 8-bit effect. [0.01, 5.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="8-Bit Decay"/>
             </attributelist>
@@ -194,8 +190,7 @@
                 8-Bit Rate
             </digest>
             <description>
-                Sets the sample rate to be used to play back the sample.
-            </description>
+                Sets the sample rate to be used to play back the sample. [1000., 30000.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="8-Bit Rate"/>
             </attributelist>
@@ -297,8 +292,7 @@
                 FM Amount
             </digest>
             <description>
-                Sets the amount of frequency modulation applied to the sample.
-            </description>
+                Sets the amount of frequency modulation applied to the sample. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Amount"/>
             </attributelist>
@@ -310,8 +304,7 @@
             <description>
                 Sets the frequency used to modulate the sample's pitch. Note that the frequency will be adjusted based
                 on
-                the global pitch controls and the MIDI note played.
-            </description>
+                the global pitch controls and the MIDI note played. [10., 4500.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="FM Frequency"/>
             </attributelist>
@@ -421,8 +414,7 @@
                 Sample Gain
             </digest>
             <description>
-                Sets the sample gain in dB.
-            </description>
+                Sets the sample gain in dB. [-70., 24.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Gain"/>
             </attributelist>
@@ -433,8 +425,7 @@
             </digest>
             <description>
                 Sets the amount of time in seconds that the amplitude will be kept at the peak level after reaching the
-                attack time. This has no effect when the envelope mode is set to gate.
-            </description>
+                attack time. This has no effect when the envelope mode is set to gate. [0.001, 60.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Hold Time"/>
             </attributelist>
@@ -444,7 +435,7 @@
                 Sample Length
             </digest>
             <description>
-                Sets the length of the sample region that is played, calculated as a percentage of the sample's length.
+                Sets the length of the sample region that is played, calculated as a percentage of the sample's length. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Length"/>
@@ -456,8 +447,7 @@
             </digest>
             <description>
                 Sets the length of the loop. Note that the loop length will be adjusted based on the global pitch
-                controls and the MIDI note played.
-            </description>
+                controls and the MIDI note played. [0.01, 0.5]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Loop Length"/>
             </attributelist>
@@ -468,8 +458,7 @@
             </digest>
             <description>
                 Sets the loop start point in relation to the sample start point. Note that the loop offset will be
-                adjusted based on the global pitch controls and MIDI note played.
-            </description>
+                adjusted based on the global pitch controls and MIDI note played. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Loop Offset"/>
             </attributelist>
@@ -479,8 +468,7 @@
                 Modulation Amount
             </digest>
             <description>
-                Sets the modulation amount.
-            </description>
+                Sets the modulation amount. [-1., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Modulation Amount"/>
             </attributelist>
@@ -587,8 +575,7 @@
             </digest>
             <description>
                 Sets the level of the noise oscillator. Note that the oscillator's envelope uses the global attack and
-                decay settings.
-            </description>
+                decay settings. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Amount"/>
             </attributelist>
@@ -600,8 +587,7 @@
             <description>
                 Sets the frequency used to filter the noise oscillator. Note that the frequency will be adjusted based
                 on
-                the global pitch controls and the MIDI note played.
-            </description>
+                the global pitch controls and the MIDI note played. [180., 15000.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Noise Color"/>
             </attributelist>
@@ -611,8 +597,7 @@
                 Panning
             </digest>
             <description>
-                Sets the global panning.
-            </description>
+                Sets the global panning. [-1., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Panning"/>
             </attributelist>
@@ -622,8 +607,7 @@
                 Filter Peak Gain
             </digest>
             <description>
-                Sets the peak gain in dB for the peak filter.
-            </description>
+                Sets the peak gain in dB for the peak filter. [-12., 12.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Peak Gain"/>
             </attributelist>
@@ -634,8 +618,7 @@
             </digest>
             <description>
                 Sets the amount of pitch modulation applied to the sample. Positive or negative values can be used,
-                resulting in higher or lower pitch, respectively.
-            </description>
+                resulting in higher or lower pitch, respectively. [-1., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Envelope Amount"/>
             </attributelist>
@@ -645,8 +628,7 @@
                 Pitch Envelope Decay
             </digest>
             <description>
-                Sets the time required for the pitch to go back to the base value as determined by the pitch controls.
-            </description>
+                Sets the time required for the pitch to go back to the base value as determined by the pitch controls. [0.005, 2.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Envelope Decay"/>
             </attributelist>
@@ -656,8 +638,7 @@
                 Punch Amount
             </digest>
             <description>
-                Sets the amount of ducking applied to the sample.
-            </description>
+                Sets the amount of ducking applied to the sample. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Punch Amount"/>
             </attributelist>
@@ -667,8 +648,7 @@
                 Punch Release
             </digest>
             <description>
-                Sets the time in seconds for the gain reduction to fall back to zero after the initial trigger.
-            </description>
+                Sets the time in seconds for the gain reduction to fall back to zero after the initial trigger. [0.06, 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Punch Release"/>
             </attributelist>
@@ -678,7 +658,7 @@
                 Filter Resonance
             </digest>
             <description>
-                Sets the filter resonance for the lowpass or highpass filter.
+                Sets the filter resonance for the lowpass or highpass filter. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Filter Resonance"/>
@@ -689,8 +669,7 @@
                 Ring Mod Amount
             </digest>
             <description>
-                Sets the amount of ring modulation applied to the sample.
-            </description>
+                Sets the amount of ring modulation applied to the sample. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ring Mod Amount"/>
             </attributelist>
@@ -703,8 +682,7 @@
                 Sets the frequency used to modulate the sample's amplitude. Low values create a tremolo effect while
                 high
                 values add typical ring modulation artifacts. Note that the frequency will be adjusted based on the
-                global pitch controls and the MIDI note played.
-            </description>
+                global pitch controls and the MIDI note played. [1., 5000.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Ring Mod Frequency"/>
             </attributelist>
@@ -714,7 +692,7 @@
                 Sample Start
             </digest>
             <description>
-                Sets the sample start point, calculated as a percentage of the sample length.
+                Sets the sample start point, calculated as a percentage of the sample length. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sample Start"/>
@@ -725,8 +703,7 @@
                 Stretch Factor
             </digest>
             <description>
-                Sets the amount of time-stretching as a factor of the original playback speed.
-            </description>
+                Sets the amount of time-stretching as a factor of the original playback speed. [1., 20.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stretch Factor"/>
             </attributelist>
@@ -736,8 +713,7 @@
                 Stretch Grain
             </digest>
             <description>
-                Sets the the size of the grain (in seconds) used to time-stretch the sample.
-            </description>
+                Sets the the size of the grain (in seconds) used to time-stretch the sample. [0.005, 0.3]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Stretch Grain"/>
             </attributelist>
@@ -748,8 +724,7 @@
             </digest>
             <description>
                 Sets the level of the sub oscillator. Note that the oscillator's envelope uses the global attack and
-                decay settings.
-            </description>
+                decay settings. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sub Oscillator Amount"/>
             </attributelist>
@@ -760,8 +735,7 @@
             </digest>
             <description>
                 Sets the sub oscillator frequency. Note that the frequency will be adjusted based on the global pitch
-                controls and the MIDI note played.
-            </description>
+                controls and the MIDI note played. [30., 120.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Sub Oscillator Frequency"/>
             </attributelist>
@@ -771,8 +745,7 @@
                 Transpose
             </digest>
             <description>
-                Sets the global transposition amount in semitones.
-            </description>
+                Sets the global transposition amount in semitones. [-48., 48.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Transpose"/>
             </attributelist>
@@ -782,7 +755,7 @@
                 Velocity Volume Scaling
             </digest>
             <description>
-                Sets how much the volume will be modulated by incoming MIDI note velocity.
+                Sets how much the volume will be modulated by incoming MIDI note velocity. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Velocity Volume Scaling"/>
@@ -793,8 +766,7 @@
                 Volume
             </digest>
             <description>
-                Sets the global volume in dB.
-            </description>
+                Sets the global volume in dB. [-36., 36.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Volume"/>
             </attributelist>

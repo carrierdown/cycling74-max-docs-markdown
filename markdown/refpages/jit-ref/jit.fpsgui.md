@@ -4,7 +4,7 @@
 
 > FPS meter
 
-Reports timing and matrix information. Currently available reports: fps (frames per second), ms (milliseconds between incoming data), matrix type, dimensions, planecount, and name.
+Reports timing and matrix or texture information. Currently available reports: fps (frames per second), ms (milliseconds between incoming data), input type, dimensions, planecount, and name.
 
 **Tags:** Jitter, Jitter UI
 

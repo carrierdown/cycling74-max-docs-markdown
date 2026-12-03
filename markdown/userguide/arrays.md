@@ -83,10 +83,10 @@ array manipulation functions. To convert back, use `JSON.stringify` and `.parse`
 var max_arr = new MaxArray();
 max_arr.set(2, "3", "four", 6);
 var js_arr = JSON.parse(max_arr.stringify()); // retrieve the value as a JS string, convert to Array
-post(JSON.stringify(js_arr) + '\n'); // prints "[2, '3', 'four', 6]"
+post(JSON.stringify(js_arr) + "\n"); // prints "[2, '3', 'four', 6]"
 js_arr[1] = 3;
 max_arr.parse(JSON.stringify(js_arr));
-post(max_arr.stringify() + '\n'); // prints "[2, 3, 'four', 6]"
+post(max_arr.stringify() + "\n"); // prints "[2, 3, 'four', 6]"
 ```
 
 To send a Max Array out of an outlet defined in JavaScript, send the string

@@ -21,9 +21,9 @@ Use the `jit.window` object to draw pixels or graphics to a window. `jit.window`
 
 ### `(mouse)`
 
-Double-click to bring the `jit.window` to front
+Mouse events and double-click to bring window to front
 
-TEXT_HERE
+Double-click on the object box brings the window to front, and mouse events on the window are reported out the dump outlet preceded by the symbol `mouse` when the left mouse button is down, or `mouseidle` if `idlemouse` is enabled. The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 
 ### `front`
 
@@ -125,7 +125,9 @@ Enable the mouse grow region for the window. When the flag is set, the window ca
 
 *Idlemouse*
 
-Enable mouse idle events
+Mouse idle events enable
+
+When enabled, idle mouse events are reported (default = 0). When disabled mouse events are only reported when the mouse button is down.
 
 ### interp `(int, get/set)`
 
@@ -246,8 +248,3 @@ Enables source rectangle
 *Visible*
 
 Enable window visibility
-
-## See Also
-
-- [jit.gl.render](jit.gl.render.md)
-- [jit.pwindow](jit.pwindow.md)

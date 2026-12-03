@@ -1,4 +1,4 @@
-## Max/MSP 9.1 documentation reference
+## Max/MSP 9.2.1 documentation reference
 
 A machine-readable Markdown conversion of the official Max/MSP docs lives in
 **`markdown/`** — handy for both people and LLMs.
@@ -20,4 +20,6 @@ cd .converter
 node convert-refpages.js && node convert-userguide.js && node build-index.js
 ```
 
-*Source of the docs: Local Max installation at `/Applications/Max.app/Contents/Resources/C74/docs`.*
+*Source of the docs: Local Max 9.2.1 installation at `/Applications/Max.app/Contents/Resources/C74/docs`.
+In Max 9.2.1, the Ableton DSP (`abl.*`) refpages ship in the bundled package at
+`/Applications/Max.app/Contents/Resources/C74/packages/ableton-dsp/docs` and are copied into `/refpages/abl-ref/`.*

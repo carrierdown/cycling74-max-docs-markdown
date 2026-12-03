@@ -23,7 +23,7 @@ The JavaScript family of objects [v8](/reference/v8) and [v8ui](/reference/v8ui)
 
 Max is in the process of updating its JavaScript engine, and so there are currently two engines available in Max. There is an older JavaScript engine, running version 1.8.5, as well as a newer v8 engine. The older version is only maintained for backwards compatibility, and in the near future the v8 engine will be a drop-in replacement for the older engine. Developers using the old engine through the [js](/reference/js) object don't need to take any action—when the old engine is replaced the [js](/reference/js) object will also use the v8 engine. If you're writing new JavaScript code, use the [v8](/reference/v8) and [v8ui](/reference/v8ui) objects to take advantage of the new engine.
 
-There are two JavaScript objects: [v8](/reference/v8) and [v8ui](/reference/v8ui). The main difference between the two is that [v8](/reference/v8) is a simple Max object, while [v8ui](/reference/v8ui) provides a drawing and interaction context. Use [v8](/reference/v8) to implement a generic Max object using JavaScript, and use [v8ui](/reference/v8ui) to implement a user interface object. You can also replace the default drawing behavior of any UI object using the `@jspainter` attribute. See [**Custom UI Objects**](./custom_ui_objects.md) for a full description of working with `@jspainter` and [jsui](/reference/jsui).
+There are two JavaScript objects: [v8](/reference/v8) and [v8ui](/reference/v8ui) (and [v8.codebox](/reference/v8.codebox), which is functionally the same as [v8](/reference/v8)). The main difference between the two is that [v8](/reference/v8) is a simple Max object, while [v8ui](/reference/v8ui) provides a drawing and interaction context. Use [v8](/reference/v8) to implement a generic Max object using JavaScript, and use [v8ui](/reference/v8ui) to implement a user interface object. You can also replace the default drawing behavior of any UI object using the `@jspainter` attribute. See [**Custom UI Objects**](./custom_ui_objects.md) for a full description of working with `@jspainter` and [jsui](/reference/jsui).
 
 Max also provides an object called [node.script](/reference/node.script), which lets you start and interact with [Node](https://nodejs.org) processes from Max. Node uses JavaScript, but code running in [node.script](/reference/node.script) runs in a separate process.
 
@@ -33,12 +33,12 @@ Before calling into your JavaScript code, Max binds an instance of [jsthis](http
 
 ```js
 function bang() {
-    // The `post` function is a method of jsthis
-    post("hi\n");
+  // The `post` function is a method of jsthis
+  post("hi\n");
 
-    // Using "this" is optional, but makes explicit the reference
-    // to the bound instance of jsthis
-    this.post("nice to see you\n");
+  // Using "this" is optional, but makes explicit the reference
+  // to the bound instance of jsthis
+  this.post("nice to see you\n");
 }
 ```
 
@@ -53,7 +53,7 @@ inlets = 3; // object will have three intles
 outlets = 2; // object will have two outlets
 
 function bang() {
-    outlet(1, "hi"); // send "hi" out the second outlet.
+  outlet(1, "hi"); // send "hi" out the second outlet.
 }
 ```
 
@@ -82,7 +82,7 @@ A message received in the inlet of a [v8](/reference/v8) or [v8ui](/reference/v8
 
 ```js
 function foo(a, b, c) {
-    post(a, b, c);
+  post(a, b, c);
 }
 ```
 
@@ -90,7 +90,7 @@ With `v8` you can use destructuring assignment to get the arguments to the funct
 
 ```js
 function foo(...args) {
-    post(args.length);
+  post(args.length);
 }
 ```
 
@@ -98,8 +98,8 @@ You can even get the first argument as a single value and the rest as an array.
 
 ```js
 function foo(first, ...rest) {
-    post(first, ...rest);
-};
+  post(first, ...rest);
+}
 ```
 
 ## Special Functions
@@ -116,11 +116,11 @@ Invoked in response to an integer or a float, respectively.
 
 ```js
 function msg_int(a) {
-    post(`received an int: ${a}\n`);
+  post(`received an int: ${a}\n`);
 }
 
 function msg_float(a) {
-    post(`received a float: ${a}\n`);
+  post(`received a float: ${a}\n`);
 }
 ```
 
@@ -132,8 +132,8 @@ Invoked in response to a list (a message with more than one element that starts 
 
 ```js
 function list(...elements) {
-    post(`elements length: ${elements.length}\n`);
-    post(`first element: ${elements[0]}\n`);
+  post(`elements length: ${elements.length}\n`);
+  post(`first element: ${elements[0]}\n`);
 }
 ```
 
@@ -143,9 +143,9 @@ You can define an `anything` function that will run if no specific function is f
 
 ```js
 function anything(...args) {
-    post(`message: ${this.messagename}\n`);
-    post(`inlet: ${this.inlet}\n`);
-    post(`arguments: ${args}\n`);
+  post(`message: ${this.messagename}\n`);
+  post(`inlet: ${this.inlet}\n`);
+  post(`arguments: ${args}\n`);
 }
 ```
 
@@ -155,7 +155,7 @@ Invoked when the patcher file containing the [v8](/reference/v8) or [v8ui](/refe
 
 ```js
 function loadbang() {
-    post("loadbang\n");
+  post("loadbang\n");
 }
 ```
 
@@ -164,9 +164,9 @@ function loadbang() {
 Defining a `getvalueof` function lets your JavaScript object participate in the [**pattr**](./pattr.md) system, enabling Max to save the state of your JavaScript object using [pattr](/reference/pattr) and [pattrstorage](/reference/pattrstorage). The return value of `getvalueof` can be a `number`, a `string`, an `Array` of `number` and `string`, or a Max [Dict](https://appdocs.cycling74.com/apiref/js/Dict).
 
 ```js
-let myvalue = 0.25
+let myvalue = 0.25;
 function getvalueof() {
-    return myvalue;
+  return myvalue;
 }
 ```
 
@@ -177,7 +177,7 @@ If you've defined a `getvalueof` function, you can define a `setvalueof` functio
 ```js
 let myvalue;
 function setvalueof(v) {
-    myvalue = v;
+  myvalue = v;
 }
 ```
 
@@ -190,9 +190,9 @@ Saving your state consists of storing a set of messages that your script will re
 Suppose you have a function `cowbells` that sets the number of cowbells your object currently has:
 
 ```js
-let numcowbells = 1
+let numcowbells = 1;
 function cowbells(a) {
-    numcowbells = a
+  numcowbells = a;
 }
 ```
 
@@ -200,7 +200,7 @@ When the patcher containing the JavaScript object is saved, you would like to pr
 
 ```js
 function save() {
-    embedmessage("cowbells", numcowbells)
+  embedmessage("cowbells", numcowbells);
 }
 ```
 
@@ -220,7 +220,7 @@ Call the `jsthis` method `outlet` to send messages out of a given outlet.
 
 ```js
 function bang() {
-    outlet(0, "bang");
+  outlet(0, "bang");
 }
 ```
 
@@ -232,7 +232,7 @@ When the JavaScript object is loaded, Max will execute the script once from begi
 let counter = 0;
 
 function count() {
-    post(`count: ${++counter}`);
+  post(`count: ${++counter}`);
 }
 ```
 
@@ -242,8 +242,8 @@ In fact, Max will attach global variables to the `this` context when executing f
 this.counter = 0;
 
 function count() {
-    this.counter++;
-    post(`count: ${this.counter}`);
+  this.counter++;
+  post(`count: ${this.counter}`);
 }
 ```
 
@@ -257,8 +257,8 @@ Use `require` to include code from other JavaScript files.
 const lib = require("my-lib.js");
 
 function call(a) {
-    const computedValue = lib.compute(a);
-    outlet(0, computedValue);
+  const computedValue = lib.compute(a);
+  outlet(0, computedValue);
 }
 ```
 
@@ -267,11 +267,11 @@ The included file should be a CommonJS module. To export functions and variables
 ```js
 // An example implementation of my-lib
 function compute(a) {
-    return a + 10;
+  return a + 10;
 }
 
 module.exports = {
-    compute: compute
+  compute: compute,
 };
 ```
 
@@ -280,9 +280,9 @@ module.exports = {
 If you want to use a function locally, but you don't want it to be called from Max, you can set its `local` property to `1`. For example, suppose the function `foo` is not something we wish to expose to the outside world.
 
 ```js
-foo.local = 1
+foo.local = 1;
 function foo() {
-    post("what does Pd *really* stand for?");
+  post("what does Pd *really* stand for?");
 }
 ```
 
@@ -296,10 +296,16 @@ error: js: function foo is private
 
 Since the Max JavaScript engine is not running inside of a web browser, certain APIs may not be available.
 
+The v8 engine provides several runtime libraries, which provide some functionality that is not available in the legacy JavaScript engine. For example, [setImmediate](https://appdocs.cycling74.com/apiref/js/global-setimmediate) and [setTimeout](https://appdocs.cycling74.com/apiref/js/global-settimeout).
+
 - JSON serialization with `JSON.stringify` and `JSON.parse` are available.
-- Timing functions like `setImmediate` and `setTimeout` are not available. Use [**Task**](https://appdocs.cycling74.com/apiref/js/task) instead.
+- Timing functions like `setImmediate` and `setTimeout` are not available in the legacy JavaScript engine (though they are available with the v8 engine). Use [**Task**](https://appdocs.cycling74.com/apiref/js/task) instead.
 - There is no DOM, so document methods like `document.getElementById` are not available.
 
 ## JavaScript, Threading, and Priority
 
 Max schedules events using a high priority thread for events that require high timing accuracy, like MIDI, and a low priority thread for long-running operations like decompressing video. The JavaScript engine in Max always executes code in the [low priority thread](./scheduler.md#high-priority-and-low-priority). That means that if a JavaScript object receives a message from a MIDI object, or from any other object that schedules events on the high priority queue, that event will be deferred to the low priority queue.
+
+## See Also
+
+- [Max JS API](/apiref/js/)

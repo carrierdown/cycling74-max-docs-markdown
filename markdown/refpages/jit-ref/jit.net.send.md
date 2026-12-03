@@ -125,6 +125,4 @@ Toggles the report connected flag (default is 1/on). When enabled, the `jit.net.
 
 ## See Also
 
-- [jit.broadcast](jit.broadcast.md)
 - [jit.net.recv](jit.net.recv.md)
-- [jit.qt.broadcast](jit.qt.broadcast.md)

@@ -293,7 +293,7 @@
 				Video engine backend.
 			</digest>
 			<description>
-				Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include <ar>avf</ar> (Mac only), <ar>qt</ar> and <ar>viddll</ar>.
+				Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the <link type="userguide" name="jitter/video_engine">Video Engine</link> Max preference.
 			</description>
 			<attributelist>
 				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="7.0.0" />
@@ -735,8 +735,9 @@
 		<seealso type="userguide" name="jitter/video_engine" display="Video Engine" />
 		<seealso name="jit.movie~" />
 		<seealso name="jit.playlist" />
-		<seealso display="jit.grab" name="jit.grab" />
-		<seealso display="jit.record" name="jit.record" />
+		<seealso name="jit.grab" />
+		<seealso name="jit.record" />
+		<seealso name="jit.vcr" />
 		<seealso name="jit.pwindow" />
 		<seealso name="jit.window" />
 		<seealso name="jit.world" />

@@ -161,6 +161,26 @@
 				<o>mc.sfrecord~</o> accepts a multi-channel signal via the one inlet, which is recorded to an audio file when recording is turned on.
 			</description>
 		</method>
+		<method name="start">
+			<arglist>
+				<arg name="ARG_NAME_0" type="list" optional="0" />
+			</arglist>
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
+		<method name="stop">
+			<arglist />
+			<digest>
+				TEXT_HERE
+			</digest>
+			<description>
+				TEXT_HERE
+			</description>
+		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>

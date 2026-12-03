@@ -74,6 +74,18 @@ Signal to be recorded
 
 Each inlet of `sfrecord~` accepts a signal which is recorded to a channel of an audio file when recording is turned on.
 
+### `start filename channelcount?`
+
+Start recording a file
+
+The `start` message accepts a filename argument and an optional argument to set the number of channels to record. If audio is on, `start` creates the file for recording and begins recording immediately. If audio is off when `start` is received, recording will begin as soon as audio is turned on.
+
+### `stop`
+
+Stop recording
+
+The `stop` message stops the current recording and closes the file being written.
+
 ## Attributes
 
 ### beginramp `(float, get/set)`

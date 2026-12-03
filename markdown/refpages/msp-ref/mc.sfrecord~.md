@@ -74,6 +74,14 @@ Multi-channel signal
 
 `mc.sfrecord~` accepts a multi-channel signal via the one inlet, which is recorded to an audio file when recording is turned on.
 
+### `start ARG_NAME_0`
+
+TEXT_HERE
+
+### `stop`
+
+TEXT_HERE
+
 ## Attributes
 
 ### beginramp `(float, get/set)`

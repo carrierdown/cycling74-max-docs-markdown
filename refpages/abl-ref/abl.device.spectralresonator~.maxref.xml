@@ -242,6 +242,18 @@
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Pitch Modulation"/>
             </attributelist>
         </attribute>
+        <attribute name="quantize" get="1" set="1" type="int" size="1">
+            <digest>
+                Quantize
+            </digest>
+            <description>
+                Quantizes the partial frequencies to the nearest semitone (chromatic quantization). 0 = off, 1 = on.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Quantize"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
         <attribute name="shift" get="1" set="1" type="float" size="1">
             <digest>
                 Pitch Shift

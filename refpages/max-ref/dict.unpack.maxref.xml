@@ -122,7 +122,7 @@
 				Legacy output mode for arrays
 			</digest>
 			<description>
-				TEXT_HERE
+				In versions of Max previous to Max 8.6, the <o>dict.unpack</o> object output arrays as lists, which were difficult to parse, particularly if those arrays contained other dictionaries. Since Max 8.6, the default behavior of <o>dict.unpack</o> is to output Max Array objects instead. The <at>legacy</at> attribute restores the old behavior, and is automatically enabled for objects created with older versions of Max. It can be manually switched on or off as necessary.
 			</description>
 			<attributelist>
 				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="9.0.0" />
@@ -136,7 +136,7 @@
 				Add Unmatched Outlet
 			</digest>
 			<description>
-				TEXT_HERE
+				If enabled (default), the <o>dict.unpack</o> object will add a rightmost outlet to output unmatched key/values. Otherwise, that outlet will be supressed. This attribute must be added at instantiation-time as part of the box text and isn't visible in the inspector.
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="symbol" size="1" value="Dictionary" />
@@ -153,6 +153,7 @@
 	<!--SEEALSO-->
 	<seealsolist>
 		<seealso type="userguide" name="dictionaries" display="Dictionaries" />
+		<seealso type="userguide" name="arrays" display="Arrays" />
 		<seealso name="dict.compare" />
 		<seealso name="dict.deserialize" />
 		<seealso name="dict.group" />

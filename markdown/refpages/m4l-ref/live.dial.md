@@ -138,6 +138,7 @@ Values:
 - `Tiny` — Tiny dial display
 - `Panel` — Panel dial display
 - `Large` — Large dial display
+- `Free` — TEXT_HERE
 
 ### bordercolor `(float, size 4, get/set)`
 

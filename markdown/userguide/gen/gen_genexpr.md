@@ -85,14 +85,14 @@ In the reverse case where we only use theta, the Gen compiler will strip out the
 
 ```genexpr
 notused, theta = sqrt(x*x+y*y), atan2(y, x);
- out  = theta;
+  out  = theta;
 ```
 
 effectively becomes
 
 ```genexpr
 theta = atan2(y, x);
- out  = theta;
+  out  = theta;
 ```
 
 Even for more complex examples where the outputs share intermediate calculations, the compiler eliminates unnecessary operations, so there is no performance penalty for not using all of a function’s return values.
@@ -259,9 +259,9 @@ out  = val;
 
 ```genexpr
 val = 0 ;
- for (i= 0; i <  10; i += 1) {
-   // accumulate
-  val += i;
+  for (i= 0; i <  10; i += 1) {
+      // accumulate
+    val += i;
 }
 out  = val;
 ```

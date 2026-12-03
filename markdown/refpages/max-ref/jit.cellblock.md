@@ -180,7 +180,7 @@ Replaces the value of the currently selected cell with the incoming text values.
 
 Write all data to a disk file
 
-Opens a file and writes the contents of a cellblock file to disk. If a filename is specified, that file is created and written. If no filename is specified, a file dialog box will be displayed to allow selection of a pathname and file.
+Opens a file and writes the contents of a cellblock file to disk. If a filename is specified, that file is created and written. If no filename is specified, a file dialog box will be displayed to allow selection of a pathname and file. Note that write is disabled when jit.cellblock refers to a matrix.
 
 ### `writeagain`
 
@@ -330,7 +330,7 @@ Sets the default header color of the `jit.cellblock` object in RGBA format.
 
 ### hscroll `(int, get/set)`
 
-*Display Scrollbar - Horz*
+*Display Horizontal Scrollbar*
 
 Horizontal scroll bar behavior
 
@@ -458,14 +458,6 @@ Toggles the ability save the `jit.cellblock` object's cell contents as part of t
 
 Default: `0`
 
-### sccolor `(float, size 4, get/set)`
-
-*Scroller Background Color*
-
-Scroller Background Color
-
-Sets the default text background color of the scroller in RGBA format.
-
 ### selmode `(int, get/set)`
 
 *Selection Mode*
@@ -494,14 +486,6 @@ Toggles synchronizing selection with another `jit.cellblock` object whose third 
 
 Default: `1`
 
-### sgcolor `(float, size 4, get/set)`
-
-*Scroller Gutter Color*
-
-Scroller gutter color
-
-Sets the default text color of the scroller gutter in RGBA format.
-
 ### signalmode `(symbol, get/set)`
 
 *Signal Analysis Mode*
@@ -528,14 +512,6 @@ TEXT_HERE
 
 Default: `0`
 
-### stcolor `(float, size 4, get/set)`
-
-*Scroller Thumb Color*
-
-Scroller thumb color
-
-Sets the default text color of the scroller handle (thumb) in RGBA format.
-
 ### textcolor `(float, size 4, get/set)`
 
 *Header Text Color*
@@ -546,7 +522,7 @@ Sets the default text color of the `jit.cellblock` object in RGBA format.
 
 ### vscroll `(int, get/set)`
 
-*Display Scrollbar - Vert*
+*Display Vertical Scrollbar*
 
 Vertical scroll bar behavior
 

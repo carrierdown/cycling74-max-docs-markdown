@@ -849,22 +849,30 @@
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Behavior" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
-				<attribute name="enumvals" get="1" set="1" type="atom" size="2">
+				<attribute name="enumvals" get="1" set="1" type="atom" size="3">
 					<enumlist>
 						<enum name="Free">
 							<digest>
-								TEXT_HERE
+								Free
 							</digest>
 							<description>
-								TEXT_HERE
+								In Free mode, the point being moved can only be moved between the preceding and subsequent points, and all other points are unchanged.
 							</description>
 						</enum>
 						<enum name="Shift">
 							<digest>
-								TEXT_HERE
+								Shift
 							</digest>
 							<description>
-								TEXT_HERE
+								In Shift mode, all subsequent points are moved an equal amount on the horizontal axis, keeping their relative distance from the point being moved.
+							</description>
+						</enum>
+						<enum name="Reorder">
+							<digest>
+								Reorder
+							</digest>
+							<description>
+								In Reorder mode, the point being moved may be dragged past its neighbors on the horizontal axis. The points are re-sorted so the function stays in order, letting you rearrange the sequence by dragging.
 							</description>
 						</enum>
 					</enumlist>

@@ -455,7 +455,6 @@
 				When enabled (default = off), arrays returned by the <m>get</m> method will be output as lists, as they were previous to the introduction of the <o>array</o> object. New <o>dict</o> objects will have this attribute disabled, and will output named array objects.
 			</description>
 			<attributelist>
-				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
 				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="8.6.0" />
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Legacy Output Mode for Arrays" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />

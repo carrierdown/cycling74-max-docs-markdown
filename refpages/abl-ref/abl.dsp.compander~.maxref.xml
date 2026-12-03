@@ -96,8 +96,7 @@
                 Dry/wet
             </digest>
             <description>Sets the compression parameter. For shape = 0, no effect occurs, for shape = 1, the standard
-                A-Law parameter is used.
-            </description>
+                A-Law parameter is used. [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
             </attributelist>

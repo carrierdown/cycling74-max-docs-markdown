@@ -43,13 +43,13 @@ Max builds **universal binary** standalone applications on macOS. The standalone
 ```
 YourApplication.app [ note: the .app is not shown in the Finder ]/
 └── Contents [ folder ]/
-    ├── Frameworks [ folder ] – needed for external object support
-    ├── Info.plist [ copied from your Info.plist if included in a collective build script ]
-    ├── MacOS [ folder ]/
-    │   └── YourApplication [ actually the Max Runtime executable ]
-    └── Resources [ folder ]/
-        ├── [ custom icon file goes here ]
-        └── C74 [ folder containing all supporting files]
+  ├── Frameworks [ folder ] – needed for external object support
+  ├── Info.plist [ copied from your Info.plist if included in a collective build script ]
+  ├── MacOS [ folder ]/
+  │   └── YourApplication [ actually the Max Runtime executable ]
+  └── Resources [ folder ]/
+    ├── [ custom icon file goes here ]
+    └── C74 [ folder containing all supporting files]
 ```
 
 ### Manually including Max resources (macOS)
@@ -78,12 +78,12 @@ When you create a standalone application on Windows, you’re actually creating 
 YourApplication [ folder ]
 ├── YourApplication.exe [modified MaxRT.exe – launch this to launch your app ]
 └── YourApplication.mxf [ collective containing your patches ]
-    └── support [ folder ]
-        ├── ad [ folder containing MSP audio driver objects ]
-        ├── mididrivers [ folder containing Max midi driver objects ]
-        ├── MaxAPI.dll [ Max API for external objects ]
-        ├── MaxAudio.dll [ MSP library ]
-        └── interfaces [ folder containing menu specifications, icons, etc. ]
+  └── support [ folder ]
+    ├── ad [ folder containing MSP audio driver objects ]
+    ├── mididrivers [ folder containing Max midi driver objects ]
+    ├── MaxAPI.dll [ Max API for external objects ]
+    ├── MaxAudio.dll [ MSP library ]
+    └── interfaces [ folder containing menu specifications, icons, etc. ]
 ```
 
 ### Runtime library dependency

@@ -302,12 +302,16 @@ Prints the names of all current MIDI devices in the [Max Console](./max_console.
 
 ### objectfile
 
-The word objectfile, followed by two symbols that specify an object name and a file name, Create a mapping between an external object and its filename. For example, the [*~](/reference/*~) object is in a file called `times~` so at startup Max executes the command `max objectfile *~ times~`.
+The word objectfile, followed by two symbols that specify an object name and a file name, creates a mapping between an external object and its filename. For example, the [*~](/reference/*~) object is in a file called `times~` so at startup Max executes the command `max objectfile *~ times~`.
+
+Two optional symbols can follow. The first names the help file to open for the object, if it's different from the file name. The second names the tab to select in that help file. For example, `max objectfile mc.comb~ mc.wrapper~ comb~ mc` means that typing `mc.comb~` loads the file `mc.wrapper~`, and that opening its help file opens `comb~.maxhelp` to the *mc* tab. See [MC Wrapper](./mc/mc_wrapper.md#wrapping-your-own-objects) for more on this pattern.
 
 | Name | Type | Description |
 | --- | --- | --- |
 | objectname | symbol | Name of the object to associate |
 | filename | symbol | External object filename to associate |
+| helpname | symbol | (optional) Name of the help file to open for the object. Defaults to the file name. |
+| helptab | symbol | (optional) Name of the tab to select when the help file opens |
 
 ### openfile
 

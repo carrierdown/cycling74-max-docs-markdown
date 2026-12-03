@@ -1,6 +1,6 @@
 # Jitter (Video/Matrix) Object Reference
 
-210 objects.
+212 objects.
 
 - [jit.3m](jit.3m.md) — Report min/mean/max values
 - [jit.alphablend](jit.alphablend.md) — Blend two images with an alpha channel image
@@ -208,6 +208,8 @@
 - [jit.uyvy2luma](jit.uyvy2luma.md) — Converts UYVY to monochrome (luminance)
 - [jit.vcr](jit.vcr.md) — Record a movie with MSP audio
 - [jit.wake](jit.wake.md) — Feedback with convolution stage
+- [jit.web](jit.web.md) — Render a web browser to a GL texture or matrix
+- [jit.web~](jit.web~.md) — Render a web browser to a GL texture or matrix with audio output
 - [jit.window](jit.window.md) — Display data in a window
 - [jit.world](jit.world.md) — The Jitter world context
 - [jit.xfade](jit.xfade.md) — Crossfade between 2 matrices

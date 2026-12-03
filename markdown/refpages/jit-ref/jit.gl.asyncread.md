@@ -53,6 +53,22 @@ TEXT_HERE
 
 ## Attributes
 
+### adapt `(int, get/set)`
+
+*Adapt*
+
+Adapt texture dims to input
+
+Adapt the readback texture dimensions to the input texture dimensions (default = 1).
+
+### dim `(int, size 2, get/set)`
+
+*Readback Dimensions*
+
+Readback texture dimensions
+
+Readback texture dimensions, used when `adapt`= 0 (default = 640 480).
+
 ### matrixoutput `(int, get/set)`
 
 *Matrix Output*

@@ -42,6 +42,12 @@ Dummy inlet
 
 Dummy inlet. The signal input for an `fftin~` object is an inlet in the `pfft~` subpatcher which contains the object.
 
+### `updatewindow`
+
+Rebuild the input window
+
+Rebuilds the window from the current attributes or user window buffer and publishes the complete window at the next FFT frame boundary. The audio thread is not blocked. Before DSP initialization, or while another window update is pending, the message has no effect.
+
 ## Attributes
 
 ### nofft `(int, get/set)`

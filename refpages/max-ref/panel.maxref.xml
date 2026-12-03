@@ -159,7 +159,7 @@
 				Panel color
 			</digest>
 			<description>
-				Sets the color of the <o>panel</o> in RGBA format. The panel can be configured to display a gradient using the <link type="userguide" name="format_palette">format palette</link>.
+				Sets the color of the <o>panel</o> in RGBA format. By default, the panel is configured to display a gradient, but can be changed to use a single color fill using the <link type="userguide" name="format_palette">format palette</link>.
 			</description>
 			<attributelist>
 				<attribute name="attr_attr_save" get="1" set="1" type="int" size="1" value="1" />
@@ -334,7 +334,7 @@
 				Shadow size
 			</digest>
 			<description>
-				Sets the size, in pixels for a &quot;shadow&quot; effect for the <o>panel</o> object. Positive numbers create a &quot;raised&quot; shadow effect, and negative numbers created a &quot;recessed&quot; effect.
+				Sets the size, in pixels for a &quot;shadow&quot; effect for the <o>panel</o> object. Positive numbers create a &quot;raised&quot; shadow effect, and negative numbers created a &quot;recessed&quot; effect. To enable this attribute, the panel <at>bgfillcolor</at> attribute must be configured to display a color fill, using the <link type="userguide" name="color_palette">Color Palette</link> via the <link type="userguide" name="format_palette">format palette</link> or Object Inspector.
 			</description>
 			<attributelist>
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Appearance" />

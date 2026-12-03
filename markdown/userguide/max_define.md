@@ -32,11 +32,9 @@ Any arguments you type after the defined object name will be appended after the 
 It's also possible to specify preset values for typed-in attributes. To continue with our JavaScript example, imagine that mycode.js declares two attributes:
 
 ```js
-
 declareattribute("attr1");
 declareattribute("attr2");
 declareattribute("attr3");
-
 ```
 
 You can set the initial values for any of these attributes as part of your define.
@@ -65,16 +63,21 @@ As an example, after using Convert Define to Arguments, the [jit.fx.threshold](/
 
 ## Storing Your define in a Package
 
-Currently, the best way to create permanent access to a define is to use packages. Here is the recommended folder structure for a package that uses this feature:
+Currently, the best way to create permanent access to a define is to use [packages](./packages.md). Here is the recommended folder structure for a package that uses this feature:
 
 ```
 package_folder/
 ├── init/
 │   └── text file with max define messages
-└── code/
-    ├── JavaScript files
-    ├── Shader files
-    └── Gen files
+├── javascript/
+│   └── JavaScript files
+├── code/
+│   ├── Gen files
+│   └── Shader files
+├── help/
+│   └── help files, one per define
+└── docs/
+  └── reference pages, one per define
 ```
 
 The text file that will be stored in the init folder should end in `.txt`. Omit the leading semicolon required by the message box but include a trailing semicolon at the end of your message.
@@ -87,3 +90,19 @@ max define yourcode v8 yourcode.js;
 ```
 
 After your package is assembled, copy it into the Max Packages folder. To test, relaunch Max, wait for the database to rebuild (as indicated in the left toolbar) and try typing your define into an object box. It should be displayed in autocompletion after typing the first two or three characters.
+
+### Help files and reference pages
+
+A define opens help files and reference pages by name. To give `mycode` its own documentation, put `mycode.maxhelp` in the `help` folder of your package and `mycode.maxref.xml` in the `docs` folder. Both folders can contain subfolders, so if you have a lot of defines you can group them, as the *Jitter Tools* package does for the **jit.fx** objects.
+
+If you'd rather have a define share the documentation of another object, follow the define with an `objectfile` message that maps the define name to that object. The *Jitter Tools* package does this so that [jit.gl.polymovie](/reference/jit.gl.polymovie) opens the [jit.polymovie](/reference/jit.polymovie) help file and reference page, instead of needing a second copy of each.
+
+```
+
+max define jit.polymovie v8 jitpolymovie.js;
+max define jit.gl.polymovie v8 jitpolymovie.js;
+max objectfile jit.gl.polymovie jit.polymovie;
+
+```
+
+To give your define an **mc.** version, see [Wrapping your own objects](./mc/mc_wrapper.md#wrapping-your-own-objects).

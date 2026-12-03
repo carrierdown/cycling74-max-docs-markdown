@@ -72,7 +72,7 @@ Applies the input gain to the dry signal as well, allowing distortion for an aut
 
 Delay Time
 
-TEXT_HERE
+Sets the delay times of the left and right channels in seconds. [0.001, 5.]
 
 ### drywetmode `(int, get/set)`
 
@@ -164,7 +164,7 @@ Sets the input gain in dB. [-40., 40.]
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal.
+Sets the dry/wet mix of the output signal. [0., 1.]
 
 ### mod_delay `(float, get/set)`
 

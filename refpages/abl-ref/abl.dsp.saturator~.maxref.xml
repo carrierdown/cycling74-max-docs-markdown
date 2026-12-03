@@ -170,6 +170,14 @@
                                 TEXT_HERE
                             </description>
                         </enum>
+                        <enum name="Bass Shaper">
+                            <digest>
+                                TEXT_HERE
+                            </digest>
+                            <description>
+                                TEXT_HERE
+                            </description>
+                        </enum>
                     </enumlist>
                 </attribute>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Curve Type"/>
@@ -208,7 +216,7 @@
             <digest>
                 Dry/wet
             </digest>
-            <description>Sets the dry/wet mix of the output signal</description>
+            <description>Sets the dry/wet mix of the output signal [0., 1.]</description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>
             </attributelist>
@@ -260,6 +268,15 @@
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Post-clipping"/>
                 <attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex"/>
             </attributelist>
+        </attribute>
+        <attribute name="bassthreshold" get="1" set="1" type="float" size="1">
+            <digest>
+                Bass Threshold
+            </digest>
+            <description>Sets the threshold for the Bass Shaper curve. The curve remains linear when the input signal is
+                below the threshold, but it smoothly starts to clip once the signal exceeds the threshold. Low threshold
+                values work best for bass signals, especially when combined with high Drive values. [-50., 0.]
+            </description>
         </attribute>
         <attribute name="ins" get="1" set="1" type="symbol">
             <digest>Control Inlets</digest>

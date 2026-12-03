@@ -128,13 +128,49 @@
 				High resolution value mode
 			</digest>
 			<description>
-				When enabled, <o>nrpnin</o> expects high resolution, 14-bit values from the non-registered parameter. If you know that the parameter you are monitoring only transmits 7-bit values using the MSB, set <at>hires</at> to <m>0</m> to avoid inaccurate output from the object. If the parameter you are monitoring transmits 'high resolution' 7-bit values using an MSB of 0 and a value in the LSB, this setting will have no effect.
+				Determines how the object responds to differently formatted input
 			</description>
 			<attributelist>
 				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="enumvals" get="1" set="1" type="atom" size="4">
+					<enumlist>
+						<enum name="Off">
+							<digest>
+								Off
+							</digest>
+							<description>
+								If you know that the parameter you are monitoring only transmits 7-bit values using the MSB, this mode will avoid inaccurate output from the object. If the parameter you are monitoring transmits 'high resolution' 7-bit values using an MSB of 0 and a value in the LSB, this setting will have no effect.
+							</description>
+						</enum>
+						<enum name="MSB first">
+							<digest>
+								MSB first (default)
+							</digest>
+							<description>
+								In this mode, the <o>nrpnin</o> object expects high resolution, 14-bit values from the non-registered parameter. The object expects an MSB (CC 6) + LSB (CC 38) pair to begin output. Once an MSB has arrived (LSB will be reset to 0), LSB messages will be accepted to fine-tune the value and cause output. To retain legacy behavior, if multiple MSB messages arrive without a corresponding LSB, the previous MSB will be output upon receipt of the new MSB (which will wait for an LSB or another MSB).
+							</description>
+						</enum>
+						<enum name="MSB output">
+							<digest>
+								MSB output
+							</digest>
+							<description>
+								In this mode, the <o>nrpnin</o> object will generate output on receipt of the MSB (CC 6). At that point, any LSB (CC 38, fine-tune) or MSB messages will generate output. The receipt of an MSB does <i>not</i> reset the LSB to 0 (as in mode <m>1</m>). This mode is useful for sources which only use MSBs, or for situations where you want to be able to fine-tune the generated value before the MSB arrives.
+							</description>
+						</enum>
+						<enum name="Output any">
+							<digest>
+								Output any
+							</digest>
+							<description>
+								In this mode, the <o>nrpnin</o> object will generate output upon receipt of <i>any</i> value message (CC 6 or CC 38). This may lead to jumps in value, but might be appropriate for some purposes. The receipt of an MSB does <i>not</i> reset the LSB to 0 (as in mode <m>1</m>).
+							</description>
+						</enum>
+					</enumlist>
+				</attribute>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Hi-resolution (14-bit) mode" />
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
-				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enumindex" />
 			</attributelist>
 		</attribute>
 		<attribute name="permissive" get="1" set="1" type="int" size="1">

@@ -248,7 +248,10 @@
 	</examplelist>
 	<!--SEEALSO-->
 	<seealsolist>
+		<seealso name="chooser" />
+		<seealso name="dict.print" />
 		<seealso name="dict.view" />
 		<seealso name="message" />
+		<seealso name="print" />
 	</seealsolist>
 </c74object>

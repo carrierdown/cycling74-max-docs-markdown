@@ -237,7 +237,7 @@
             <description>
                 Boosts or attenuates signal gain in dB. If you want to mute the output signal entirely, see the
                 <at>mute</at>
-                attribute. [-70.6, 6.]
+                attribute. [-70.6, 35.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Gain"/>

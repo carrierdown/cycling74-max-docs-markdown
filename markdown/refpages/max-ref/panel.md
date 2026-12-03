@@ -64,7 +64,7 @@ TEXT_HERE
 
 Panel color
 
-Sets the color of the `panel` in RGBA format. The panel can be configured to display a gradient using the [format palette](format_palette).
+Sets the color of the `panel` in RGBA format. By default, the panel is configured to display a gradient, but can be changed to use a single color fill using the [format palette](format_palette).
 
 ### border `(int, get/set)`
 
@@ -136,7 +136,7 @@ Default: `8`
 
 Shadow size
 
-Sets the size, in pixels for a "shadow" effect for the `panel` object. Positive numbers create a "raised" shadow effect, and negative numbers created a "recessed" effect.
+Sets the size, in pixels for a "shadow" effect for the `panel` object. Positive numbers create a "raised" shadow effect, and negative numbers created a "recessed" effect. To enable this attribute, the panel `bgfillcolor` attribute must be configured to display a color fill, using the [Color Palette](color_palette) via the [format palette](format_palette) or Object Inspector.
 
 Default: `0`
 

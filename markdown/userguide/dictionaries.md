@@ -60,12 +60,12 @@ The [pattr](/reference/pattr) and [pattrstorage](/reference/pattrstorage) object
 
 Dictionaries can have nested dictionaries as values, and can contain array values an well. To simplify accessing nested elements within a dictionary, Max dictionary objects use a double-colon syntax.
 
-```js
+```json
 {
-  "farm" : 	{
+  "farm": {
     "age": 101,
-    "animals" : [ "sheep", "chicken", "cow" ],
-    "crops" : [ "corn", "peas" ]
+    "animals": ["sheep", "chicken", "cow"],
+    "crops": ["corn", "peas"]
   }
 }
 ```
@@ -115,7 +115,7 @@ console.log(max_dict.get("color")); // prints "red"
 The `parse` method can initialize the contents of a dictionary using a JavaScript JSON serialization. This is a useful way to convert a JavaScript object to a Max dictionary.
 
 ```js
-let obj = {x: 1, y: 2};
+let obj = { x: 1, y: 2 };
 let serial = JSON.stringify(obj);
 max_dict.parse(serial); // dictionary now has the keys x and y with values 1 and 2
 ```

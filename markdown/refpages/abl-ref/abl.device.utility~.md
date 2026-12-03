@@ -108,7 +108,7 @@ Enables/disables the DC blocking filter.
 
 Gain
 
-Boosts or attenuates signal gain in dB. If you want to mute the output signal entirely, see the `mute` attribute. [-70.6, 6.]
+Boosts or attenuates signal gain in dB. If you want to mute the output signal entirely, see the `mute` attribute. [-70.6, 35.]
 
 ### invert_phase_l `(int, get/set)`
 

@@ -31,7 +31,7 @@ To determine its behavior, a [jit.gl.pass](/reference/jit.gl.pass) object loads 
 
 ```xml
 <jitterpass>
-    <!-- Pass definitions go here -->
+  <!-- Pass definitions go here -->
 </jitterpass>
 ```
 

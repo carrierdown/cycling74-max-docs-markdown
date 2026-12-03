@@ -127,6 +127,17 @@
 				Specifies a named matrix to use for the scale parameter if it's in the glparams list. Must be a 3-plane float32 matrix.
 			</description>
 		</method>
+		<method name="texcoord_matrix">
+			<arglist>
+				<arg name="matrix name" type="symbol" />
+			</arglist>
+			<digest>
+				Set the texcoord parameter
+			</digest>
+			<description>
+				Specifies a named matrix to use for the texcoord parameter if it's in the glparams list. Must be a 4-plane float32 matrix. The texcoord glparam provides per-instance UV remapping for texture atlas sampling. Each instance receives a vec4 (u_start, v_start, u_end, v_end) that remaps texture coordinates from the default 0–1 range to a sub-region.
+			</description>
+		</method>
 		<method name="texture_matrix">
 			<arglist>
 				<arg name="matrix name" type="symbol" />
@@ -224,6 +235,7 @@
 		</attribute>
 	</attributelist>
 	<jitterattributelist>
+		<jitterattribute name="alpha_mode" />
 		<jitterattribute name="anchor" />
 		<jitterattribute name="anim" />
 		<jitterattribute name="animmode" />
@@ -305,7 +317,7 @@
 		<seealso name="jit.phys.multiple" />
 	</seealsolist>
 	<discussion>
-		Parameters that can be set include position, rotate, rotatexyz, scale, color, and texture. All of these parameters take float32 matrices except texture which takes a char specifying the texture from a list. Parameter matrices can be of differing dim sizes, and will wrap to the dimensions of the matrix specified by the dimparam attribute.
+		Parameters that can be set include position, rotate, rotatexyz, scale, color, texcoord, and texture. All of these parameters take float32 matrices except texture which takes a char specifying the texture from a list. Parameter matrices can be of differing dim sizes, and will wrap to the dimensions of the matrix specified by the dimparam attribute.
 		<br />
 		<br />
 		For transformation attributes (position, rotate, rotatexyz, and scale), the order parameters are listed in the <at>glparams</at> attribute determines the order transformations are applied. The standard jit.gl transformation order is position, rotate, scale.

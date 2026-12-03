@@ -93,6 +93,12 @@ Link the shader object.
 
 Manually links the shader object.
 
+### `open`
+
+Opens the shader editor
+
+Opens the shader editor. If no file is loaded the editor will load a starter shader to use as the basis for a new shader. This file must be saved to disk for use after the editor is closed.
+
 ### `param`
 
 Set a shader parameter value

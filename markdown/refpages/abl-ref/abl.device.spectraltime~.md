@@ -86,7 +86,7 @@ When `freeze_mode` is 'retrigger', `retrigger_mode` is onsets, and `fade` is 'cr
 
 Fade Out
 
-Sets the time over which a freeze will fade out. [0.02, 10.]
+Sets the time over which a freeze will fade out (default = 0.04). [0.02, 10.]
 
 ### feedback `(float, get/set)`
 
@@ -130,7 +130,7 @@ Limit the effect of `tilt` and `spray.` Negative values limit the effects on low
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal.
+Sets the dry/wet mix of the output signal. [0., 1.]
 
 ### order `(int, get/set)`
 

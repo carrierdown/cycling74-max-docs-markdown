@@ -89,7 +89,7 @@ Array of author strings, for multiple authors
 
 ```json
 {
-  "authors" : [ "Arthur Author", "Otter Auter" ]
+  "authors": ["Arthur Author", "Otter Auter"]
 }
 ```
 
@@ -103,7 +103,7 @@ An array of strings containing developer-defined tags, if any.
 
 ```json
 {
-  "tags" : [ "audio", "DSP", "visualization" ]
+  "tags": ["audio", "DSP", "visualization"]
 }
 ```
 
@@ -148,11 +148,11 @@ Optionally restrict the installation of this package to certain platforms or arc
   "os": {
     "macintosh": {
       "min_version": "none",
-      "platform": [ "x64", "aarch64" ]
+      "platform": ["x64", "aarch64"]
     },
-      "windows": {
-        "min_version" : "none",
-        "platform" : [ "x64" ]
+    "windows": {
+      "min_version": "none",
+      "platform": ["x64"]
     }
   }
 }
@@ -190,7 +190,7 @@ Set to 1 if you would like Max to prompt the user to restart after installing yo
 {
   "package_extra": {
     "reverse_domain": "com.cycling74",
-		"copyright": "Copyright (c) 2022 Cycling '74",
+    "copyright": "Copyright (c) 2022 Cycling '74",
     "forcerestart": 1
   }
 }
@@ -216,7 +216,9 @@ If your package includes clippings or [**snippets**](./snippets.md), those will 
 You can point to this icon file in your package's `package-info.json` file, using the `"toolbar_icon"` field. For example,
 
 ```json
-"toolbar_icon" : "my_icon.svg"
+{
+  "toolbar_icon": "my_icon.svg"
+}
 ```
 
 Alternatively, if no "toolbar_icon" is defined in `package-info.json`, you can name the file `<packagename>_toolbar.svg` where `<packagename>` is case-sensitive and must match the [name](#name) of your package, and Max will automatically use that file as the toolbar icon.

@@ -223,6 +223,14 @@ Values:
 - `Average` — Weights will be averaged to equal 1
 - `Cumulative` — Weights will be added and can go greater than 1
 
+### concat_geometry `(int, get/set)`
+
+*Concat Geometry *
+
+Concatenate drawgroup mesh geometry on matrix output
+
+When enabled `drawgroup` mesh geometry is combined and output as a single matrix if `matrixoutput` is on (default = 1). Otherwise each drawgroup is outut as a seperate matrix in sequence. The attribute has no effect if `matrixoutput` is off.
+
 ### drawgroup `(int, get/set)`
 
 *Draw Group*

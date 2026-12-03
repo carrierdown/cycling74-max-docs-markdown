@@ -71,8 +71,8 @@
 				Draw and update all automatic clients and animations. Only used if <at>enable</at> is 0.
 			</description>
 			<attributelist>
-				<attribute name="overridden" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="derived" get="1" set="1" type="symbol" size="1" value="jit.pwindow" />
+				<attribute name="overridden" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</method>
 		<method name="int">
@@ -114,10 +114,13 @@
 		</method>
 		<method name="(mouse)">
 			<digest>
-				Mouse events
+				Mouse events reported out the dump outlet
 			</digest>
 			<description>
-				TEXT_HERE
+				Mouse events are reported out the dump outlet preceded by the symbol <m>mouse</m> when the left mouse button is down, or <m>mouseidle</m> if <at>idlemouse</at> is enabled.
+				<br />
+				<br />
+				The event is a list containing the horizontal and vertical coordinates of the mouse cursor, followed by several flags representing button state and modifier key state. The flags are: mouse button, command (mac) or control (win) key, shift key, capslock key, option / alt key, control key (mac), left mouse button, right mouse button, and middle mouse button.
 			</description>
 		</method>
 		<method name="sendrender">
@@ -240,6 +243,7 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Depth Buffer" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
@@ -252,6 +256,7 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Double Buffer" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
@@ -320,6 +325,7 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="FSAA" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
@@ -341,7 +347,7 @@
 				Mouse idle events enable
 			</digest>
 			<description>
-				Mouse idle events enable
+				When enabled, idle mouse events are reported (default = 0). When disabled mouse events are only reported when the mouse button is down.
 			</description>
 			<attributelist>
 				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
@@ -481,6 +487,7 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Stereo" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>

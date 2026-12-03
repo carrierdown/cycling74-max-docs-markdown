@@ -768,6 +768,23 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>
+		<attribute name="usegradient" get="1" set="1" type="int" size="1">
+			<digest>
+				Gradient Background
+			</digest>
+			<description>
+				When enabled, the button background is drawn with a gradient. When disabled, the background is drawn with a solid color. In either setting of <at>usegradient</at> the background will be drawn using the <at>bgcolor</at> attribute.
+			</description>
+			<attributelist>
+				<attribute name="category" get="1" set="1" type="atom" size="1" value="Color" />
+				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Gradient Background" />
+				<attribute name="order" get="1" set="1" type="int" size="1" value="9" />
+				<attribute name="paint" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
 		<attribute name="usetextovercolor" get="1" set="1" type="int" size="1">
 			<digest>
 				Use Text Over Color

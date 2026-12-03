@@ -1314,6 +1314,7 @@
 		<seealso name="sfplay~" />
 		<seealso name="folder" />
 		<seealso name="jit.playlist" />
+		<seealso name="messageview" />
 		<seealso name="playlist~" />
 	</seealsolist>
 </c74object>

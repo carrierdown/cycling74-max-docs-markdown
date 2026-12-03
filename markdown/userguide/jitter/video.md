@@ -35,6 +35,10 @@ The [HAP](https://hap.video/) codec (collection of codecs actually) is a special
 
 The [jit.grab](/reference/jit.grab) object manages access to video capture devices. Use the `open` and `close` messages to get access to a particular capture device. The `getvdevlist` and `getformatlist` messages let you fetch a list of capture devices and formats, which you can set with the `vdevice` and `format` messages. Check the [jit.grab helpfile](c74max://patcher/jit.grab.maxhelp) for more details.
 
+## Sending and Receiving from a jweb Browser
+
+You can read the display of a [jweb](/reference/jweb) webpage as a matrix using the [jit.web](/reference/jit.web) object (or [jit.gl.web](/reference/jit.gl.web) for textures). You can also use JavaScript to send/receive matrices as well. See [Web Browser and jweb](../web_browser.md#jitter-matrices) for more.
+
 ## Recording
 
 Max gives you a lot of flexibility when it comes to recording video, but there are three general approaches: using jit.record/jit.vcr, using [Syphon](c74max://packagemanager/syphon) or [Spout](c74max://packagemanager/spout) to send video to an external recorder like [OBS](https://obsproject.com/), or frame-by-frame export with [jit.matrix](/reference/jit.matrix) and `exportimage`.

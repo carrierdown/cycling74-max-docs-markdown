@@ -9,7 +9,7 @@ The OpenGL bindings for [jit.gl.lua](/reference/jit.gl.lua) are found in the `op
 
 ```clike
 -- load in the module and set some aliases local  gl = require( "opengl" )
- local  GL = gl
+  local  GL = gl
 ```
 
 The idiom above allows us to write code that more closely resembles C-style OpenGL code.  For the OpenGL Utility (GLU) functions see the For the standard OpenGL bindings, see the [jit.gl.lua OpenGL GLU Bindings](./jit_gl_lua_opengl_glu_bindings.md).

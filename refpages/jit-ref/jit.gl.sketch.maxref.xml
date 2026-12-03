@@ -878,6 +878,7 @@
 	<!--ATTRIBUTES-->
 	<attributelist />
 	<jitterattributelist>
+		<jitterattribute name="alpha_mode" />
 		<jitterattribute name="anchor" />
 		<jitterattribute name="anim" />
 		<jitterattribute name="animmode" />

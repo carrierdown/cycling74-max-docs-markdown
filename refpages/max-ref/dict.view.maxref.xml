@@ -171,5 +171,6 @@
 		<seealso type="userguide" name="dictionaries" display="Dictionaries" />
 		<seealso name="dict" />
 		<seealso name="dict.print" />
+		<seealso name="messageview" />
 	</seealsolist>
 </c74object>

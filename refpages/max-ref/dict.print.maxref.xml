@@ -86,6 +86,7 @@
 		<seealso name="dict.unpack" />
 		<seealso name="dict.view" />
 		<seealso name="dict" />
+		<seealso name="messageview" />
 	</seealsolist>
 	<discussion>
 		<b>Note:</b> The colon (:) is a reserved character and is not supported in keys or values.

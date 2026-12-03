@@ -165,7 +165,7 @@ The duration of the movie.
 
 Video engine backend.
 
-Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the Video Engine Max preference. As of this writing, possible values include `avf` (Mac only), `qt` and `viddll`.
+Video engine backend. This argument can only be set in the max box. If not specified, it is determined by the [Video Engine](jitter/video_engine) Max preference.
 
 ### fps `(float, get)`
 
@@ -426,6 +426,7 @@ Movie sound volume
 - [jit.playlist](jit.playlist.md)
 - [jit.grab](jit.grab.md)
 - [jit.record](jit.record.md)
+- [jit.vcr](jit.vcr.md)
 - [jit.pwindow](jit.pwindow.md)
 - [jit.window](jit.window.md)
 - [jit.world](jit.world.md)

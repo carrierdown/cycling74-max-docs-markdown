@@ -67,7 +67,7 @@ Sets the ring modulation frequency in Hz which will be added and subtracted from
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### ins `(symbol, get/set)`
 

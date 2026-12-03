@@ -143,17 +143,23 @@ The parameter's value.
 
 Parameter Visibility
 
-For automatable parameters (Int, Float, Enum), 'Stored Only' disables automation, although parameter values are stored in presets. 'Hidden' causes the parameter's value to be ignored when storing and recalling data. Non-automatable parameters (Blob) are 'Stored Only' by default, and can be set to 'Hidden', if desired.
+For automatable parameters (Int, Float, Enum), 'Stored Only' disables automation, although parameter values are stored in presets. 'Hidden' causes the parameter's value to be ignored when storing and recalling data. Non-automatable parameters (Blob) are 'Stored Only' by default, and can be set to 'Hidden', if desired. The 'Visible' and 'Visible (Not Stored)' visibility modes expose parameters to Live, but don't support automation. Practically, this means that they are visible to Push (and other control surfaces), but won't appear in Live's automation view. The 'Visible' mode also causes Live to store the parameter's value in presets and with the set for later restore. 'Visible (Not Stored)' does not store the value (useful for momentary controls). Note that these modes are only available for Float, Int and Enum parameter types. When using these 'Visible' modes, a new parameter attribute will become available in the object's inspector: 'Undo When Visible'. This is on by default, but when disabled, a Visible parameter becomes invisible to Live's Undo system.
+
+### _parameter_visible_undoable `(int, get/set)`
+
+Undo When Visible
+
+When using the 'Visible' modes (see 'Parameter Visibility'), a this attribute is available in the object's inspector. It is on by default, but when disabled, a Visible parameter becomes invisible to Live's Undo system.
 
 ### _parameter_annotation_name `(symbol, get/set)`
 
-Parameter Visibility
+Parameter Annotation Name
 
 The name displayed as the header of the Info View in Live's user interface. By default, this is the Long Name of the parameter, but it can be overriden here.
 
 ### annotation_name `(symbol, get/set)`
 
-Parameter Visibility
+Parameter Annotation Name
 
 The name displayed as the header of the Info View in Live's user interface. By default, this is the Long Name of the parameter, but it can be overriden here.
 

@@ -83,11 +83,17 @@ Erase the contents of the `buffer~` as a low-priority task
 
 Erases the contents of the buffer like the `clear` message, but performs the clear as a low-priority task.
 
-### `crop start and end times`
+### `crop start and end times (ms)`
 
 Trim the `buffer~` contents to new start and end points
 
 The `crop` message, followed by two numbers that specify start and end time in milliseconds, will trim the audio data in the buffer. It resizes the buffer~ to the selection length.
+
+### `crop_samples start and end times (samples)`
+
+Trim the `buffer~` contents to new start and end points (as samples)
+
+The `crop` message, followed by two numbers that specify start and end time in samples, will trim the audio data in the buffer. It resizes the buffer~ to the selection length.
 
 ### `(mouse)`
 
@@ -173,6 +179,18 @@ Read an AIFF/Next/Sun/WAV file and resize the buffer
 
 The `replace` message is equivalent to the `read` message with a negative duration argument.
 
+### `replacechannel dst channel src file? src channel? src offset (ms)? src duration (ms)? resize to src duration flag?`
+
+Replace the contents of an existing channel with data from another source
+
+The `replacechannel` message can be used to copy data from one channel to another in a single buffer, or to copy data from an external file to a channel in the current buffer (if the `src file` argument is specified). Data is copied to the beginning of the specified `dst channel` and existing contents are zeroed. Optional arguments specify an offset into the source data, and a duration (in milliseconds). An optional flag determines whether the buffer will be resized to the length of the source data, or left as-is.
+
+### `replacechannel_samples dst channel src file? src channel? src offset (ms)? src duration (ms)? resize to src duration flag?`
+
+Replace the contents of an existing channel with data from another source (samples)
+
+The `replacechannel` message can be used to copy data from one channel to another in a single buffer, or to copy data from an external file to a channel in the current buffer (if the `src file` argument is specified). Data is copied to the beginning of the specified `dst channel` and existing contents are zeroed. Optional arguments specify an offset into the source data, and a duration (in samples). An optional flag determines whether the buffer will be resized to the length of the source data, or left as-is.
+
 ### `samptype sample-type`
 
 Set the sample type to use when interpreting audio sample data
@@ -196,6 +214,18 @@ Sets the length of the sample memory of the buffer in milliseconds. Optional sec
 Set the size of the `buffer~` object's sample memory
 
 The word `sizeinsamps`, followed by a duration in samples, sets the size of the `buffer~` object's sample memory. This limits the amount of data that can be stored, unless this size limitation is overridden by a `replace` message or a duration argument in a `read` message.
+
+### `trim start-pad-in-ms? end-pad-in-ms? reference-channel?`
+
+Trim leading and trailing silence from the `buffer~` contents with optional silence padding.
+
+The `trim` message, followed by two optional numbers that specify the duration of silence padding (start and end) in milliseconds, and an optional number specifying the channel to analyze (no channel provided: analyze all channels), will trim the audio data in the buffer, removing any silence at the start and end. If padding is specified, silence is added to the beginning and/or end. The buffer~ will be resized to the trimmed audio, plus any padding.
+
+### `trim_samples start-pad-in-samples? end-pad-in-samples? reference-channel?`
+
+Trim leading and trailing silence from the `buffer~` contents with optional silence padding (in samples).
+
+The `trim` message, followed by two optional numbers that specify the duration of silence padding (start and end) in samples, and an optional number specifying the channel to analyze (no channel provided: analyze all channels), will trim the audio data in the buffer, removing any silence at the start and end. If padding is specified, silence is added to the beginning and/or end. The buffer~ will be resized to the trimmed audio, plus any padding.
 
 ### `wclose`
 
@@ -335,6 +365,14 @@ The length of the buffer~ expressed in milliseconds.
 Sample Rate
 
 The sampling rate of the `buffer~`, in samples per second (Hz). By default, the sampling rate is the current output sampling rate, or the sampling rate of the most recently loaded audio file.
+
+### url `(symbol, get/set)`
+
+*Remote URL*
+
+Remote URL
+
+TEXT_HERE
 
 ## See Also
 

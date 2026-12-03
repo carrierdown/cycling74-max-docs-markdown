@@ -234,8 +234,6 @@ Legacy output mode for arrays
 
 When enabled (default = off), arrays returned by the `get` method will be output as lists, as they were previous to the introduction of the `array` object. New `dict` objects will have this attribute disabled, and will output named array objects.
 
-Default: `0`
-
 ### name `(symbol, get/set)`
 
 *Name*

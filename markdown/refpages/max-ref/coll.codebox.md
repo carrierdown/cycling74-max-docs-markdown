@@ -151,6 +151,12 @@ Return the highest numeric value
 
 Gets the highest value in any entry. An optional integer argument (defaults to '1') specifies an element position to use.
 
+### `maxany`
+
+Return the highest numeric value at any position
+
+Gets the highest value in any entry at any element position.
+
 ### `merge index data`
 
 Merge data at an existing address
@@ -162,6 +168,12 @@ Appends data at the end of the data found at the specified index. If the address
 Return the lowest numeric value
 
 Gets the lowest value in any entry. An optional integer argument (defaults to '1') specifies an element position to use.
+
+### `minany`
+
+Return the lowest numeric value at any position
+
+Gets the lowest value in any entry at any element position.
 
 ### `next`
 

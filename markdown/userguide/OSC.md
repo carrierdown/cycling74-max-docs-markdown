@@ -20,14 +20,6 @@ The different components that make up the address are configurable globally and 
 
 | Parameter attribute | OSC address | Description |
 | --- | --- | --- |
-| Long Name | `/longname` | The unique name of the parameter |
-| Short Name | `/shortname` | The short name used for display |
-| Scripting Name | `/scriptname` | The scripting name associated with the object that hosts the parameter |
-| Parameter Type | `/type` | The type of the parameter, one of `float`, `int`, `enum`, `blob`, `file` |
-| Visibility | `/visibility` | The parameter's visibility in the parameter system. Changing this value will not affect the visibility of this parameter to the OSC system. See the OSC Enable attribute. |
-| Minimum | `/min` | The parameter's minimum value, if it has one (i.e. if it's an `int`, `float`, or `enum` |
-| Maximum | `/max` | The parameter's maximum value, if it has one (i.e. if it's an `int`, `float`, or `enum` |
-| Exponent | `/exponent` | The parameter's exponent, if it has one (i.e. if it's an `int`, `float`, or `enum` |
 | Raw Value | `/raw` | The raw (scaled) value of the parameter. This address container is optional if the raw value is the only value present in the OSC bundle. See the OSC Value Mode attribute. |
 | Normalized Value | `/normalized` | The normalized (`[0,1]`) value of the parameter. This address container is optional if the raw value is the only value present in the OSC bundle. See the OSC Value Mode attribute. |
 

@@ -487,4 +487,5 @@ Default: `0`
 - [sfplay~](sfplay~.md)
 - [folder](folder.md)
 - [jit.playlist](jit.playlist.md)
+- [messageview](messageview.md)
 - [playlist~](playlist~.md)

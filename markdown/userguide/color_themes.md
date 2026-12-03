@@ -45,7 +45,11 @@ It is generally not recommended to change the Max theme while running as the Max
 
 ## Accessing Theme Colors from JavaScript
 
-Inside a JavaScript object like [v8](/reference/v8), [v8ui](/reference/v8ui), or [v8.codebox](/reference/v8.codebox), you can access theme colors using the `max.getcolor()` function. For example, `max.getcolor(“live_lcd_bg”)` will return the color associated with LCD Background color. If you're using this color with a [custom UI object](./custom_ui_objects.md), it's recommended to fetch this color in your `paint()` method. Since `paint()` is called automatically whenever the theme changes, this guaranetees that your `paint()` function will always be called with up-to-date colors from the current theme.
+Inside a JavaScript object like [v8](/reference/v8), [v8ui](/reference/v8ui), or [v8.codebox](/reference/v8.codebox), you can access theme colors using the [max.getcolor](https://appdocs.cycling74.com/apiref/js/max#getcolor) function. For example, `max.getcolor(“live_lcd_bg”)` will return the color associated with the *LCD Background* color. If you're using this color with a [custom UI object](./custom_ui_objects.md), it's recommended to fetch this color in your `paint()` method. Since `paint()` is called automatically whenever the theme changes, this guaranetees that your `paint()` function will always be called with up-to-date colors from the current theme.
+
+It's also possible to set the value of a color in the current theme using the [max.setcolor](https://appdocs.cycling74.com/apiref/js/max#setcolor) function. You could use this function to update the current theme dynamically. Note that this function is only available in **v8**.
+
+The JavaScript API [max.getcolor](https://appdocs.cycling74.com/apiref/js/max#getcolor) and [max.setcolor](https://appdocs.cycling74.com/apiref/js/max#setcolor) functions use theme color *ids*, while the [themecolor](/reference/themecolor) object can use either ids or theme color display names.
 
 ## Color Theme Format
 
@@ -56,19 +60,19 @@ The `.maxtheme` file is simply a JSON file with two properties, `colors` and `st
 ```json
 // Example of the "colors" section of a .maxtheme file
 {
-  "colors" : [
+  "colors": [
     {
-      "id" : "alignmentguide", // The internal name of the color
-      "oncolor" : [ 0.737255, 0.466667, 0.219608, 1.0 ], // RGBA format
-      "category" : "Patching",
-      "label" : "Alignment Guide" // The display name of the color
+      "id": "alignmentguide", // The internal name of the color
+      "oncolor": [0.737255, 0.466667, 0.219608, 1.0], // RGBA format
+      "category": "Patching",
+      "label": "Alignment Guide" // The display name of the color
     },
 
     {
-      "id" : "assistance_background",
-      "oncolor" : [ 0.843137, 0.835294, 0.796078, 0.94 ],
-      "category" : "Patching",
-      "label" : "Assistance Background"
+      "id": "assistance_background",
+      "oncolor": [0.843137, 0.835294, 0.796078, 0.94],
+      "category": "Patching",
+      "label": "Assistance Background"
     }
 
     // ... more colors here
@@ -81,11 +85,11 @@ The `styledefaults` are similar, but work with the current [Style](./styles.md) 
 ```json
 // Exmaple of the "styledefaults" section of a .maxtheme file
 {
-  "styledefaults" : 	{
-    "bgcolor" : [ 0.2, 0.2, 0.2, 1 ],
-    "color" : [ 0.807843, 0.898039, 0.909804, 1 ],
-    "elementcolor" : [ 0.34902, 0.34902, 0.34902, 1 ],
-    "accentcolor" : [ 0.501961, 0.501961, 0.501961, 1 ],
+  "styledefaults": {
+    "bgcolor": [0.2, 0.2, 0.2, 1],
+    "color": [0.807843, 0.898039, 0.909804, 1],
+    "elementcolor": [0.34902, 0.34902, 0.34902, 1],
+    "accentcolor": [0.501961, 0.501961, 0.501961, 1]
 
     // ... more colors here
   }

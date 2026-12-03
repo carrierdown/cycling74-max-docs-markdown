@@ -37,11 +37,29 @@ Tells `fftout~` which window envelope function to use when overlapping fft's on 
 
 ## Messages
 
+### `copyinput buffer-name options?`
+
+Copy the unwindowed inverse FFT frame to a buffer~
+
+Copies the most recent completed FFT inverse-transform frame into a mono `buffer~`, before output phase rotation and windowing. The destination is resized to the FFT size. The optional `scale` followed by a finite nonzero number divides copied samples by that value. In fullspectrum mode, each complex time-domain pair is combined as real plus imaginary, matching the signal produced by `fftout~`. Double-precision frames are converted to the float sample format used by `buffer~`. This message is unsupported with nofft or the legacy FFT backend. Before DSP initialization or before DSP has produced a frame, the message has no effect.
+
+### `copyoutput buffer-name options?`
+
+Copy the inverse FFT output frame to a buffer~
+
+Copies the most recent completed FFT inverse-transform frame into a mono `buffer~`. Output phase rotation is applied by default; add `nophase` to omit it. Add `window` to apply the current output window, or use `scale` followed by a finite nonzero number to divide unwindowed samples. When both are supplied, `window` takes precedence over `scale`. Fullspectrum, precision conversion, sizing, and availability behave as described for `copyinput`.
+
 ### `signal`
 
 Function depends on inlet
 
 In left inlet: The real part of a signal that will be inverse-transformed back into the time domain. In right inlet: The imaginary part of a signal that will be inverse-transformed back into the time domain. Note that the real and imaginary inlets of `fftout~` expect only the first half of the spectrum, as output by `fftin~`. This half-spectrum is called a spectral frame in `pfft~` terminology.
+
+### `updatewindow`
+
+Rebuild the output window
+
+Rebuilds the window from the current attributes or user window buffer and publishes the complete window at the next FFT frame boundary. The audio thread is not blocked. Before DSP initialization, or while another window update is pending, the message has no effect.
 
 ## Attributes
 

@@ -122,6 +122,14 @@ Pitch Modulation
 
 Sets the pitch modulation amount in semitones. [0., 4.]
 
+### quantize `(int, get/set)`
+
+*Quantize*
+
+Quantize
+
+Quantizes the partial frequencies to the nearest semitone (chromatic quantization). 0 = off, 1 = on.
+
 ### shift `(float, get/set)`
 
 *Pitch Shift*

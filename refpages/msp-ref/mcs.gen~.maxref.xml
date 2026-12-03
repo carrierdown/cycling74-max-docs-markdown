@@ -286,7 +286,7 @@
 				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 			</attributelist>
 		</attribute>
-		<attribute name="gen" get="1" set="1" type="symbol" size="1">
+		<attribute name="gen" get="1" set="1" type="symbol" size="1" alias="file">
 			<digest>
 				Gen patcher name to load from disk
 			</digest>

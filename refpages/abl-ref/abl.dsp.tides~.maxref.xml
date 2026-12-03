@@ -149,12 +149,28 @@
         </attribute>
         <attribute name="freeze" get="1" set="1" type="int" size="1">
             <digest>
-                Freeze
+                Freeze reverb tail
             </digest>
-            <description>Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly.
+            <description>
+                Sets the algorithm's decay time to infinity so that reverberation will sustain endlessly. Freezing
+                begins when this attribute is enabled and ends when disabled, so you will most likely want to toggle
+                this attribute while audio is being processed for it to take effect.
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze"/>
+                <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
+            </attributelist>
+        </attribute>
+        <attribute name="freezein" get="1" set="1" type="int" size="1">
+            <digest>
+                Add incoming signal to the frozen reverb tail
+            </digest>
+            <description>When enabled, new input signals are added to the frozen reverberation. When disabled, <at>
+                freeze</at> will endlessly sustain the output of the reverb, and any additional input signals will not be
+                processed until <at>freeze</at> is turned off and then back on. This attribute is disabled by default.
+            </description>
+            <attributelist>
+                <attribute name="label" get="1" set="1" type="symbol" size="1" value="Freeze In"/>
                 <attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff"/>
             </attributelist>
         </attribute>

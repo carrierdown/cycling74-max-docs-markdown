@@ -173,6 +173,62 @@
       ATTRIBUTES
   =================================================== -->
 	<attributelist>
+		<attribute name="alpha_mode" get="1" set="1" type="symbol" size="1">
+			<digest>
+				Alpha Blending Mode
+			</digest>
+			<description>
+				Provide finer control over the blending process using separate alpha blend functions and equations.
+			</description>
+			<attributelist>
+				<attribute name="enumvals" get="1" set="1" type="atom" size="5">
+					<enumlist>
+						<enum name="link">
+							<digest>
+								Link with <at>blend_mode</at> (the default)
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="max">
+							<digest>
+								Take the maximum value
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="add">
+							<digest>
+								Take the sum
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="replace">
+							<digest>
+								Replace destination with source
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+						<enum name="ignore">
+							<digest>
+								Ignore source
+							</digest>
+							<description>
+								TEXT_HERE
+							</description>
+						</enum>
+					</enumlist>
+				</attribute>
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Alpha Blending Mode" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enum" />
+			</attributelist>
+		</attribute>
 		<attribute get="1" name="anim" size="1" set="1" type="symbol">
 			<digest>
 				The instance anim name (default = UID)

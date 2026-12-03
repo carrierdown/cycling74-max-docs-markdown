@@ -49,7 +49,7 @@ TEXT_HERE
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal.
+Sets the dry/wet mix of the output signal. [0., 1.]
 
 ### shift `(float, get/set)`
 

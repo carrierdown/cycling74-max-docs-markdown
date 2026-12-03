@@ -322,13 +322,22 @@
 				Output a list of preset names
 			</digest>
 			<description>
-				The word <m>getslotnamelist</m>, followed by an optional number, reports the slot names of all used slots to be sent from the <o>pattrstorage</o> object's outlet as a series of messages, each preceded by the symbol <m>slotlist</m>. The output of <m>getslotlist</m> is finished when the message <m>slotname done</m> is output.
+				The word <m>getslotnamelist</m>, followed by an optional number, reports the slot names of all used slots to be sent from the <o>pattrstorage</o> object's outlet as a series of messages, each preceded by the symbol <m>slotname</m>. The output of <m>getslotnamelist</m> is finished when the message <m>slotname done</m> is output.
 				<br />
 				<br />
-				Without an argument, or with an argument of 0, the <m>getslotnamelist</m> message will cause all slots from 0 to the largest stored slot number to be output, regardless of whether the slot has been defined or not. The facilitates the use of the <m>getslotlist</m> message with objects such as <o>umenu</o>. To filter undefined slots (even if they have names), send the <m>getslotlist</m> message with a non-0 argument.
+				Without an argument, or with an argument of 0, the <m>getslotnamelist</m> message will cause all slots from 0 to the largest stored slot number to be output, regardless of whether the slot has been defined or not. This facilitates the use of the <m>getslotnamelist</m> message with objects such as <o>umenu</o>. To filter undefined slots (even if they have names), send the <m>getslotnamelist</m> message with a non-0 argument.
 				<br />
 				<br />
 				For more information, see the <o>pattrstorage</o> object's help file.
+			</description>
+		</method>
+		<method name="getstate">
+			<arglist />
+			<digest>
+				Get state as a dictionary
+			</digest>
+			<description>
+				The word <m>getstate</m> will cause the <o>pattrstorage</o> object's current state, as a dictionary, to be output from the object, preceded by <m>state</m>.
 			</description>
 		</method>
 		<method name="getstoredvalue">
@@ -547,6 +556,17 @@
 			</digest>
 			<description>
 				The word <m>setall</m>, followed by a symbol that specifies the path name or alias of a client object and a variable number of additional arguments corresponding to the value of the client object, sets the value of the specified client object <i>for all preset slots</i> to that value. No data is sent to the client object itself.
+			</description>
+		</method>
+		<method name="setstate">
+			<arglist>
+				<arg name="dictionary-name" optional="1" type="symbol" />
+			</arglist>
+			<digest>
+				Set state using a dictionary
+			</digest>
+			<description>
+				The word <m>setstate</m>, followed by a dictionary name (either in the form <m>dictionary [dictname]</m> or in the single-symbol form <m>obj:dictionary:[name]</m>), will set the internal state of the pattrstorage object. Typically, a state dictionary as provided by the <m>getstate</m> message should be used to ensure that the dictionary is valid.
 			</description>
 		</method>
 		<method name="setstoredvalue">

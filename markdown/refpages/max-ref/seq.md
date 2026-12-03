@@ -76,6 +76,10 @@ The word `hook`, followed by a float, multiplies all the event times in the stor
 
 The word `hook`, followed by a float, multiplies all the event times in the stored sequence by that number. For example, if the number is 2.0, all event times will be doubled, and the sequence will play back twice as slowly. Multiplications can even be performed while the sequence is playing.
 
+### `insert ARG_NAME_0`
+
+TEXT_HERE
+
 ### `print`
 
 Prints the first sixteen events of the recorded sequence in the Max Console.

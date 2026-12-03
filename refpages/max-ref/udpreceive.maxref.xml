@@ -76,20 +76,24 @@
 				The word <m>maxqueuesize</m>, followed by an integer, sets the maximum number of incoming messages that can be in the queue at any given time (default=512). The work queue will grow as needed until this maximum limit is reached. In high-traffic or high-speed situations, you may need to increase the maximum queue size to avoid dropped messages.
 			</description>
 		</method>
-		<method name="port">
-			<arglist>
-				<arg name="port" optional="0" type="int" />
-			</arglist>
-			<digest>
-				Set the network port
-			</digest>
-			<description>
-				The word <m>port</m>, followed by a number, sets the local port that the <o>udpreceive</o> object will use to listen for incoming messages.
-			</description>
-		</method>
 	</methodlist>
 	<!--ATTRIBUTES-->
 	<attributelist>
+		<attribute name="active" get="1" set="1" type="int" size="1">
+			<digest>
+				Active
+			</digest>
+			<description>
+				When enabled (default), messages are received on the observed <at>port</at>. When disabled, the object is functionally detached from the port and won't output data arriving there.
+			</description>
+			<attributelist>
+				<attribute name="default" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="9.2.0" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Active" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
 		<attribute name="defer" get="1" set="1" type="int" size="1">
 			<digest>
 				Low-priority queueing
@@ -109,7 +113,7 @@
 				Output Format
 			</digest>
 			<description>
-				TEXT_HERE
+				How the <o>udpreceive</o> object outputs data.
 			</description>
 			<attributelist>
 				<attribute name="default" get="1" set="1" type="symbol" size="1" value="message" />
@@ -153,6 +157,19 @@
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="enum" />
 			</attributelist>
 		</attribute>
+		<attribute name="port" get="1" set="1" type="int" size="1">
+			<digest>
+				Port Number (1 - 65535)
+			</digest>
+			<description>
+				Sets the local port that the <o>udpreceive</o> object will use to listen for incoming messages.
+			</description>
+			<attributelist>
+				<attribute name="default" get="1" set="1" type="int" size="1" value="7374" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Port Number (1 - 65535)" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
+			</attributelist>
+		</attribute>
 		<attribute name="quiet" get="1" set="1" type="int" size="1">
 			<digest>
 				Quiet
@@ -162,6 +179,21 @@
 			</description>
 			<attributelist>
 				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Quiet" />
+				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
+			</attributelist>
+		</attribute>
+		<attribute name="usestring" get="1" set="1" type="int" size="1">
+			<digest>
+				Output String Data As String Object
+			</digest>
+			<description>
+				When enabled, string data will be output as a string object, bypassing Max's symbol table.
+			</description>
+			<attributelist>
+				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
+				<attribute name="introduced" get="1" set="1" type="symbol" size="1" value="9.2.0" />
+				<attribute name="label" get="1" set="1" type="symbol" size="1" value="Output String Data As String Object" />
+				<attribute name="save" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="style" get="1" set="1" type="symbol" size="1" value="onoff" />
 			</attributelist>
 		</attribute>

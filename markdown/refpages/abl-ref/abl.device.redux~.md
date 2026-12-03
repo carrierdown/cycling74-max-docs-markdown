@@ -75,7 +75,7 @@ Sets the amount of resampling jitter. [0., 1.]
 
 Dry/wet
 
-Sets the dry/wet mix of the output signal
+Sets the dry/wet mix of the output signal [0., 1.]
 
 ### post_filter `(int, get/set)`
 

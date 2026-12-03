@@ -67,7 +67,7 @@ TEXT_HERE
 
 Legacy output mode for arrays
 
-TEXT_HERE
+In versions of Max previous to Max 8.6, the `dict.unpack` object output arrays as lists, which were difficult to parse, particularly if those arrays contained other dictionaries. Since Max 8.6, the default behavior of `dict.unpack` is to output Max Array objects instead. The `legacy` attribute restores the old behavior, and is automatically enabled for objects created with older versions of Max. It can be manually switched on or off as necessary.
 
 ### unmatched `(int, get/set)`
 
@@ -75,13 +75,14 @@ TEXT_HERE
 
 Add Unmatched Outlet
 
-TEXT_HERE
+If enabled (default), the `dict.unpack` object will add a rightmost outlet to output unmatched key/values. Otherwise, that outlet will be supressed. This attribute must be added at instantiation-time as part of the box text and isn't visible in the inspector.
 
 Default: `1`
 
 ## See Also
 
 - [dictionaries](dictionaries.md)
+- [arrays](arrays.md)
 - [dict.compare](dict.compare.md)
 - [dict.deserialize](dict.deserialize.md)
 - [dict.group](dict.group.md)

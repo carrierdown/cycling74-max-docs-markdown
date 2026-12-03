@@ -18,7 +18,7 @@ In general, it's best practice not to make any assumptions about the order in wh
 3. [Parameter Initialization](#parameter-initialization)
 4. [*pattr* Restoration](#pattr-restoration)
 5. [*loadbang* and *loadmess*](#loadbang-and-loadmess)
-6. [*live.thisdevice*](#livethisdevice)
+6. [*live.thisdevice*](#live_thisdevice)
 7. [Window Activity](#window-activity)
 8. [Patcher Arguments](#patcher-arguments)
 9. [*dspstate~* and Signal Processing](#dspstate-and-signal-processing)

@@ -184,7 +184,7 @@
                 Delay Time
             </digest>
             <description>
-                TEXT_HERE
+                Sets the delay times of the left and right channels in seconds. [0.001, 5.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Delay Time"/>
@@ -330,7 +330,7 @@
                 Dry/wet
             </digest>
             <description>
-                Sets the dry/wet mix of the output signal.
+                Sets the dry/wet mix of the output signal. [0., 1.]
             </description>
             <attributelist>
                 <attribute name="label" get="1" set="1" type="symbol" size="1" value="Dry/wet"/>

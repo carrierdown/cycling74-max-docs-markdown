@@ -94,6 +94,21 @@ Export the object's geometry state as model file with the name specified by the 
 
 ## Attributes
 
+### alpha_mode `(symbol, get/set)`
+
+*Alpha Blending Mode*
+
+Alpha Blending Mode
+
+Provide finer control over the blending process using separate alpha blend functions and equations.
+
+Values:
+- `link` — Link with `blend_mode` (the default)
+- `max` — Take the maximum value
+- `add` — Take the sum
+- `replace` — Replace destination with source
+- `ignore` — Ignore source
+
 ### anim `(symbol, get/set)`
 
 The instance anim name (default = UID)

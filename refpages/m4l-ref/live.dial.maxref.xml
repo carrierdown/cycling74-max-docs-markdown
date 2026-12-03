@@ -264,7 +264,7 @@
 				<attribute name="basic" get="1" set="1" type="int" size="1" value="1" />
 				<attribute name="category" get="1" set="1" type="atom" size="1" value="Appearance" />
 				<attribute name="default" get="1" set="1" type="int" size="1" value="0" />
-				<attribute name="enumvals" get="1" set="1" type="atom" size="4">
+				<attribute name="enumvals" get="1" set="1" type="atom" size="5">
 					<enumlist>
 						<enum name="Vertical">
 							<digest>
@@ -296,6 +296,14 @@
 							</digest>
 							<description>
 								Sets a large dial display.
+							</description>
+						</enum>
+						<enum name="Free">
+							<digest>
+								TEXT_HERE
+							</digest>
+							<description>
+								TEXT_HERE
 							</description>
 						</enum>
 					</enumlist>

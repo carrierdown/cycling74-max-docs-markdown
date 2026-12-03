@@ -57,6 +57,10 @@ Objects that send out a Jitter matrix will style their outgoing patch cord with 
 
 *Even though they have special styling, patch cords carrying Jitter matrices are just carrying regular Max lists. You can work with them in the same way as any other Max message.*
 
+## Sending and Receiving from a jweb Browser
+
+You can read the display of a [jweb](/reference/jweb) webpage as a matrix using the [jit.web](/reference/jit.web) object (or [jit.gl.web](/reference/jit.gl.web) for textures). You can also use JavaScript to send/receive matrices as well. See [Web Browser and jweb](../web_browser.md#jitter-matrices) for more.
+
 ## Coordinates
 
 Jitter matrixes index from the top left, meaning the origin `<0, 0>` is in the top left corner. If the matrix is 101 cells wide, then `<50, 50>` is in the center, `<100, 0>` is the top right, and `<0, 100>` is the bottom left.

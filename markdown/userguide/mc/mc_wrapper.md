@@ -16,3 +16,21 @@ A general rule of thumb is that if there is an MSP object xxx~, mc.xxx~ will be 
 - [mc.tapin~](/reference/mc.tapin~), [mc.tapout~](/reference/mc.tapout~), [mc.send~](/reference/mc.send~), [mc.receive~](/reference/mc.receive~) : these can be thought of as I/O objects to internal memory buffers
 - Any objects begining with [mcs](./mc_mcvsmcs.md) which are single instances of audio objects whose inputs and/or outputs are combined into a single multi-channel inlet and/or outlet
 - MC objects specific to [multi-channel signal manipulation](./mc_signals_newobjects.md)
+
+## Wrapping your own objects
+
+You can use the MC Wrapper to turn your own Max externals and [object defines](../max_define.md) into **mc.** objects as well. Max needs to know that the mc-prefixed name should load the wrapper. The wrapper strips the `mc.` prefix from the name you typed to find the object it should wrap, so the mapping only has to point at `mc.wrapper~`.
+
+You can set up the mapping by sending the [objectfile](../controlling_max_with_messages.md#objectfile) message to Max, naming your object, the wrapper, and the help file to use. A mapping made this way only lasts until you quit Max, so typically you'll put it in an `init` file instead, as described below.
+
+`; max objectfile mc.foo~ mc.wrapper~ foo~`
+
+Here `mc.foo~` is the name to type in an object box, `mc.wrapper~` is the file Max loads, and `foo~` is the help file to open. Without that third argument, the help file would default to the file name, which in this case would open the help file for the wrapper itself. If the help file has a tab devoted to the MC version, you can name that tab in an optional fourth argument, which is how Max's own objects work: `max objectfile mc.comb~ mc.wrapper~ comb~ mc` opens `comb~.maxhelp` to its *mc* tab.
+
+To make the mapping load every time Max launches, put it in a text file in the `init` folder of a [package](../packages.md), ending with a semicolon and omitting the leading semicolon you'd need in a message box. Max reads these files at launch. This is only possible in a package, so if you want to distribute an **mc.** version of your object, you'll need to distribute it as a package.
+
+```
+max objectfile mc.foo~ mc.wrapper~ foo~;
+```
+
+The same works for an object you created with the [define message](../max_define.md), such as a Gen patcher. Define the object first, then add the `objectfile` mapping for its **mc.** name. If you'd rather the wrapped version have its own documentation, leave off the help file argument and add `mc.foo~.maxhelp` to the `help` folder of your package and `mc.foo~.maxref.xml` to the `docs` folder.

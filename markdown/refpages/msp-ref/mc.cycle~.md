@@ -191,6 +191,14 @@ Buffer name
 
 Buffer containing an external waveform. Setting the `buffer~` with the attribute is analogous to sending the `setall` message.
 
+### buffer_autoupdate `(int, get/set)`
+
+*Auto-update external buffer~*
+
+Buffer auto-update flag
+
+If an external `buffer~` is in use (see `buffer`, the `cycle~` object will automatically update its internal waveform in response to changes to the contents of that `buffer~`, as if the `buffer` name were reset.
+
 ### buffer_offset `(atom_long, get/set)`
 
 *Offset into buffer~*

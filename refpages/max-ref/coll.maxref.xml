@@ -316,6 +316,15 @@
 				Gets the highest value in any entry. An optional integer argument (defaults to '1') specifies an element position to use.
 			</description>
 		</method>
+		<method name="maxany">
+			<arglist />
+			<digest>
+				Return the highest numeric value at any position
+			</digest>
+			<description>
+				Gets the highest value in any entry at any element position.
+			</description>
+		</method>
 		<method name="merge">
 			<arglist>
 				<arg name="index" optional="0" type="int" />
@@ -337,6 +346,15 @@
 			</digest>
 			<description>
 				Gets the lowest value in any entry. An optional integer argument (defaults to '1') specifies an element position to use.
+			</description>
+		</method>
+		<method name="minany">
+			<arglist />
+			<digest>
+				Return the lowest numeric value at any position
+			</digest>
+			<description>
+				Gets the lowest value in any entry at any element position.
 			</description>
 		</method>
 		<method name="next">
